@@ -1,13 +1,13 @@
 {
  "date": "2026-12-02",
- "generated_at": "2026-12-04T21:22:08+00:00",
+ "generated_at": "2026-12-07T14:09:36+00:00",
  "ranker": "Claude",
- "overview": "Praxis-1 is the headline: an open 27B video-action model that denoises future video and actions together. Its error analysis puts most of the remaining action error on video prediction. Noise Safe Corrector steers a VLA's noise with a CBF-QP to keep action chunks safe, which fits the noise-space steering line. LongContextVLA scales policy memory to thousands of frames in real time, and RobotZero learns a world model from human video only that transfers to dexterous hands.",
+ "overview": "Only three papers. AEGIS steers a diffusion policy with IQL-style feasibility critics for almost-surely safe offline RL, close to the reader's RL+diffusion interest. The Inactivity Shortcut is a useful warning that V-JEPA-based physics rewards favor static or blurry videos.",
  "stats": {
   "papers": 285,
   "cs_ro": 103,
   "relevant": 172,
-  "rated": 29
+  "rated": 31
  },
  "top_picks": [
   {
@@ -244,6 +244,37 @@
   }
  ],
  "roundup": [
+  {
+   "id": "2612.04716",
+   "title": "AEGIS: Almost Surely Safe Offline Reinforcement Learning",
+   "authors": [
+    "Junseo Lee",
+    "Hyeokjin Kwon",
+    "Songhwai Oh"
+   ],
+   "abstract": "Ensuring safety guarantees in offline reinforcement learning remains challenging, especially when safety constraints must hold almost surely. Moreover, as pre-specifying a single safety budget (constraint threshold) is often challenging, it is desirable to learn a foundation policy that can be deployed across a broad range of budgets. We introduce AEGIS (Almost-sure Epigraph-Guided Implicit Safety), a safe offline RL framework that can guide diffusion policy training via critics that account for almost-sure constraints across various feasible budgets. AEGIS characterizes the feasible set of initial state-budget pairs as the epigraph of a feasibility critic updated via the worst-case backup. Building on the proposed characterization, we extend implicit Q-learning (IQL) to train both feasibility and reward critics. We use these critics to bias a diffusion policy toward high-value feasible actions. Consequently, AEGIS turns diffusion from a generative prior into a safety-aware controller, enabling a single general policy to respect various budgets without further tuning. Empirical results on the DSRL benchmark and humanoid locomotion tasks show that AEGIS achieves high feasibility with competitive returns, generalizing across feasible constraint thresholds.",
+   "url": "https://arxiv.org/abs/2612.04716",
+   "pdf": "https://arxiv.org/pdf/2612.04716",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI"
+   ],
+   "published": "2026-12-02",
+   "topics": [
+    "RLGen",
+    "RL",
+    "IL"
+   ],
+   "kw_score": 39,
+   "relevance": 5,
+   "quality": 6,
+   "tldr": "AEGIS trains IQL-style feasibility and reward critics to steer a diffusion policy toward almost-surely safe actions across a range of safety budgets.",
+   "summary": "Safe offline RL usually fixes one constraint threshold and only bounds expected cost. AEGIS represents feasible state-budget pairs as the epigraph of a feasibility critic learned via worst-case backups, extends IQL to train both critics, and uses them to bias diffusion policy sampling. It achieves high feasibility with competitive returns on DSRL and humanoid locomotion.",
+   "why": "A critic-guided diffusion policy in offline RL, close to IDQL; safety is the angle rather than manipulation.",
+   "venue": "NeurIPS 2026",
+   "rated_by": "claude"
+  },
   {
    "id": "2612.04051",
    "title": "PACE: Progress Actively-internalized Conditioning Execution for Long-horizon Manipulation",
@@ -627,6 +658,36 @@
    "why": "Memory for VLAs.",
    "rated_by": "claude",
    "citations": 0
+  },
+  {
+   "id": "2612.04640",
+   "title": "The Inactivity Shortcut: Improving Physics Rewards and Metrics in Inference-Time Scaling for Video Generation",
+   "authors": [
+    "Hebao Zhu",
+    "Xun Lyu",
+    "Pu Ren",
+    "Dongxia Wu"
+   ],
+   "abstract": "Best-of-N selection with a physical-plausibility reward is a common inference-time scaling strategy for video generation: a pretrained generator samples candidate videos, and a reward model keeps the most plausible one. We show that this pipeline is vulnerable to an inactivity shortcut: videos with less motion can score higher without being more physically plausible, a bias that affects both the reward that selects videos and the metric that evaluates them. First, PhysicsIQ's spatiotemporal IoU gives full credit when both generated and reference frames lack detected motion, explaining most of the score increase under WMReward selection in our diagnostic experiment. We introduce PhysicsIQ*, which removes this credit, updates reference normalization, and agrees more closely with blinded human judgments. Second, WMReward, based on V-JEPA 2 prediction error, favors blurred estimates and completed videos with less detected motion. We propose the Motion-Texture Reward (MTR), a training-free rule that screens candidates for motion and texture before ranking them with WMReward. The inference-time scaling experiment results show MTR achieves the highest PhysicsIQ* scores compared with the baseline methods for three tested generators. We further demonstrate its generalizability through direct transfer from PhysicsIQ to VideoPhy without hyperparameter retuning, improving semantic adherence over WMReward on two text-to-video generators. These findings motivate joint audits of selection rewards and evaluation metrics when assessing physical improvements.",
+   "url": "https://arxiv.org/abs/2612.04640",
+   "pdf": "https://arxiv.org/pdf/2612.04640",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-02",
+   "topics": [
+    "Video",
+    "WM",
+    "FM"
+   ],
+   "kw_score": 26,
+   "relevance": 4,
+   "quality": 6,
+   "tldr": "Shows physics rewards and metrics for video best-of-N selection favor low-motion videos, and fixes PhysicsIQ and a V-JEPA 2 reward.",
+   "summary": "Best-of-N video selection with physics rewards suffers an 'inactivity shortcut': static videos score higher. PhysicsIQ gives free credit for no-motion frames and V-JEPA 2 prediction-error rewards favor blur. The authors propose PhysicsIQ* and corrected rewards that agree better with blinded human judgments.",
+   "why": "A good caution for anyone using video world-model prediction error as a reward or eval signal.",
+   "rated_by": "claude"
   },
   {
    "id": "2612.03240",
@@ -1069,32 +1130,6 @@
    "citations": 0
   },
   {
-   "id": "2612.04687",
-   "title": "Learning from kinodynamic demonstrations for robotic selective fruit harvesting",
-   "authors": [
-    "Alejandro Velasquez",
-    "Cindy Grimm",
-    "Joseph R. Davidson"
-   ],
-   "abstract": "Selective fruit harvesting is a multi-phase task that involves complex perception and motion. The picking process consists of three distinct stages, with different perception modalities for each. During approach the primary modality is visual, while establishing the grasp and the actual picking motion are driven by tactile/force feedback. We propose using learning from demonstration to teach a robot to pick apples with a gripper custom-designed for the task. Because the touch sensing modalities for the robot are different than human ones (air pressure and wrist force-torque) we use a puppeteering approach for collecting demonstrations. We collected over 374 kinesthetic demonstrations using a physical apple proxy that has similar physical characteristics to a real apple pick. We then train three Long Short Term Memory (LSTM) models to predict the End Effector (EEF) twist, one for each phase. The approach phase uses visual (in-hand camera plus time of flight) data, while the grasp and pick phase primarily use force-torque measured at the wrist. We trained the LSTM models on a subset of data, and evaluated the models on the remaining subset. The trained models were then tested by performing novel end-to-end pick sequences. In in-lab trials, we achieved success rates of 95%, 88%, and 97% for the approach, contact, and pick phases, respectively, and 83% for the full harvest cycle",
-   "url": "https://arxiv.org/abs/2612.04687",
-   "pdf": "https://arxiv.org/pdf/2612.04687",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-02",
-   "topics": [
-    "Tactile",
-    "Dex",
-    "IL"
-   ],
-   "kw_score": 25,
-   "tldr": "We propose using learning from demonstration to teach a robot to pick apples with a gripper custom-designed for the task.",
-   "summary": "We propose using learning from demonstration to teach a robot to pick apples with a gripper custom-designed for the task. In in-lab trials, we achieved success rates of 95%, 88%, and 97% for the approach, contact, and pick phases, respectively, and 83% for the full harvest cycle",
-   "citations": 0
-  },
-  {
    "id": "2612.03011",
    "title": "To Imagine Is to Decide: Post-Training World-Action Models with Hierarchical Credit Assignment",
    "authors": [
@@ -1243,39 +1278,6 @@
    "kw_score": 12,
    "tldr": "We present UA-WAM, a WAM framework with an explicit, unified action representation for heterogeneous dexterous hands.",
    "summary": "We present UA-WAM, a WAM framework with an explicit, unified action representation for heterogeneous dexterous hands. Compared with a recent state-of-the-art cross-embodiment method, UA-WAM reduces mean per-joint angular error (MPJAE) from 15.63 degrees to 0.16 degrees and mean per-joint position error (MPJPE) from 18.51 mm to 0.18 mm, corresponding to reductions of 98.98% and 99.03%, respectively.",
-   "citations": 0
-  },
-  {
-   "id": "2612.03276",
-   "title": "EmbodiEvo: Continual Experience Evolution for Self-Improving Embodied Agents",
-   "authors": [
-    "Zhifeng Gu",
-    "Ying Chen",
-    "Zhe Hu",
-    "Rui Jiang",
-    "Zhengjie Zhang",
-    "Lei Yi",
-    "Wenwei Zhang",
-    "Yixiao Ge",
-    "Bing Wang"
-   ],
-   "abstract": "As environments and task demands change, previously useful experience may become less effective, requiring embodied agents to continually evolve their stored experience. Experiences are inherently interdependent: revising one can alter when and how others apply, calling for experiences and their relations to evolve together. We present EmbodiEvo, a self-improvement framework that uses execution feedback to drive continual experience evolution. At its core is a Compositional Experience Graph that explicitly represents experiences and their relations. State-Grounded Experience Composition retrieves paths connecting current and target states, composing experiences from different tasks to guide execution in new tasks. Joint Experience Evolution uses execution trajectories and usage feedback to jointly plan updates to experiences and their relations while accounting for their dependencies. Extensive experiments demonstrate that EmbodiEvo continually improves held-out task success, outperforming the strongest baselines by 9.0%, 5.7%, and 10.0% on EB-Habitat, EB-ALFRED, and EmbodiedCLBench benchmarks, respectively.",
-   "url": "https://arxiv.org/abs/2612.03276",
-   "pdf": "https://arxiv.org/pdf/2612.03276",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI",
-    "cs.CV",
-    "cs.LG"
-   ],
-   "published": "2026-12-02",
-   "topics": [
-    "Agentic"
-   ],
-   "kw_score": 12,
-   "tldr": "We present EmbodiEvo, a self-improvement framework that uses execution feedback to drive continual experience evolution.",
-   "summary": "We present EmbodiEvo, a self-improvement framework that uses execution feedback to drive continual experience evolution. Extensive experiments demonstrate that EmbodiEvo continually improves held-out task success, outperforming the strongest baselines by 9.0%, 5.7%, and 10.0% on EB-Habitat, EB-ALFRED, and EmbodiedCLBench benchmarks, respectively.",
    "citations": 0
   }
  ],

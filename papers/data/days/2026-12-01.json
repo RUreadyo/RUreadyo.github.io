@@ -1,13 +1,13 @@
 {
  "date": "2026-12-01",
- "generated_at": "2026-12-04T21:22:07+00:00",
+ "generated_at": "2026-12-07T14:09:36+00:00",
  "ranker": "Claude",
- "overview": "A strong day for touch and dexterity. Contact-WAM adds a tactile expert to a 10.5B world-action model, and insertion success falls from about 90% to 30% when touch is removed. TickTac studies how pressure should enter a diffusion policy, and M-TaSA uses predicted self-touch to lift Allegro success from 46% to 70%. For RL with generative policies, CHORD adds off-policy replay to DPPO, and RRL-AC does residual RL on 580-D action chunks. Exoperation is a neat wearable-hand interface for collecting demos.",
+ "overview": "A light day. InSync is the main pick: it RL-trains a VLM planner with a world-state verifier so plans track what the VLA actually did. PhysGenHOI makes physics-conditioned hand-object videos, a possible future source of dexterous data.",
  "stats": {
   "papers": 369,
   "cs_ro": 146,
   "relevant": 201,
-  "rated": 30
+  "rated": 32
  },
  "top_picks": [
   {
@@ -456,6 +456,45 @@
    "citations": 0
   },
   {
+   "id": "2612.04415",
+   "title": "InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning",
+   "authors": [
+    "Junwei Yu",
+    "Tsung-Han Wu",
+    "Zirui Wang",
+    "Fangzhou Zhao",
+    "Guanyou Li",
+    "Joseph E. Gonzalez",
+    "Adam Yala",
+    "David M. Chan",
+    "XuDong Wang",
+    "Trevor Darrell"
+   ],
+   "abstract": "Combining System 2 VLM planners with System 1 low-level policies is a powerful approach to agentic robotics. However, existing VLM planners often fail to track the outcomes of System 1 action execution, leading to commands that conflict with the current world state. To address this issue, we introduce InSync, the first reinforcement learning (RL) framework for agentic robotics to explicitly align System 2 planning with System 1 execution through turn-level feedback. InSync extends GRPO with a world-state verifier that provides rewards at two stages. Before execution, the verifier checks whether proposed commands account for expected state changes; after execution, it checks whether subsequent plans adapt to actual execution outcomes. The verifier is used only during training, so the planner requires no privileged world-state information at inference. Our framework supports a wide range of low-level policies, including symbolic skill executors, VLAs, and WAMs. Across EB-ALFRED and RoboLab-120, InSync consistently outperforms existing RL baselines with up to 4.5x better training efficiency than GRPO. Furthermore, InSync generalizes to unseen environments and tasks, achieving at least 1.3x higher task success and 3x fewer planning inconsistencies than prior agentic RL methods on EB-Habitat. It also transfers across low-level policies from $π_{0.5}$ to Cosmos3-Nano-Policy without further training.",
+   "url": "https://arxiv.org/abs/2612.04415",
+   "pdf": "https://arxiv.org/pdf/2612.04415",
+   "project": "https://InSync-robotics.github.io",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV",
+    "cs.LG"
+   ],
+   "published": "2026-12-01",
+   "topics": [
+    "Agentic",
+    "RL"
+   ],
+   "kw_score": 32,
+   "relevance": 6,
+   "quality": 6,
+   "tldr": "InSync trains a VLM planner with GRPO plus a training-only world-state verifier so plans stay consistent with low-level policy execution outcomes.",
+   "summary": "VLM planners in System2/System1 stacks often ignore what the low-level policy actually did. InSync rewards plans before and after execution via a world-state verifier used only in training. It beats RL baselines on EB-ALFRED and RoboLab-120 with up to 4.5x better efficiency than GRPO and transfers from pi0.5 to Cosmos3-Nano-Policy executors.",
+   "why": "Useful recipe for training orchestrators over VLA skills, though the gains are at the planning layer, not dexterity.",
+   "rated_by": "claude",
+   "citations": 0
+  },
+  {
    "id": "2612.00694",
    "title": "Instability of Meta-Learning Intrinsic Rewards for Policy Gradient Reinforcement Learning",
    "authors": [
@@ -763,6 +802,39 @@
    "why": "Large WAM pretraining recipe; moderate relevance.",
    "rated_by": "claude",
    "citations": 0
+  },
+  {
+   "id": "2612.02329",
+   "title": "PhysGenHOI: Physics-Conditioned Hand-Object Interaction Video Generation",
+   "authors": [
+    "Binzhu Xie",
+    "Sicheng Zhang",
+    "Hao Xu",
+    "Donghao Zhou",
+    "Muzammal Naseer",
+    "Pheng-Ann Heng",
+    "Shi Qiu"
+   ],
+   "abstract": "Video generation models synthesize visually plausible hand--object interactions, yet visual plausibility does not imply physical validity. How an object is manipulated by a hand depends on both the object's physical properties and the way the hand interacts with it. The same hand action can produce different object responses under different physical conditions. The challenge is therefore to generate hand actions and object responses that are consistent with each other and with the specified physical conditions. We propose PhysGenHOI, a framework that generates hand--object interaction videos aligned with the physical condition. Specifically, we introduce explicit physical reasoning to generate a physics program and verify it in simulation. In addition, we retrieve a hand motion according to the interaction type and fit it to the object, ensuring the coordination between the hand action and the simulated response. The simulated object response and fitted hand motion together form PhysState, which conditions a pretrained video model. Moreover, we apply a dedicated physics-reward optimization to encourage the generated hand and object motions to follow PhysState while maintaining background consistency. Experiments on 300 configurations spanning physical quantities of mass, mass distribution, friction, restitution, torque, and fragility show improved physical consistency and visual realism over state-of-the-art baselines. PhysGenHOI also generates frame-aligned human--robot video pairs in a pick-and-place case, demonstrating potential use in scalable robot learning. Project page: https://binzhuxie.github.io/PhysGenHOI/.",
+   "url": "https://arxiv.org/abs/2612.02329",
+   "pdf": "https://arxiv.org/pdf/2612.02329",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-01",
+   "topics": [
+    "Video",
+    "Dex",
+    "RL"
+   ],
+   "kw_score": 19,
+   "relevance": 5,
+   "quality": 5,
+   "tldr": "PhysGenHOI generates hand-object interaction videos consistent with specified physical properties via a simulated physics program and retrieved hand motion.",
+   "summary": "Video models produce plausible but physically invalid hand-object interactions. PhysGenHOI reasons out a physics program verified in simulation and retrieves and fits a hand motion to the object, conditioning generation on both. It improves physical consistency of generated HOI videos.",
+   "why": "Physics-grounded HOI video could become synthetic dexterous data, but this is a graphics paper for now.",
+   "rated_by": "claude"
   },
   {
    "id": "2612.01738",
@@ -1076,41 +1148,6 @@
    "citations": 0
   },
   {
-   "id": "2612.04415",
-   "title": "InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning",
-   "authors": [
-    "Junwei Yu",
-    "Tsung-Han Wu",
-    "Zirui Wang",
-    "Fangzhou Zhao",
-    "Guanyou Li",
-    "Joseph E. Gonzalez",
-    "Adam Yala",
-    "David M. Chan",
-    "XuDong Wang",
-    "Trevor Darrell"
-   ],
-   "abstract": "Combining System 2 VLM planners with System 1 low-level policies is a powerful approach to agentic robotics. However, existing VLM planners often fail to track the outcomes of System 1 action execution, leading to commands that conflict with the current world state. To address this issue, we introduce InSync, the first reinforcement learning (RL) framework for agentic robotics to explicitly align System 2 planning with System 1 execution through turn-level feedback. InSync extends GRPO with a world-state verifier that provides rewards at two stages. Before execution, the verifier checks whether proposed commands account for expected state changes; after execution, it checks whether subsequent plans adapt to actual execution outcomes. The verifier is used only during training, so the planner requires no privileged world-state information at inference. Our framework supports a wide range of low-level policies, including symbolic skill executors, VLAs, and WAMs. Across EB-ALFRED and RoboLab-120, InSync consistently outperforms existing RL baselines with up to 4.5x better training efficiency than GRPO. Furthermore, InSync generalizes to unseen environments and tasks, achieving at least 1.3x higher task success and 3x fewer planning inconsistencies than prior agentic RL methods on EB-Habitat. It also transfers across low-level policies from $π_{0.5}$ to Cosmos3-Nano-Policy without further training.",
-   "url": "https://arxiv.org/abs/2612.04415",
-   "pdf": "https://arxiv.org/pdf/2612.04415",
-   "project": "https://InSync-robotics.github.io",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.CV",
-    "cs.LG"
-   ],
-   "published": "2026-12-01",
-   "topics": [
-    "Agentic",
-    "RL"
-   ],
-   "kw_score": 32,
-   "tldr": "To address this issue, we introduce InSync, the first reinforcement learning (RL) framework for agentic robotics to explicitly align System 2 planning with System 1 execution through turn-level feedback.",
-   "summary": "To address this issue, we introduce InSync, the first reinforcement learning (RL) framework for agentic robotics to explicitly align System 2 planning with System 1 execution through turn-level feedback. Across EB-ALFRED and RoboLab-120, InSync consistently outperforms existing RL baselines with up to 4.5x better training efficiency than GRPO.",
-   "citations": 0
-  },
-  {
    "id": "2612.00917",
    "title": "Can VLMs Reason When to Stop for Human Safety?",
    "authors": [
@@ -1413,36 +1450,6 @@
    "kw_score": 12,
    "tldr": "To address this, we propose the Action Field Policy (AFP), which expresses this relation through where its output is read rather than through the observation or the gripper's position on the table as an input.",
    "summary": "To address this, we propose the Action Field Policy (AFP), which expresses this relation through where its output is read rather than through the observation or the gripper's position on the table as an input. Experiments show that policies trained on a single robot transfer zero-shot to nine simulated robots while retaining 86-100% of their source success rates and from a real xArm7 to a Dobot CR5A while retaining 84-100%, exceeding the best baseline on every task.",
-   "citations": 0
-  },
-  {
-   "id": "2612.01427",
-   "title": "DQ-Flow: Depth-Supervised Query Flow Matching for Humanoid Whole-Body Loco-Manipulation",
-   "authors": [
-    "Xinyi Liao",
-    "Yibo Wang",
-    "Hongyi Chen",
-    "Kairan Yao",
-    "Jincheng Fu",
-    "Xiaoyu Ren",
-    "Xueyun Wang"
-   ],
-   "abstract": "Humanoid loco-manipulation requires a robot to coordinate object manipulation with whole-body motions, which continuously change the viewpoint and body configuration, making it challenging for visuomotor policies to maintain reliable execution. To address these challenges, we present an integrated framework that couples a hybrid whole-body execution interface with \\textbf{DQ-Flow}, a depth-supervised visuomotor policy for reference generation. The execution interface combines RL-based tracking of root and knee/ankle references with direct waist-arm and gripper commands, and synchronizes these control paths during asynchronous replanning. DQ-Flow predicts references for this interface from RGB observations and proprioception. During training, learnable depth and action queries interact over a shared RGB-proprioceptive spatiotemporal representation, while auxiliary depth supervision encourages query features to capture geometric information useful for action generation. The resulting query representation conditions a flow-matching U-Net through a residual adapter. Depth is only used for training, and we just need a single head-mounted RGB stream and proprioception at deployment. We evaluate the full system on four real-world loco-manipulation tasks using a 27-DoF humanoid, with task-specific policies trained from 100 demonstrations per task. DQ-Flow achieves 61/80 strict successes (76.25\\%), compared to 36/80 (45.00\\%) for FM U-Net (Base) under the same control and execution settings. A matched $2\\times2$ ablation shows complementary benefits from depth supervision and query conditioning, with their combination achieving the best overall performance. Experiments demonstrate reliable whole-body execution under asynchronous replanning across the evaluated real-world humanoid loco-manipulation tasks.",
-   "url": "https://arxiv.org/abs/2612.01427",
-   "pdf": "https://arxiv.org/pdf/2612.01427",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI"
-   ],
-   "published": "2026-12-01",
-   "topics": [
-    "GenModel",
-    "IL"
-   ],
-   "kw_score": 12,
-   "tldr": "To address these challenges, we present an integrated framework that couples a hybrid whole-body execution interface with \\textbf{DQ-Flow}, a depth-supervised visuomotor policy for reference generation.",
-   "summary": "To address these challenges, we present an integrated framework that couples a hybrid whole-body execution interface with \\textbf{DQ-Flow}, a depth-supervised visuomotor policy for reference generation. DQ-Flow achieves 61/80 strict successes (76.25\\%), compared to 36/80 (45.00\\%) for FM U-Net (Base) under the same control and execution settings.",
    "citations": 0
   }
  ],
