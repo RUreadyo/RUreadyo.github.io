@@ -1,13 +1,13 @@
 {
  "date": "2026-12-03",
- "generated_at": "2026-12-08T02:46:48+00:00",
+ "generated_at": "2026-12-08T14:09:57+00:00",
  "ranker": "Claude",
- "overview": "A strong day for dexterity and touch. Toccata learns hand-object tracking through world-model gradients with 28x less compute than PPO, and DexTacHIL-RL runs real-world visuo-tactile RL on a 16-DoF hand, where touch raises success from 43% to 90%. Agentic Data Curation shows that coding agents can fix demo flaws and lift policy success from 34.5% to 98%. Tactile-for-VLA work is a clear theme: TACMI, SeeingTouch and GuidedVTLA each bring touch into pretrained policies in different ways, and DexNDF adds a score-based cross-embodiment hand prior.",
+ "overview": "A short day led by DOLA, a clean delta-observation latent action model from the Pinto group for learning from action-free video. Psi-0.1 shows a world model's predicted future image steering a VLA for minutes of humanoid loco-manipulation. For hand hardware, the in-situ torque calibration paper is a practical sim-to-real aid.",
  "stats": {
   "papers": 352,
   "cs_ro": 129,
   "relevant": 203,
-  "rated": 33
+  "rated": 38
  },
  "top_picks": [
   {
@@ -144,6 +144,39 @@
    "citations": 0
   },
   {
+   "id": "2612.06459",
+   "title": "Few-shot Task Learning via Compositional Concept Inference",
+   "authors": [
+    "Hanming Ye",
+    "Yiding Song",
+    "Yilun Du"
+   ],
+   "abstract": "Humans can learn new tasks from just a few demonstrations. Prior methods like behavior cloning struggle to replicate this ability because they imitate demonstrations without learning the underlying concepts, such as goals, positional relations, and constraints. To address this challenge, we propose COIN, an approach that solves novel tasks by inferring familiar concepts from contextual demonstrations then composing them. We implement this approach with a diffusion model, and show that it is effective at few-shot learning across diverse domains. On tasks including object rearrangement and goal-oriented navigation, COIN recombines previously seen concepts to solve novel tasks at inference time. On the LIBERO robotics benchmark, COIN achieves a 96.6% average success rate on LIBERO-90, matching pretrained policies such as $π_0$ with roughly $7\\times$ fewer parameters. When fine-tuning on unseen tasks with limited demonstrations, COIN outperforms baselines by an increased margin, highlighting the advantage of concept inference over end-to-end policy adaptation in the few-shot regime. The website and code for this paper can be found at https://compositional-concepts.github.io/.",
+   "url": "https://arxiv.org/abs/2612.06459",
+   "pdf": "https://arxiv.org/pdf/2612.06459",
+   "project": "https://compositional-concepts.github.io/",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-03",
+   "topics": [
+    "IL",
+    "GenModel"
+   ],
+   "tracked_authors": [
+    "Yilun Du"
+   ],
+   "kw_score": 25,
+   "relevance": 6,
+   "quality": 6,
+   "tldr": "COIN infers and composes familiar concepts from a few demos with a diffusion model to solve novel tasks.",
+   "summary": "Behavior cloning imitates without learning goals or constraints. COIN infers concepts (goals, relations, constraints) from contextual demonstrations and composes them in a diffusion model. It reaches 96.6% on LIBERO-90, matching pi0 with about 7x fewer parameters, and does few-shot learning in rearrangement and navigation.",
+   "why": "Compositional diffusion for few-shot task learning (Yilun Du); a different angle on generative policies.",
+   "venue": "NeurIPS 2026",
+   "rated_by": "claude"
+  },
+  {
    "id": "2612.05625",
    "title": "Act with Sight, Verify by Touch: Adapting VLAs to Object Insertion via Tactile Memory Retrieval",
    "authors": [
@@ -213,6 +246,45 @@
    "tldr": "SeeingTouch renders tactile signals on a gripper-mounted RGB display so vision-only policies perceive touch through their cameras.",
    "summary": "Visuotactile policies are usually tied to sensor-specific encoders. SeeingTouch converts tactile readings into a canonical contact image shown on a physical display, plus a training-only action-conditioned tactile predictive loss. Over 1,400 real trials it reaches 68.3% on six contact-rich tasks against 49.2% for the best tactile-encoder baseline, using 14.9M vs 102.6M parameters, and transfers to unseen sensors at 65%.",
    "why": "A clever, sensor-agnostic way to add touch to pretrained vision policies.",
+   "rated_by": "claude",
+   "citations": 0
+  },
+  {
+   "id": "2612.06391",
+   "title": "DOLA: Latent Action Representation Learning from Delta Observations",
+   "authors": [
+    "Zichen Jeff Cui",
+    "Gaoyue Zhou",
+    "Pierrick Rugery",
+    "Hengkai Pan",
+    "Bowen Tan",
+    "Yann LeCun",
+    "Lerrel Pinto"
+   ],
+   "abstract": "Latent action models aim to learn action representations from video, enabling visuomotor learning beyond action-labeled demonstrations. Since actions cause state changes, their representations should reflect the visual changes they produce. We present DOLA (Delta-Observation Latent Actions), which builds this prior into a jointly learned visual encoder and inverse dynamics model: latent actions are constructed from differences between consecutive observation embeddings, with autoregressive forward prediction and action grounding shaping the representation. We then evaluate latent action models as action representation learners using two standard measures: linear probing of frozen representations, and downstream task performance of policies trained in latent action space. On simulated benchmarks, DOLA achieves the lowest linear probe error on three manipulation benchmarks, and strong downstream policy performance across all four environments, using less than 7% of the parameters of the strongest baseline. Trained on unpaired demonstrations from two robot embodiments, DOLA learns shared action structure that supports cross-embodiment transfer. On a real Franka arm, a single model trained on random task-agnostic calibration data enables zero-shot execution of generated video plans across diverse manipulation tasks, including language-conditioned object pickup in clutter. Videos are available at https://dola-ssl.github.io",
+   "url": "https://arxiv.org/abs/2612.06391",
+   "pdf": "https://arxiv.org/pdf/2612.06391",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV",
+    "cs.LG"
+   ],
+   "published": "2026-12-03",
+   "topics": [
+    "IL",
+    "FM",
+    "WM"
+   ],
+   "tracked_authors": [
+    "Lerrel Pinto"
+   ],
+   "kw_score": 19,
+   "relevance": 7,
+   "quality": 7,
+   "tldr": "DOLA learns latent actions from differences of consecutive observation embeddings, evaluated by linear probing and downstream policy performance.",
+   "summary": "Latent action models should reflect the visual changes actions cause. DOLA jointly learns an encoder and inverse dynamics where latent actions are deltas of observation embeddings, shaped by autoregressive forward prediction and action grounding. It achieves the lowest linear-probe error on three manipulation benchmarks and strong downstream policies.",
+   "why": "Clean idea from the Pinto group for learning from action-free video, a data source me cares about.",
    "rated_by": "claude",
    "citations": 0
   },
@@ -360,6 +432,48 @@
    "summary": "Single-decode VLAs can derail on one out-of-phase chunk, and scalar selectors lose information. Pass-Critic grounds candidates in inferred progress with four-way decisions and stores experience to avoid repeated mistakes.",
    "why": "A test-time chunk selection approach that relates to action chunking reliability.",
    "venue": "AAAI 2027",
+   "rated_by": "claude",
+   "citations": 0
+  },
+  {
+   "id": "2612.06431",
+   "title": "$Ψ_{0.1}$: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation",
+   "authors": [
+    "Hongyi Jing",
+    "Jionghao Wang",
+    "Songlin Wei",
+    "Weiduo Yuan",
+    "Liang Heng",
+    "Haoyi Lin",
+    "Yunwan Fu",
+    "Junsoo Kim",
+    "Andrew Park",
+    "Xiawei Liu",
+    "Muchen Xu",
+    "Xin Li",
+    "Wenping Wang",
+    "Di Huang",
+    "Yue Wang"
+   ],
+   "abstract": "Vision-language-action models predict action chunks efficiently but tend to blindly follow training trajectories when facing out-of-domain tasks. While world models generalize more robustly, their longer inference times hinder humanoid loco-manipulation, which demands real-time execution. Combining the best of both, we present $Ψ_{0.1}$, a hybrid humanoid foundation model with unprecedented steerability that enables up to five minutes of autonomous execution on long-horizon, whole-body loco-manipulation tasks. Specifically, we first train a predictor: a time-conditioned image world model that predicts a future image to steer task execution. We then re-purpose an existing VLA model, which predicts actions from only the current observation, to also condition on a future image. It acts as a planner in action space, steering the humanoid from the current observation toward the future image. Finally, we implement a real-time execution pipeline that streams actions to a whole-body controller, enabling more diverse motions, such as kicking and bending, that are challenging for a decoupled controller. To obtain steerability, we draw on priors from the existing image generation model and further condition it on the time horizon and language instruction. In addition, we pretrain the VLA model with variable-length action chunk prediction, allowing it to better understand the dynamics between the current observation and future image. Compared with baselines, $Ψ_{0.1}$ generalizes better, follows language instructions more reliably, and succeeds more often on long-horizon tasks. Across seven real-world tasks, our model achieves the highest overall performance, outperforming the strongest baseline by 25% in success rate in novel scenes with unseen objects and layouts, and by 43% in task progress on cross-task transitions, supporting whole-body loco-manipulation tasks lasting up to five minutes.",
+   "url": "https://arxiv.org/abs/2612.06431",
+   "pdf": "https://arxiv.org/pdf/2612.06431",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-03",
+   "topics": [
+    "FM",
+    "WM",
+    "IL"
+   ],
+   "kw_score": 27,
+   "relevance": 6,
+   "quality": 7,
+   "tldr": "Humanoid VLA steered by a world model's predicted future image, enabling minutes-long whole-body loco-manipulation.",
+   "summary": "VLAs blindly follow training trajectories out of domain, while world models are slow. Psi-0.1 trains a time-conditioned image world model to predict a future goal image and repurposes a VLA to condition on it, acting as an action-space planner. It reports up to five minutes of autonomous long-horizon loco-manipulation.",
+   "why": "A practical hybrid of world-model foresight and fast VLA chunking; relevant to my VLA/WM interests though humanoid-focused.",
    "rated_by": "claude",
    "citations": 0
   },
@@ -653,6 +767,35 @@
    "why": "Directly addresses my interest in history-conditioned policies and why they ignore history.",
    "rated_by": "claude",
    "citations": 0
+  },
+  {
+   "id": "2612.06487",
+   "title": "Bayesian In-Situ Joint-Torque Sensor Calibration for Robotic Hands via Self-Consistency under Contact Constraints",
+   "authors": [
+    "Leon Sievers",
+    "Berthold Bäuml"
+   ],
+   "abstract": "Dexterous manipulation with multi-fingered robotic hands depends on the precise control of contact forces. For torque-controlled hands, achieving the necessary reliability and, especially for learning in simulation, successful sim-to-real transfer relies heavily on accurately calibrated torque sensing. Conventional calibration methodologies, however, are notoriously tedious, often demanding specialized external measurement hardware and partial system disassembly. This paper introduces a novel, autonomous approach that calibrates a complete multi-fingered hand in situ within minutes, simply through pairwise fingertip contacts in multiple configurations. Adding a single external reference measurement then even allows correct metric scaling. The proposed framework exploits the fact that a low-dimensional contact wrench induces a self-consistency constraint on the joint torques of the involved fingers, completely bypassing the need to know the wrench's actual value. Building on this, we present a thorough Bayesian formulation that accounts for sensor and contact-model uncertainty, integrates optional external measurements, and conduct a comprehensive observability analysis. In experiments with the DLR Hand II, our automated procedure achieves a precision on par with the manual benchmark (which requires disassembling the hand) resulting in a force error of only 0.39 N at the fingertip.",
+   "url": "https://arxiv.org/abs/2612.06487",
+   "pdf": "https://arxiv.org/pdf/2612.06487",
+   "project": "https://aidx-lab.org/2026-humanoids-contact/",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-03",
+   "topics": [
+    "Dex",
+    "Control",
+    "FM"
+   ],
+   "kw_score": 17,
+   "relevance": 6,
+   "quality": 6,
+   "tldr": "In-situ Bayesian calibration of joint-torque sensors in a multi-fingered hand using pairwise fingertip contacts.",
+   "summary": "Accurate torque sensing is key for force control and sim-to-real on torque-controlled hands, but calibration is tedious. The method exploits that a low-dimensional contact wrench constrains joint torques of both touching fingers, calibrating the full hand in minutes; one external reference gives metric scale.",
+   "why": "Useful hardware-level trick for dexterous sim-to-real force control, narrow in scope.",
+   "rated_by": "claude"
   },
   {
    "id": "2612.06090",
@@ -1080,6 +1223,33 @@
    "citations": 0
   },
   {
+   "id": "2612.06597",
+   "title": "Context-Aware Failure Recovery for Long-Horizon Agentic Robot Task Execution",
+   "authors": [
+    "Gyuree Kang",
+    "David Hyunchul Shim"
+   ],
+   "abstract": "Executing natural-language goals over long horizons requires robots to connect high-level task reasoning with the constraints and failures of physical execution. Existing modular systems can detect planning or execution failures, but determining whether to repair the current plan, replan, or terminate requires reasoning over the task and failure context. Any corrective action must also use parameters grounded in the current state. We present an agentic robot system that combines VLM-based task planning, symbolic plan validation, primitive action execution, and a unified failure recovery model. Planning and execution failures are represented through a common structured context and processed by the same recovery model. The model performs structured recovery prediction by combining recovery-strategy classification, corrective-action classification, and action-conditioned parameter ranking over context-dependent candidates. This allows corrective actions to use parameters that vary with the task and environment without relying on free-form generation or a fixed parameter vocabulary. On a 100-sample recovery evaluation, the proposed model achieves 87.0\\% overall accuracy with 0.025\\,s inference time per sample, outperforming the evaluated baseline approaches. We further validate the integrated system on a real-world mobile manipulator across three tasks, including a long-horizon multi-floor delivery task, where it recovers from both planning violations and physical execution failures.",
+   "url": "https://arxiv.org/abs/2612.06597",
+   "pdf": "https://arxiv.org/pdf/2612.06597",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-03",
+   "topics": [
+    "Agentic"
+   ],
+   "kw_score": 24,
+   "relevance": 4,
+   "quality": 5,
+   "tldr": "VLM planning plus a unified failure-recovery model that chooses to repair, replan, or terminate with grounded parameters.",
+   "summary": "Long-horizon agentic execution needs to decide how to react to planning and execution failures. The system represents both failure types in a common structured context and predicts recovery strategy, corrective action, and ranked parameters. Evaluated on long-horizon task execution with primitive actions.",
+   "why": "Solid agentic-robotics systems work, but primitive-based and modest in insight for me.",
+   "rated_by": "claude",
+   "citations": 0
+  },
+  {
    "id": "2612.05088",
    "title": "EgoWearGen: Egocentric Video Generation for Diverse Wearable Cameras from Third-Person Videos",
    "authors": [
@@ -1178,67 +1348,6 @@
    "citations": 0
   },
   {
-   "id": "2612.06431",
-   "title": "$Ψ_{0.1}$: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation",
-   "authors": [
-    "Hongyi Jing",
-    "Jionghao Wang",
-    "Songlin Wei",
-    "Weiduo Yuan",
-    "Liang Heng",
-    "Haoyi Lin",
-    "Yunwan Fu",
-    "Junsoo Kim",
-    "Andrew Park",
-    "Xiawei Liu",
-    "Muchen Xu",
-    "Xin Li",
-    "Wenping Wang",
-    "Di Huang",
-    "Yue Wang"
-   ],
-   "abstract": "Vision-language-action models predict action chunks efficiently but tend to blindly follow training trajectories when facing out-of-domain tasks. While world models generalize more robustly, their longer inference times hinder humanoid loco-manipulation, which demands real-time execution. Combining the best of both, we present $Ψ_{0.1}$, a hybrid humanoid foundation model with unprecedented steerability that enables up to five minutes of autonomous execution on long-horizon, whole-body loco-manipulation tasks. Specifically, we first train a predictor: a time-conditioned image world model that predicts a future image to steer task execution. We then re-purpose an existing VLA model, which predicts actions from only the current observation, to also condition on a future image. It acts as a planner in action space, steering the humanoid from the current observation toward the future image. Finally, we implement a real-time execution pipeline that streams actions to a whole-body controller, enabling more diverse motions, such as kicking and bending, that are challenging for a decoupled controller. To obtain steerability, we draw on priors from the existing image generation model and further condition it on the time horizon and language instruction. In addition, we pretrain the VLA model with variable-length action chunk prediction, allowing it to better understand the dynamics between the current observation and future image. Compared with baselines, $Ψ_{0.1}$ generalizes better, follows language instructions more reliably, and succeeds more often on long-horizon tasks. Across seven real-world tasks, our model achieves the highest overall performance, outperforming the strongest baseline by 25% in success rate in novel scenes with unseen objects and layouts, and by 43% in task progress on cross-task transitions, supporting whole-body loco-manipulation tasks lasting up to five minutes.",
-   "url": "https://arxiv.org/abs/2612.06431",
-   "pdf": "https://arxiv.org/pdf/2612.06431",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-03",
-   "topics": [
-    "FM",
-    "WM",
-    "IL"
-   ],
-   "kw_score": 27,
-   "tldr": "Combining the best of both, we present $Ψ_{0.1}$, a hybrid humanoid foundation model with unprecedented steerability that enables up to five minutes of autonomous execution on long-horizon, whole-body loco-manipulation tasks.",
-   "summary": "Combining the best of both, we present $Ψ_{0.1}$, a hybrid humanoid foundation model with unprecedented steerability that enables up to five minutes of autonomous execution on long-horizon, whole-body loco-manipulation tasks. Across seven real-world tasks, our model achieves the highest overall performance, outperforming the strongest baseline by 25% in success rate in novel scenes with unseen objects and layouts, and by 43% in task progress on cross-task transitions, supporting whole-body loco-manipulation tasks lasting up to five minutes.",
-   "citations": 0
-  },
-  {
-   "id": "2612.06597",
-   "title": "Context-Aware Failure Recovery for Long-Horizon Agentic Robot Task Execution",
-   "authors": [
-    "Gyuree Kang",
-    "David Hyunchul Shim"
-   ],
-   "abstract": "Executing natural-language goals over long horizons requires robots to connect high-level task reasoning with the constraints and failures of physical execution. Existing modular systems can detect planning or execution failures, but determining whether to repair the current plan, replan, or terminate requires reasoning over the task and failure context. Any corrective action must also use parameters grounded in the current state. We present an agentic robot system that combines VLM-based task planning, symbolic plan validation, primitive action execution, and a unified failure recovery model. Planning and execution failures are represented through a common structured context and processed by the same recovery model. The model performs structured recovery prediction by combining recovery-strategy classification, corrective-action classification, and action-conditioned parameter ranking over context-dependent candidates. This allows corrective actions to use parameters that vary with the task and environment without relying on free-form generation or a fixed parameter vocabulary. On a 100-sample recovery evaluation, the proposed model achieves 87.0\\% overall accuracy with 0.025\\,s inference time per sample, outperforming the evaluated baseline approaches. We further validate the integrated system on a real-world mobile manipulator across three tasks, including a long-horizon multi-floor delivery task, where it recovers from both planning violations and physical execution failures.",
-   "url": "https://arxiv.org/abs/2612.06597",
-   "pdf": "https://arxiv.org/pdf/2612.06597",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-03",
-   "topics": [
-    "Agentic"
-   ],
-   "kw_score": 24,
-   "tldr": "We present an agentic robot system that combines VLM-based task planning, symbolic plan validation, primitive action execution, and a unified failure recovery model.",
-   "summary": "We present an agentic robot system that combines VLM-based task planning, symbolic plan validation, primitive action execution, and a unified failure recovery model. On a 100-sample recovery evaluation, the proposed model achieves 87.0\\% overall accuracy with 0.025\\,s inference time per sample, outperforming the evaluated baseline approaches.",
-   "citations": 0
-  },
-  {
    "id": "2612.06518",
    "title": "Beyond Visual Saliency: Physical Consistency-Guided Token Compression for Robust Vision-Language-Action Models",
    "authors": [
@@ -1296,41 +1405,6 @@
    "summary": "This paper presents Repair2Skill, a vision-language-action framework for robotic furniture repair that focuses on repair planning and simulation-based execution validation. Experimental results demonstrate reliable part-damage association, achieving 76.8% mAP on real images, 100% valid repair plan generation under strict constraints, and stable simulation-based validation across diverse repair scenarios.",
    "venue": "AAAI",
    "citations": 1
-  },
-  {
-   "id": "2612.06391",
-   "title": "DOLA: Latent Action Representation Learning from Delta Observations",
-   "authors": [
-    "Zichen Jeff Cui",
-    "Gaoyue Zhou",
-    "Pierrick Rugery",
-    "Hengkai Pan",
-    "Bowen Tan",
-    "Yann LeCun",
-    "Lerrel Pinto"
-   ],
-   "abstract": "Latent action models aim to learn action representations from video, enabling visuomotor learning beyond action-labeled demonstrations. Since actions cause state changes, their representations should reflect the visual changes they produce. We present DOLA (Delta-Observation Latent Actions), which builds this prior into a jointly learned visual encoder and inverse dynamics model: latent actions are constructed from differences between consecutive observation embeddings, with autoregressive forward prediction and action grounding shaping the representation. We then evaluate latent action models as action representation learners using two standard measures: linear probing of frozen representations, and downstream task performance of policies trained in latent action space. On simulated benchmarks, DOLA achieves the lowest linear probe error on three manipulation benchmarks, and strong downstream policy performance across all four environments, using less than 7% of the parameters of the strongest baseline. Trained on unpaired demonstrations from two robot embodiments, DOLA learns shared action structure that supports cross-embodiment transfer. On a real Franka arm, a single model trained on random task-agnostic calibration data enables zero-shot execution of generated video plans across diverse manipulation tasks, including language-conditioned object pickup in clutter. Videos are available at https://dola-ssl.github.io",
-   "url": "https://arxiv.org/abs/2612.06391",
-   "pdf": "https://arxiv.org/pdf/2612.06391",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.CV",
-    "cs.LG"
-   ],
-   "published": "2026-12-03",
-   "topics": [
-    "FM",
-    "WM",
-    "IL"
-   ],
-   "tracked_authors": [
-    "Lerrel Pinto"
-   ],
-   "kw_score": 19,
-   "tldr": "We present DOLA (Delta-Observation Latent Actions), which builds this prior into a jointly learned visual encoder and inverse dynamics model: latent actions are constructed from differences between consecutive observation embeddings, with autoregressive forward prediction and…",
-   "summary": "We present DOLA (Delta-Observation Latent Actions), which builds this prior into a jointly learned visual encoder and inverse dynamics model: latent actions are constructed from differences between consecutive observation embeddings, with autoregressive forward prediction and action grounding shaping the representation. On simulated benchmarks, DOLA achieves the lowest linear probe error on three manipulation benchmarks, and strong downstream policy performance across all four environments, using less than 7% of the parameters of the strongest baseline.",
-   "citations": 0
   },
   {
    "id": "2612.05844",
