@@ -1,13 +1,13 @@
 {
  "date": "2026-12-14",
- "generated_at": "2026-12-16T06:19:36+00:00",
+ "generated_at": "2026-12-16T14:09:29+00:00",
  "ranker": "Claude",
- "overview": "The best day of the batch for dexterous learning from humans and touch. ImPress collects 7,100 VR demos in simulation with contact-pressure fields to guide retargeting, CoMaR proposes a morphology-agnostic contact-map interface captured with a 241-taxel exoskeleton, and SuperDexGen converts egocentric videos into dexterous demos. DexMemArena adds a benchmark for visual and tactile memory in hands, and WindowWorld0 offers design-level lessons for joint video-action foundation models.",
+ "overview": "The standout is SPC from Malik and Abbeel: frontier VLMs supply intermediate rewards and privileged text state to the critic, making real-world RL work on contact-rich tasks like cap unscrewing. Also worth a look are the controlled study of what a VLM planner should tell a VLA, and Human, Meta-Human, Humanoid for turning third-person videos into dexterous whole-body data. RoboWorld4D offers a fast 3D-flow world model as policy guidance.",
  "stats": {
   "papers": 283,
   "cs_ro": 106,
   "relevant": 179,
-  "rated": 23
+  "rated": 27
  },
  "top_picks": [
   {
@@ -86,6 +86,45 @@
    "why": "Contact-centric human-to-robot dexterous transfer with dense tactile capture hits two core reader interests.",
    "rated_by": "claude",
    "citations": 0
+  },
+  {
+   "id": "2612.23433",
+   "title": "Semi-Privileged Critics for Real-World RL",
+   "authors": [
+    "Himanshu Gaurav Singh",
+    "Fazal Mittu",
+    "Pieter Abbeel",
+    "Jitendra Malik",
+    "Angjoo Kanazawa",
+    "Abhishek Gupta"
+   ],
+   "abstract": "We introduce RL with Semi-Privileged Critics (SPC), which uses a frontier Vision-Language Model not only to assign intermediate rewards, but also to supply asymmetric state conditioning for critic learning in real-world off-policy reinforcement learning. SPC proposes to use frontier VLMs to extract two signals for the critic: (i) binary intermediate rewards upon verified subtask completions, and (ii) text-based high-level state attributes relevant to task-progress that are appended exclusively to the critic input. Intermediate rewards simplify credit assignment by shortening the horizons over which TD learning must bootstrap, while the state attributes simplify value estimation by supplying features that the critic would, otherwise, have to learn in latent space by predicting TD targets from raw observations. We find that this semi-privileged information substantially improves real-world RL. Across a suite of long-horizon, contact-rich manipulation tasks: including loading dishes into a dishrack, extracting credit cards from thin card holders, installing phones into protective cases, cleaning up a table, and unscrewing bottle caps, SPC improves success rates and increases execution throughput by 2.64x on average. Additional details and videos can be found at https://spc-rl.github.io",
+   "url": "https://arxiv.org/abs/2612.23433",
+   "pdf": "https://arxiv.org/pdf/2612.23433",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.LG",
+    "cs.RO"
+   ],
+   "published": "2026-12-14",
+   "topics": [
+    "RL",
+    "Dex",
+    "FM"
+   ],
+   "tracked_authors": [
+    "Pieter Abbeel",
+    "Jitendra Malik",
+    "Abhishek Gupta"
+   ],
+   "kw_score": 35,
+   "relevance": 8,
+   "quality": 8,
+   "tldr": "SPC uses a frontier VLM to give real-world off-policy RL critics intermediate subtask rewards and text state attributes as privileged critic inputs.",
+   "summary": "Real-world RL struggles with long-horizon credit assignment and value learning from raw pixels. SPC has a VLM verify subtask completions for binary intermediate rewards and appends text-based progress attributes only to the critic (asymmetric actor-critic). On contact-rich tasks (dish loading, card extraction, phone casing, cap unscrewing) it improves success and raises throughput 2.64x on average.",
+   "why": "Malik/Abbeel real-robot RL with a simple, reusable critic trick for contact-rich manipulation; directly usable for RL fine-tuning.",
+   "rated_by": "claude"
   },
   {
    "id": "2612.22349",
@@ -204,6 +243,43 @@
    "citations": 0
   },
   {
+   "id": "2612.23185",
+   "title": "Human, Meta-Human, Humanoid: One Small Step Toward Scaling Whole-Body Dexterous Humanoid Data from Third-Person Videos",
+   "authors": [
+    "Weijie Shen",
+    "Yitian Liu",
+    "Zhixuan Liang",
+    "Yiming Meng",
+    "Yusen Qin",
+    "Yichao Yan",
+    "XiaoKang Yang",
+    "Feng Yang",
+    "Lei Xu",
+    "Xinping Guan",
+    "Yao Mu"
+   ],
+   "abstract": "Everyday activities offer a rich source of whole-body manipulation demonstrations for humanoid robots. A single third-person camera can capture how people coordinate their hands, shift their weight, and navigate obstacles as they manipulate objects. What would it take to turn these everyday observations into physically executable humanoid demonstrations? We present Human, Meta-Human, Humanoid, a three-stage framework for monocular video. First, Agent-Guided 4D Reconstruction (A4R) fits human and object motion using contact intervals identified by multimodal agents. Within each stable hold, a shared object-relative wrist pose lets clear frames constrain blurred or occluded ones. Second, Contact-Guided Whole-Body Retargeting (CWBR) maps contact regions to robot wrist targets and optimizes posture and foot placement for balance and clearance. Finally, Differentiable World-Model Control (DWMC) trains residual policies for tracking under load by differentiating through predicted object motion and contact. On 18 InterCap clips, A4R achieves a macro contact F1 of 0.941 versus 0.690 for CARI4D-Wild. Across six tasks, 85 of 125 videos yielded whole-body references. Tracking succeeded in 76.7% of 10,880 randomized MuJoCo trials without mid-episode object resets. Project updates will be posted at https://swjthedad.github.io/hmh/.",
+   "url": "https://arxiv.org/abs/2612.23185",
+   "pdf": "https://arxiv.org/pdf/2612.23185",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-14",
+   "topics": [
+    "Dex",
+    "IL",
+    "FM"
+   ],
+   "kw_score": 22,
+   "relevance": 7,
+   "quality": 6,
+   "tldr": "Three-stage pipeline turns monocular third-person human videos into physically executable whole-body dexterous humanoid demonstrations.",
+   "summary": "Agent-guided 4D reconstruction uses contact intervals for hand-object fitting (contact F1 0.941 vs 0.690), contact-guided whole-body retargeting handles balance, and differentiable world-model control trains residual tracking policies. 85 of 125 videos yield references; tracking succeeds in 76.7% of 10,880 randomized MuJoCo trials.",
+   "why": "Scaling dexterous data from human video is a core interest, though results are simulation-only.",
+   "rated_by": "claude"
+  },
+  {
    "id": "2612.21396",
    "title": "Beyond Force History: Coupled Force-Displacement Encoding and Active Probing for Contact-Rich VLAs",
    "authors": [
@@ -237,6 +313,39 @@
   }
  ],
  "roundup": [
+  {
+   "id": "2612.23105",
+   "title": "What Should a Planner Tell an Action Model? An Empirical Study of Context Conditioning in Vision-Language-Action Models",
+   "authors": [
+    "Shuai Liu",
+    "Jiawei Gu",
+    "Li Siyao",
+    "Lingdong Kong",
+    "Jingkang Yang",
+    "Ziwei Liu"
+   ],
+   "abstract": "In agentic robotic systems, a vision-language model (VLM) planner can call a vision-language-action (VLA) model as a tool to execute instructions. This division of labor raises a natural question: what should the VLM tell the VLA? Existing work shows that added text can help, but bundles text cues, phrasings, and training recipes together without isolating what actually matters. To uncover the properties of context conditioning in VLAs, we decompose context into four levels (perception, knowledge, memory, and prediction) and vary one factor at a time across six VLA families and three benchmarks through controlled experiments. Across the tested settings, we find that (1) visible details fail and only unobserved information helps when trained in, (2) VLAs encode useless text anyway, with layer-wise probing showing even zero-gain text carried into action prediction, (3) redundant context is not free, as longer rewrites and alternative formats add no consistent gain, yet success can still drop by up to 91 points when it is removed, and (4) in our main comparison on seven RoboMME tasks, training VLAs on full outputs from 9B and 27B planners improves success by 15 to 35 points over instruction only. When only the current subgoal is passed, VLAs trained on ground-truth subgoals also benefit from both planners. These findings suggest passing concise, action-relevant information the policy cannot see or infer and matching training to the context provided at deployment.",
+   "url": "https://arxiv.org/abs/2612.23105",
+   "pdf": "https://arxiv.org/pdf/2612.23105",
+   "project": "https://choiszt.github.io/context-for-vla",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.RO"
+   ],
+   "published": "2026-12-14",
+   "topics": [
+    "Agentic",
+    "FM"
+   ],
+   "kw_score": 23,
+   "relevance": 6,
+   "quality": 7,
+   "tldr": "Controlled study of what text context a VLM planner should pass a VLA, across six VLA families and three benchmarks.",
+   "summary": "Decomposes planner-to-VLA context into perception, knowledge, memory and prediction and varies one factor at a time. Visible details don't help, only unobserved info does; VLAs encode even useless text; training on full 9B/27B planner outputs improves RoboMME success by 15-35 points over instruction-only.",
+   "why": "Practical guidance for anyone designing hierarchical VLM-to-VLA interfaces.",
+   "rated_by": "claude"
+  },
   {
    "id": "2612.21809",
    "title": "Policy-Conditioned Agentic Teaching: LLMs as Teachers that Improve VLA Performance at the Competence Frontier",
@@ -366,6 +475,41 @@
    "why": "Clever data recipe for learning from human demos.",
    "rated_by": "claude",
    "citations": 0
+  },
+  {
+   "id": "2612.23210",
+   "title": "RoboWorld4D: A Coherent 4D World Model Toward Real-Time Scene Forecasting for Robotic Manipulation",
+   "authors": [
+    "Penglin Li",
+    "Weihang Li",
+    "Wanli Ma",
+    "Qizhen Ying",
+    "Yuan Feng",
+    "Brian Sheil",
+    "Guangming Wang",
+    "Benjamin Busam"
+   ],
+   "abstract": "Predictive world models for robotic manipulation face a trade-off between computational cost and physical fidelity. While generative video and latent models require heavy computation and lack metric 3D precision, point-based approaches either compute dense flow across static backgrounds or track isolated query points without capturing the coherent motion of interacting scenes. We introduce RoboWorld4D, a 4D world model that predicts metric 3D scene motion at arbitrary query locations in a single feed-forward pass. By separating scene encoding from trajectory decoding, RoboWorld4D focuses computation selectively on interacting bodies. To capture the intrinsic co-motion of the physical world without object masks, we introduce Rigid Motion Coupling (RMC), which estimates pairwise motion affinities and pulls point predictions towards shared rigid motions via differentiable registration. RoboWorld4D integrates physically coherent trajectories as an explicit 3D goal flow to guide a closed-loop action policy. Across simulation benchmarks, RoboWorld4D achieves success rates of 96.1% on LIBERO and 87.2% on ManiSkill3 while running nearly 20$\\times$ faster than Diffusion Transformer-based baselines. On a Franka arm, RoboWorld4D turns coherent 3D scene forecasts into real-time guidance at 10 Hz, outperforming the evaluated real-world baselines in success rate and efficiency, with a success rate exceeding that of the Diffusion-Transformer baseline by over 2$\\times$. Project page: https://cnlintum.github.io/RoboWorld4D/",
+   "url": "https://arxiv.org/abs/2612.23210",
+   "pdf": "https://arxiv.org/pdf/2612.23210",
+   "project": "https://cnlintum.github.io/RoboWorld4D/",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV"
+   ],
+   "published": "2026-12-14",
+   "topics": [
+    "WM",
+    "GenModel"
+   ],
+   "kw_score": 16,
+   "relevance": 6,
+   "quality": 6,
+   "tldr": "RoboWorld4D predicts metric 3D scene motion at query points in one pass and uses it as goal flow for a real-time policy.",
+   "summary": "A feed-forward 4D world model with Rigid Motion Coupling pulls point predictions toward shared rigid motions without masks. It reaches 96.1% on LIBERO and 87.2% on ManiSkill3, ~20x faster than DiT baselines, and runs at 10 Hz on a Franka with over 2x the DiT baseline's success.",
+   "why": "Fast 3D-flow world model as policy guidance is a lightweight alternative to video WAMs.",
+   "rated_by": "claude"
   },
   {
    "id": "2612.22083",
@@ -804,153 +948,6 @@
    "citations": 0
   },
   {
-   "id": "2612.23433",
-   "title": "Semi-Privileged Critics for Real-World RL",
-   "authors": [
-    "Himanshu Gaurav Singh",
-    "Fazal Mittu",
-    "Pieter Abbeel",
-    "Jitendra Malik",
-    "Angjoo Kanazawa",
-    "Abhishek Gupta"
-   ],
-   "abstract": "We introduce RL with Semi-Privileged Critics (SPC), which uses a frontier Vision-Language Model not only to assign intermediate rewards, but also to supply asymmetric state conditioning for critic learning in real-world off-policy reinforcement learning. SPC proposes to use frontier VLMs to extract two signals for the critic: (i) binary intermediate rewards upon verified subtask completions, and (ii) text-based high-level state attributes relevant to task-progress that are appended exclusively to the critic input. Intermediate rewards simplify credit assignment by shortening the horizons over which TD learning must bootstrap, while the state attributes simplify value estimation by supplying features that the critic would, otherwise, have to learn in latent space by predicting TD targets from raw observations. We find that this semi-privileged information substantially improves real-world RL. Across a suite of long-horizon, contact-rich manipulation tasks: including loading dishes into a dishrack, extracting credit cards from thin card holders, installing phones into protective cases, cleaning up a table, and unscrewing bottle caps, SPC improves success rates and increases execution throughput by 2.64x on average. Additional details and videos can be found at https://spc-rl.github.io",
-   "url": "https://arxiv.org/abs/2612.23433",
-   "pdf": "https://arxiv.org/pdf/2612.23433",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.LG",
-    "cs.RO"
-   ],
-   "published": "2026-12-14",
-   "topics": [
-    "Dex",
-    "RL",
-    "FM"
-   ],
-   "tracked_authors": [
-    "Pieter Abbeel",
-    "Jitendra Malik",
-    "Abhishek Gupta"
-   ],
-   "kw_score": 35,
-   "tldr": "We introduce RL with Semi-Privileged Critics (SPC), which uses a frontier Vision-Language Model not only to assign intermediate rewards, but also to supply asymmetric state conditioning for critic learning in real-world off-policy reinforcement learning.",
-   "summary": "We introduce RL with Semi-Privileged Critics (SPC), which uses a frontier Vision-Language Model not only to assign intermediate rewards, but also to supply asymmetric state conditioning for critic learning in real-world off-policy reinforcement learning. We find that this semi-privileged information substantially improves real-world RL."
-  },
-  {
-   "id": "2612.23105",
-   "title": "What Should a Planner Tell an Action Model? An Empirical Study of Context Conditioning in Vision-Language-Action Models",
-   "authors": [
-    "Shuai Liu",
-    "Jiawei Gu",
-    "Li Siyao",
-    "Lingdong Kong",
-    "Jingkang Yang",
-    "Ziwei Liu"
-   ],
-   "abstract": "In agentic robotic systems, a vision-language model (VLM) planner can call a vision-language-action (VLA) model as a tool to execute instructions. This division of labor raises a natural question: what should the VLM tell the VLA? Existing work shows that added text can help, but bundles text cues, phrasings, and training recipes together without isolating what actually matters. To uncover the properties of context conditioning in VLAs, we decompose context into four levels (perception, knowledge, memory, and prediction) and vary one factor at a time across six VLA families and three benchmarks through controlled experiments. Across the tested settings, we find that (1) visible details fail and only unobserved information helps when trained in, (2) VLAs encode useless text anyway, with layer-wise probing showing even zero-gain text carried into action prediction, (3) redundant context is not free, as longer rewrites and alternative formats add no consistent gain, yet success can still drop by up to 91 points when it is removed, and (4) in our main comparison on seven RoboMME tasks, training VLAs on full outputs from 9B and 27B planners improves success by 15 to 35 points over instruction only. When only the current subgoal is passed, VLAs trained on ground-truth subgoals also benefit from both planners. These findings suggest passing concise, action-relevant information the policy cannot see or infer and matching training to the context provided at deployment.",
-   "url": "https://arxiv.org/abs/2612.23105",
-   "pdf": "https://arxiv.org/pdf/2612.23105",
-   "project": "https://choiszt.github.io/context-for-vla",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.RO"
-   ],
-   "published": "2026-12-14",
-   "topics": [
-    "FM",
-    "Agentic"
-   ],
-   "kw_score": 23,
-   "tldr": "In agentic robotic systems, a vision-language model (VLM) planner can call a vision-language-action (VLA) model as a tool to execute instructions.",
-   "summary": "In agentic robotic systems, a vision-language model (VLM) planner can call a vision-language-action (VLA) model as a tool to execute instructions. Across the tested settings, we find that (1) visible details fail and only unobserved information helps when trained in, (2) VLAs encode useless text anyway, with layer-wise probing showing even zero-gain text carried into action prediction, (3) redundant context is not free, as longer rewrites and alternative formats add no consistent gain, yet success can still drop by up to 91 points when it is removed, and (4) in our main comparison on seven RoboMME tasks, training VLAs on full outputs from 9B and 27B planners improves success by 15 to 35 points over instruction only."
-  },
-  {
-   "id": "2612.23185",
-   "title": "Human, Meta-Human, Humanoid: One Small Step Toward Scaling Whole-Body Dexterous Humanoid Data from Third-Person Videos",
-   "authors": [
-    "Weijie Shen",
-    "Yitian Liu",
-    "Zhixuan Liang",
-    "Yiming Meng",
-    "Yusen Qin",
-    "Yichao Yan",
-    "XiaoKang Yang",
-    "Feng Yang",
-    "Lei Xu",
-    "Xinping Guan",
-    "Yao Mu"
-   ],
-   "abstract": "Everyday activities offer a rich source of whole-body manipulation demonstrations for humanoid robots. A single third-person camera can capture how people coordinate their hands, shift their weight, and navigate obstacles as they manipulate objects. What would it take to turn these everyday observations into physically executable humanoid demonstrations? We present Human, Meta-Human, Humanoid, a three-stage framework for monocular video. First, Agent-Guided 4D Reconstruction (A4R) fits human and object motion using contact intervals identified by multimodal agents. Within each stable hold, a shared object-relative wrist pose lets clear frames constrain blurred or occluded ones. Second, Contact-Guided Whole-Body Retargeting (CWBR) maps contact regions to robot wrist targets and optimizes posture and foot placement for balance and clearance. Finally, Differentiable World-Model Control (DWMC) trains residual policies for tracking under load by differentiating through predicted object motion and contact. On 18 InterCap clips, A4R achieves a macro contact F1 of 0.941 versus 0.690 for CARI4D-Wild. Across six tasks, 85 of 125 videos yielded whole-body references. Tracking succeeded in 76.7% of 10,880 randomized MuJoCo trials without mid-episode object resets. Project updates will be posted at https://swjthedad.github.io/hmh/.",
-   "url": "https://arxiv.org/abs/2612.23185",
-   "pdf": "https://arxiv.org/pdf/2612.23185",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-14",
-   "topics": [
-    "Dex",
-    "IL",
-    "FM"
-   ],
-   "kw_score": 22,
-   "tldr": "We present Human, Meta-Human, Humanoid, a three-stage framework for monocular video.",
-   "summary": "We present Human, Meta-Human, Humanoid, a three-stage framework for monocular video. On 18 InterCap clips, A4R achieves a macro contact F1 of 0.941 versus 0.690 for CARI4D-Wild."
-  },
-  {
-   "id": "2612.23092",
-   "title": "BitVLA on an Edge FPGA: Ternary Vision-Language-Action Inference End to End",
-   "authors": [
-    "Sangram Rout"
-   ],
-   "abstract": "Vision-language-action (VLA) models turn camera images and an instruction into robot actions, and are usually served on GPUs. Ternary (1.58-bit) weights make edge FPGAs a plausible target. We run BitVLA, a 2.82-billion-parameter ternary VLA, end to end on an AMD Kria KV260 board. Four fabric engines stream the ternary matrices from DDR, and an integer attention unit of our own serves both the language model and the vision encoder. The method rests on three rules. Every build must return its baseline's output bytes on the board. Every change of arithmetic becomes a new baseline, tied through a PC model and a GPU emulator to closed-loop task success. Every board run is preceded by a frozen prediction of its speed. One 8-action chunk takes 15.24 s and 96 J (module power), 51$\\times$ faster than the board's CPU cores alone, and the deployed arithmetic solves 488 of 500 LIBERO-Spatial episodes in emulation, against the float reference's 483. To our knowledge this is the first ternary VLA run end to end on an FPGA.",
-   "url": "https://arxiv.org/abs/2612.23092",
-   "pdf": "https://arxiv.org/pdf/2612.23092",
-   "primary": "cs.AR",
-   "categories": [
-    "cs.AR",
-    "cs.RO"
-   ],
-   "published": "2026-12-14",
-   "topics": [
-    "FM",
-    "IL"
-   ],
-   "kw_score": 20,
-   "tldr": "Vision-language-action (VLA) models turn camera images and an instruction into robot actions, and are usually served on GPUs.",
-   "summary": "Vision-language-action (VLA) models turn camera images and an instruction into robot actions, and are usually served on GPUs."
-  },
-  {
-   "id": "2612.23203",
-   "title": "CapabilityBench: A Persistent-Life Benchmark for Embodied Agent Capabilities",
-   "authors": [
-    "Anatoly Onishchenko",
-    "Alexander Borodin",
-    "Aleksandr I. Panov",
-    "Alexey K. Kovalev"
-   ],
-   "abstract": "Deploying LLM-driven embodied agents in real homes requires more than following one-shot instructions in a clean-slate simulation: a useful household robot has to remember what happened earlier, react to a world that keeps changing around it, and act at the right moment in continuous time. Existing embodied benchmarks rarely stress these aspects, situating agents in static environments where each task is solvable in isolation, independent of any prior interaction. To close this gap, we introduce LivingGrid, a grid-based days-long household simulator in which the world evolves through autonomous dynamics and the daily routines of human agents, running before, during, and after any robot task. On top of LivingGrid we build CapabilityBench, a lifelong benchmark of 23 scenarios spanning four capability clusters essential for real deployment: Foundational short and long-horizon manipulation, Memory across temporal gaps, Dynamic online adaptation to a changing world, and Temporal time- and event-conditioned action. We assess how well strong existing methods such as SayPlan, LookPlanGraph, AutoGPT+P, and ReAct with memory mechanisms meet these demands. Code and data are publicly available at https://github.com/CognitiveAISystems/CapabilityBench",
-   "url": "https://arxiv.org/abs/2612.23203",
-   "pdf": "https://arxiv.org/pdf/2612.23203",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI",
-    "cs.CL"
-   ],
-   "published": "2026-12-14",
-   "topics": [
-    "Agentic"
-   ],
-   "kw_score": 17,
-   "tldr": "To close this gap, we introduce LivingGrid, a grid-based days-long household simulator in which the world evolves through autonomous dynamics and the daily routines of human agents, running before, during, and after any robot task.",
-   "summary": "To close this gap, we introduce LivingGrid, a grid-based days-long household simulator in which the world evolves through autonomous dynamics and the daily routines of human agents, running before, during, and after any robot task.",
-   "citations": 0
-  },
-  {
    "id": "2612.21312",
    "title": "Is Action Repair Enough for Embodied Planning? Joint Grounding-Action Repair from Plan Evidence",
    "authors": [
@@ -982,37 +979,6 @@
    "summary": "Embodied planning is a key capability in agentic robotics, enabling agents to transform perceptual observations and task instructions into executable action sequences through symbolic grounding and reasoning. Recent action-repair methods improve such systems by revising flawed action domains from plan evidence.",
    "venue": "AAAI 2027",
    "citations": 0
-  },
-  {
-   "id": "2612.23210",
-   "title": "RoboWorld4D: A Coherent 4D World Model Toward Real-Time Scene Forecasting for Robotic Manipulation",
-   "authors": [
-    "Penglin Li",
-    "Weihang Li",
-    "Wanli Ma",
-    "Qizhen Ying",
-    "Yuan Feng",
-    "Brian Sheil",
-    "Guangming Wang",
-    "Benjamin Busam"
-   ],
-   "abstract": "Predictive world models for robotic manipulation face a trade-off between computational cost and physical fidelity. While generative video and latent models require heavy computation and lack metric 3D precision, point-based approaches either compute dense flow across static backgrounds or track isolated query points without capturing the coherent motion of interacting scenes. We introduce RoboWorld4D, a 4D world model that predicts metric 3D scene motion at arbitrary query locations in a single feed-forward pass. By separating scene encoding from trajectory decoding, RoboWorld4D focuses computation selectively on interacting bodies. To capture the intrinsic co-motion of the physical world without object masks, we introduce Rigid Motion Coupling (RMC), which estimates pairwise motion affinities and pulls point predictions towards shared rigid motions via differentiable registration. RoboWorld4D integrates physically coherent trajectories as an explicit 3D goal flow to guide a closed-loop action policy. Across simulation benchmarks, RoboWorld4D achieves success rates of 96.1% on LIBERO and 87.2% on ManiSkill3 while running nearly 20$\\times$ faster than Diffusion Transformer-based baselines. On a Franka arm, RoboWorld4D turns coherent 3D scene forecasts into real-time guidance at 10 Hz, outperforming the evaluated real-world baselines in success rate and efficiency, with a success rate exceeding that of the Diffusion-Transformer baseline by over 2$\\times$. Project page: https://cnlintum.github.io/RoboWorld4D/",
-   "url": "https://arxiv.org/abs/2612.23210",
-   "pdf": "https://arxiv.org/pdf/2612.23210",
-   "project": "https://cnlintum.github.io/RoboWorld4D/",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.CV"
-   ],
-   "published": "2026-12-14",
-   "topics": [
-    "WM",
-    "GenModel"
-   ],
-   "kw_score": 16,
-   "tldr": "We introduce RoboWorld4D, a 4D world model that predicts metric 3D scene motion at arbitrary query locations in a single feed-forward pass.",
-   "summary": "We introduce RoboWorld4D, a 4D world model that predicts metric 3D scene motion at arbitrary query locations in a single feed-forward pass. Across simulation benchmarks, RoboWorld4D achieves success rates of 96.1% on LIBERO and 87.2% on ManiSkill3 while running nearly 20$\\times$ faster than Diffusion Transformer-based baselines."
   },
   {
    "id": "2612.22624",
@@ -1185,6 +1151,123 @@
    "tldr": "Frontier coding agents make Code-as-Policies (CaP) an appealing route to robot manipulation, revising control code directly against hardware APIs without demonstrations or policy training.",
    "summary": "Frontier coding agents make Code-as-Policies (CaP) an appealing route to robot manipulation, revising control code directly against hardware APIs without demonstrations or policy training. Built around both principles, Auto-Insert raises unseen success with Codex (gpt-6-astra) from 6/10 to 10/10 on simulated brick assembly in 58% less active time (1.7 h vs. 4.1 h) and from 0/10 to 4/10 on flexible-connector insertion in 75% fewer rollouts (62 vs. 252), while synthesizing standalone controllers on a physical Dexmal Mint arm without a wrist F/T sensor in 4.9 h for flower-ring stacking and 7.5 h for unfixed USB insertion.",
    "citations": 0
+  },
+  {
+   "id": "2612.23458",
+   "title": "Collaborative Autonomy under Limited Communication: Planning, Reasoning, and Multi-Agent Coordination",
+   "authors": [
+    "Liangqi Yuan",
+    "Jonah McFadden",
+    "Stanislav Ponomarev",
+    "Christopher G. Brinton"
+   ],
+   "abstract": "Teams of unmanned aerial vehicles (UAVs), ground robots, and autonomous vehicles increasingly undertake missions that no single agent can complete. Such teams traditionally follow plans built within expert-defined constraints and rely on communication to stay coordinated. In remote or disaster-stricken areas, however, link outages are common, and because the mission cannot wait, each agent must act without knowledge of the current tasks and findings of its teammates. Large language models (LLMs) can reason about much of this missing information, yet physical actions (e.g., a UAV entering restricted airspace) are irreversible and must satisfy the constraints before execution. This paper examines collaborative autonomy under limited communication through three capabilities: (i) planning within the constraints, (ii) reasoning about missing information, and (iii) coordination across link outages. We propose SPARTAN (Shared Planning And Reasoning for Teams Across Networks), in which an LLM reasons about teammates' tasks and the environment to fill in the missing information, while a hierarchical task planner keeps every action within the constraints. Agents coordinate through task-level messages of only a few tens of bits, and LLM reasoning takes their place during link outages, making communication and reasoning interchangeable sources of knowledge for each agent. In a multi-UAV search-and-rescue case study, SPARTAN is 2.7$\\times$ faster than a task planner without links and sends 30.1$\\times$ less data than an LLM agent. Finally, we outline future research directions in adapting beyond expert knowledge and scaling collaborative autonomy across space and time.",
+   "url": "https://arxiv.org/abs/2612.23458",
+   "pdf": "https://arxiv.org/pdf/2612.23458",
+   "primary": "eess.SY",
+   "categories": [
+    "eess.SY",
+    "cs.AI",
+    "cs.MA",
+    "cs.RO"
+   ],
+   "published": "2026-12-14",
+   "topics": [
+    "Agentic",
+    "FM"
+   ],
+   "kw_score": 11,
+   "tldr": "This paper examines collaborative autonomy under limited communication through three capabilities: (i) planning within the constraints, (ii) reasoning about missing information, and (iii) coordination across link outages.",
+   "summary": "This paper examines collaborative autonomy under limited communication through three capabilities: (i) planning within the constraints, (ii) reasoning about missing information, and (iii) coordination across link outages."
+  },
+  {
+   "id": "2612.22746",
+   "title": "ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling",
+   "authors": [
+    "Dongxu Wei",
+    "Minqing Huang",
+    "Tingguang Zhou",
+    "Hangning Zhou",
+    "Feiyang Tan",
+    "Mu Yang",
+    "Peidong Liu"
+   ],
+   "abstract": "World-action models (WAMs) learn future scene dynamics alongside actions for autonomous driving, yet how world representations affect planning remains unclear. We propose ReWAM, a unified framework for studying how world representations shape planning. Under a common architecture, ReWAM instantiates inverse dynamics model, world model, and world-action model across nine representations spanning VAE latents, visual foundation features, and driving-specific BEV features, while making even implicit foundation latents visually inspectable as videos. We evaluate these models progressively through action recovery, appearance-agnostic world-action consistency, and planning, revealing aligned representation trends and an advantage for visual foundation representations. Within the same framework, we further compare world-action interaction paradigms and introduce a new method that directs world-prediction supervision to action generation during training while retaining action-only inference. ReWAM achieves strong planning performance, reaching 91.6 PDMS on navtest and 39.3 EPDMS on navhard. Its efficient variant retains 91.6 PDMS on navtest at 59 ms, 3.6x faster than inference with future-world generation.",
+   "url": "https://arxiv.org/abs/2612.22746",
+   "pdf": "https://arxiv.org/pdf/2612.22746",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.RO"
+   ],
+   "published": "2026-12-14",
+   "topics": [
+    "WM"
+   ],
+   "kw_score": 11,
+   "tldr": "We propose ReWAM, a unified framework for studying how world representations shape planning.",
+   "summary": "We propose ReWAM, a unified framework for studying how world representations shape planning. ReWAM achieves strong planning performance, reaching 91.6 PDMS on navtest and 39.3 EPDMS on navhard."
+  },
+  {
+   "id": "2612.22333",
+   "title": "More Tasks, Less Signal: Generalizing Interaction Feedback for Success Tracking in Adaptive Curricula",
+   "authors": [
+    "Chao Tang",
+    "Lijun Liu",
+    "Kaihua Tang",
+    "Donghua Zhao",
+    "Xian-Sheng Hua"
+   ],
+   "abstract": "Success-guided curricula, which concentrate training on tasks near a target success rate, are a simple and effective way to scale robot reinforcement learning to large task pools. We find that per-task tracking can break down as the pool grows: as a nut-threading pool grows from 32K to 4M configurations under a fixed budget, a per-task success-guided sampler falls from 34% to 2% held-out success. Per-task estimates leave the curriculum's map of competence blank for unvisited tasks and stale for early failures. The latter can lead to self-reinforcing stale-zero lock-in. We introduce GIST (Generalizing Interaction Feedback for Success Tracking), a descriptor-based estimator that tracks success as a function over the task space from terminated-episode outcomes. Across 737K frozen-policy rollouts, GIST maintains low error from 32K to 4M configurations and ranks locked tasks by solvability using the per-task sampler's counts and task descriptors. Across locomotion, dexterous manipulation, and nut threading, GIST improves held-out success, with larger mean gains on larger nut-threading pools.",
+   "url": "https://arxiv.org/abs/2612.22333",
+   "pdf": "https://arxiv.org/pdf/2612.22333",
+   "project": "https://gist-rl.github.io/",
+   "code": "https://github.com/chao142857/GIST",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.LG"
+   ],
+   "published": "2026-12-14",
+   "topics": [
+    "Dex",
+    "RL"
+   ],
+   "kw_score": 11,
+   "tldr": "We introduce GIST (Generalizing Interaction Feedback for Success Tracking), a descriptor-based estimator that tracks success as a function over the task space from terminated-episode outcomes.",
+   "summary": "We introduce GIST (Generalizing Interaction Feedback for Success Tracking), a descriptor-based estimator that tracks success as a function over the task space from terminated-episode outcomes. We find that per-task tracking can break down as the pool grows: as a nut-threading pool grows from 32K to 4M configurations under a fixed budget, a per-task success-guided sampler falls from 34% to 2% held-out success."
+  },
+  {
+   "id": "2612.22199",
+   "title": "Emerge-ICL: A Unified Interaction Context for Robot Use Agent System",
+   "authors": [
+    "Ziyang Chen",
+    "Longfei Li",
+    "Fan Du",
+    "Qingchi Yu",
+    "Xinrun Xu",
+    "Bin Qian",
+    "Lu Enqiao",
+    "Du Qiang",
+    "Zhirui Fang",
+    "Shuyan Li",
+    "Weijian Deng",
+    "Xiu Li"
+   ],
+   "abstract": "A pretrained vision-language-action (VLA) policy may propose transporting an object even when the preceding grasp fails. A robot-use agent therefore needs to check what happened before deciding how to execute the next action. We introduce RUA-ICL, a framework that uses reference examples and the robot's execution history to guide these decisions. Its unified interaction context records what the robot observes, what action is proposed, what is executed, and what happens afterward. Reference examples show how actions unfold across a task, while online history provides evidence of progress and failures in the current episode. Before execution, the system draws the proposed robot path on the current image. A multimodal agent uses this preview and interaction records to assess the preceding outcome and proposed motion. It then chooses how much of the proposed sequence to execute, makes a local correction, or directly commands a geometric movement. Execution feedback and new observations update the context for later decisions. Both the agent and VLA policy remain frozen; adaptation occurs through context. On ten RoboDojo tasks, \\method achieves a mean progress score of 69.90, compared with 62.60 for GPT-as-Policy Hybrid, and reaches 98.3\\% success over 2,000 LIBERO episodes.",
+   "url": "https://arxiv.org/abs/2612.22199",
+   "pdf": "https://arxiv.org/pdf/2612.22199",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-14",
+   "topics": [
+    "FM"
+   ],
+   "kw_score": 11,
+   "tldr": "We introduce RUA-ICL, a framework that uses reference examples and the robot's execution history to guide these decisions.",
+   "summary": "We introduce RUA-ICL, a framework that uses reference examples and the robot's execution history to guide these decisions. On ten RoboDojo tasks, \\method achieves a mean progress score of 69.90, compared with 62.60 for GPT-as-Policy Hybrid, and reaches 98.3\\% success over 2,000 LIBERO episodes."
   }
  ],
  "trending_ml": [
