@@ -1,6 +1,6 @@
 {
  "date": "2026-12-13",
- "generated_at": "2026-12-18T14:09:29+00:00",
+ "generated_at": "2026-12-18T17:59:05+00:00",
  "ranker": "Claude",
  "overview": "Fine-tuning and inference of generative policies feature heavily: base action-field regularization tackles fine-tuning drift in few-demo BC, AVATAR caches across denoising and action time to speed flow policies, and MemoryDP adds structured memory to causal diffusion policies. For dexterity from human video, EgoHOIR benchmarks full hand-object recovery pipelines and StereoHOI recovers metric HOI from stereo. AGenCode shows coding agents writing closed-loop code policies for dexterous hands.",
  "stats": {
@@ -129,6 +129,8 @@
    "abstract": "Egocentric human videos offer a scalable source of demonstrations for dexterous robot learning. Turning these videos into 3D interaction data, however, requires recovering hands, objects, and how they move relative to each other. Although multi-stage recovery pipelines are increasingly used, existing benchmarks mainly test individual components or assume that object annotations are provided. It remains unclear whether complete pipelines work reliably across diverse videos. We introduce EgoHOIR, a system-level benchmark for complete hand-object interaction recovery from egocentric RGB video. Given only video and an object name, EgoHOIR evaluates hand pose, object geometry and motion, their spatial relationships, and the availability of valid outputs across multiple datasets. We evaluate five hand estimators, two complete pipelines, and exploratory agentic methods. The results reveal substantial limitations: even the higher-coverage end-to-end pipeline passes geometric validity checks on only 53% of clips, while large interaction errors in accepted reconstructions make it difficult to reliably recover fine-grained hand-object interactions and contact relationships. Current recovery pipelines are also too slow to support large-scale video processing. EgoHOIR establishes a unified foundation for evaluating and advancing complete HOI recovery. Our findings further motivate more reliable and efficient recovery pipelines and HOI-specific foundation models that jointly capture hands, objects, and their interactions.",
    "url": "https://arxiv.org/abs/2612.20864",
    "pdf": "https://arxiv.org/pdf/2612.20864",
+   "project": "https://egohoir.github.io/",
+   "code": "https://github.com/EgoHOIR/EgoHOIR",
    "primary": "cs.CV",
    "categories": [
     "cs.CV",
@@ -577,6 +579,31 @@
    "citations": 0
   },
   {
+   "id": "2612.20742",
+   "title": "\"Subtask Is All You Need\" (and some more): A Subtask-Conditioned Control DiT for Robot Manipulation on VLABench",
+   "authors": [
+    "Amrit Lal Singh",
+    "Smarak Kanjilal"
+   ],
+   "abstract": "Manipulation needs two different capabilities: knowing what objects are and what an instruction asks for, and moving a gripper precisely in a closed loop. Vision-language-action models get both from one large network fine-tuned end to end, and agentic systems keep a frontier language model inside the loop of every task. We separate the two. A frontier vision-language model, prompted with a short library of training examples, does the knowledge work once per episode: from the first image and the instruction it writes a typed plan whose subtasks each name a step kind, an object and a destination, and never a coordinate. Perception assembled from existing models (Depth Anything 3, SAM 3, LLMDet and CoTracker3) binds each name to a 3-D position. A flow-matching controller, Control DiT, does the action work from frozen C-RADIOv4 image features and SigLIP 2 text features, predicting end-effector poses rather than joint angles, which may let one controller learn from the demonstrations of other robots. It executes one subtask at a time and never sees the original instruction, while rules on the robot's state decide when each subtask ends. Nothing outside the controller is trained or fine-tuned: the controller has about 0.3 B trained parameters on its test-time path and was trained on a single GPU, next to about 4.1 B frozen parameters of encoders and perception models used as released. Because the large model is called once, planning costs about 0.015 USD per episode and never stalls the 10 Hz control loop. On all 2,460 VLABench test episodes the system succeeds in 70.3%, a new state of the art, 7.8 points (12.5% relative) above the previous best published result, reached with about 0.3 B trained parameters, and it is highest on three of the five tracks, by the widest margin on cross-category.",
+   "url": "https://arxiv.org/abs/2612.20742",
+   "pdf": "https://arxiv.org/pdf/2612.20742",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-13",
+   "topics": [
+    "FM",
+    "Agentic",
+    "IL"
+   ],
+   "kw_score": 16,
+   "tldr": "Manipulation needs two different capabilities: knowing what objects are and what an instruction asks for, and moving a gripper precisely in a closed loop.",
+   "summary": "Manipulation needs two different capabilities: knowing what objects are and what an instruction asks for, and moving a gripper precisely in a closed loop. On all 2,460 VLABench test episodes the system succeeds in 70.3%, a new state of the art, 7.8 points (12.5% relative) above the previous best published result, reached with about 0.3 B trained parameters, and it is highest on three of the five tracks, by the widest margin on cross-category.",
+   "citations": 0
+  },
+  {
    "id": "2612.21203",
    "title": "Drift-Aware Cooperative Localization on SE(3) for MAV Swarms",
    "authors": [
@@ -768,29 +795,6 @@
    "kw_score": 4,
    "tldr": "We propose Embodied Task Topology (ETT), a framework that discovers task relationships directly from multimodal demonstrations.",
    "summary": "We propose Embodied Task Topology (ETT), a framework that discovers task relationships directly from multimodal demonstrations. In a six-task RoboTwin transfer pool, ETT-selected source policies achieve an average success rate of 54.2%, compared with 22.1% for uniform random selection.",
-   "citations": 0
-  },
-  {
-   "id": "2612.20742",
-   "title": "\"Subtask Is All You Need\" (and some more): A Subtask-Conditioned Control DiT for Robot Manipulation on VLABench",
-   "authors": [
-    "Amrit Lal Singh",
-    "Smarak Kanjilal"
-   ],
-   "abstract": "RageVLA 2.0 succeeds in 60.1% of the 2,460 episodes of the full VLABench test, the highest average among the published systems we compare with and the highest cross-category success among them (56.3%). It does so with a controller that trains only about 0.3 B parameters on its test-time path, where comparable systems report 1.7 to 10.5 B. The idea is to keep planning and control apart and to join them through one small interface, the subtask: a step kind, a named object and a named destination. A frozen 27 B vision-language model reads the scene once per episode and writes the plan without ever writing a coordinate, and perception from three fixed cameras binds each name to a 3-D position. Control DiT then executes one subtask at a time. A perception aligner compresses the wrist and scene images into 68 query tokens, 36 of them supervised by simulator labels. An action aligner that never sees a pixel combines these tokens with the two positions and the step kind to predict the next grasp or release pose, and a flow-matching DiT turns that prediction into the motion. Rules on the robot's state, backed by a learned held-object check, decide when each step is done. The split also makes failures readable: when the plan and its binding are right the controller succeeds in 77% of episodes, and when they are wrong in 4%.",
-   "url": "https://arxiv.org/abs/2612.20742",
-   "pdf": "https://arxiv.org/pdf/2612.20742",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-13",
-   "topics": [
-    "FM"
-   ],
-   "kw_score": 4,
-   "tldr": "RageVLA 2.0 succeeds in 60.1% of the 2,460 episodes of the full VLABench test, the highest average among the published systems we compare with and the highest cross-category success among them (56.3%).",
-   "summary": "RageVLA 2.0 succeeds in 60.1% of the 2,460 episodes of the full VLABench test, the highest average among the published systems we compare with and the highest cross-category success among them (56.3%). The split also makes failures readable: when the plan and its binding are right the controller succeeds in 77% of episodes, and when they are wrong in 4%.",
    "citations": 0
   },
   {
