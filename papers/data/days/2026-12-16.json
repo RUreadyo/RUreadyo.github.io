@@ -1,13 +1,13 @@
 {
  "date": "2026-12-16",
- "generated_at": "2026-12-18T17:59:08+00:00",
+ "generated_at": "2026-12-21T14:09:51+00:00",
  "ranker": "Claude",
- "overview": "A strong day for understanding papers. FourSight measures exactly where diffusion imitation policies lose success (sampling noise alone flips 43% of episodes) and turns that diagnosis into a training objective. TwinTrial shows that world-model policy evaluators can correlate with real success rates yet disagree on individual trials. On dexterity, MonoCatch catches thrown objects with a multi-fingered hand transferred from sim, and DextraVerse unifies tactile bimanual IL and RL. RL fine-tuning of VLAs also shows up (ReOPD, GigaBrain-R0 with training-time real-time chunking).",
+ "overview": "A quiet day. ToyBlocks is the most useful item, offering controlled simulated data generation for auditing how IL and foundation policies generalize. COOK-E adds a human-robot collaboration benchmark with latency, and FieldForge shows GRPO-style RL on flow models, though in materials science.",
  "stats": {
   "papers": 255,
   "cs_ro": 96,
   "relevant": 133,
-  "rated": 28
+  "rated": 29
  },
  "top_picks": [
   {
@@ -681,6 +681,61 @@
    "citations": 0
   },
   {
+   "id": "2612.27334",
+   "title": "ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation",
+   "authors": [
+    "Naman Shah",
+    "Yejin Kim",
+    "Rohun Tripathi",
+    "Sumeet Batra",
+    "Xinyu Zhang",
+    "Tobias Jülg",
+    "Jason Lee",
+    "Jordi Salvador",
+    "Stone Tao",
+    "Yichen Wei",
+    "Alvaro Herrasti",
+    "Harikrishnan Seetharaman",
+    "Rose Hendrix",
+    "Benned Hedegaard",
+    "Dongwon Son",
+    "Wilbert Pumacay",
+    "Yiqing Xu",
+    "Winson Han",
+    "Haibo Zhao",
+    "Eli VanderBilt",
+    "Arth Shukla",
+    "Cornelius Braun",
+    "Yi Ru Wang",
+    "Ge Yan",
+    "Jesse Zhang",
+    "Max Argus",
+    "Florian Shkurti",
+    "Dieter Fox"
+   ],
+   "abstract": "Evidence on how well robot foundation models generalize, or why they fail, is often inconclusive. Real-world evaluations rarely vary camera viewpoints, object layouts, or task structure independently, and the training data of most large robot models is not available for auditing. Simulation benchmarks are reproducible, but they rarely provide large-scale training data or control over how that data is generated. This paper presents ToyBlocks, a simulation framework for contact-rich and non-prehensile manipulation of semantically annotated blocks, in which one symbolic task specification drives data generation, policy training, and evaluation. ToyBlocks generates verified long-horizon demonstrations without teleoperation by sequencing motion-planned and reinforcement-learned skills with a task and skill planner across hundreds of parallel environments, trains hierarchical and end-to-end policies on the resulting data, and evaluates them with predicate-based measures of success and partial progress. Because the same specification is available at evaluation time, ToyBlocks can withhold parts of the task space by construction and replace either level of a hierarchical policy with an oracle. We use ToyBlocks for five studies. They show that fine-tuned vision-language-action models generalize poorly to withheld workspace regions and stack heights, and that simple changes to the training data recover much of the lost success; that the failures of a hierarchical VLA can be attributed to its planner or to its controller; that a frontier model acting through ToyBlocks skills plans reliably but makes perceptual errors; that video world models predict block interactions better than latent ones; and that policies trained only on ToyBlocks data transfer to a physical robot zero-shot. We release all code, data, models, and training recipes.",
+   "url": "https://arxiv.org/abs/2612.27334",
+   "pdf": "https://arxiv.org/pdf/2612.27334",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI"
+   ],
+   "published": "2026-12-16",
+   "topics": [
+    "IL",
+    "FM",
+    "Dex"
+   ],
+   "kw_score": 19,
+   "relevance": 5,
+   "quality": 6,
+   "tldr": "ToyBlocks is a simulation framework where one symbolic task spec drives automated demo generation, policy training and controlled generalization evaluation.",
+   "summary": "Generalization claims for robot foundation models are hard to audit. ToyBlocks generates verified long-horizon contact-rich and non-prehensile block demos without teleoperation by sequencing motion-planned and RL skills across parallel envs, then trains hierarchical and end-to-end policies while varying viewpoints, layouts and task structure independently.",
+   "why": "Useful controlled testbed if me wants to run clean generalization studies of IL/VLA policies.",
+   "rated_by": "claude"
+  },
+  {
    "id": "2612.26967",
    "title": "Efficient Graph-based Tactile Processing with Canonical Marker Coding",
    "authors": [
@@ -1033,107 +1088,6 @@
    "citations": 0
   },
   {
-   "id": "2612.27404",
-   "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
-   "authors": [
-    "Jin Hyeon Kim",
-    "Seonghu Jeon",
-    "Hyunkoo Lee",
-    "Tongmin Kim",
-    "Junsu Kim",
-    "MinSeo Kim",
-    "Jiwon Kang",
-    "Junhyeok Choi",
-    "Suhwan Choi",
-    "Jaeyoon Jung",
-    "Woojin Cheong",
-    "Jaeeun Lee",
-    "Kyochul Jang",
-    "Jisang Han",
-    "Hyeongmin Lee",
-    "Yuke Zhu",
-    "Danfei Xu",
-    "Jiajun Wu",
-    "Marc Pollefeys",
-    "Sunghwan Hong",
-    "Youngjae Yu",
-    "Seungryong Kim",
-    "Yunsung Lee"
-   ],
-   "abstract": "Are current embodied policies ready to collaborate with real humans? While reliable human-robot collaboration (HRC) requires the joint evaluation of robot manipulation, planning, communication, and latency, existing benchmarks typically evaluate these capabilities in human-free environments, with scripted partners, or in simplified setups, and they neglect inference latency. Consequently, the ability of current embodied policies to collaborate with humans in practice remains unclear. We introduce COOK-E (COllaborative Open Kitchen-Evaluation), an HRC benchmark comprising five long-horizon kitchen tasks designed to capture the diverse challenges of real-world collaboration, including sequential and parallel collaboration, fine-grained manipulation, time-dependent constraints, and shared-resource constraints. We develop an adaptive human partner that integrates a vision-language model (VLM) with a custom-built state engine to facilitate dynamic collaboration. Evaluations of frontier generalist embodied agents, including GPT-6 Astra, Gemini 4 Argon, Claude Opus 5.5, and Claude Fable 5.2, as well as vision-language-action (VLA) models, show that, on average, human-robot teams perform worse than humans working alone in both simulation and the real world. These robot failures do not arise from a single capability bottleneck but rather from the compounding effects of imprecise manipulation, insufficient planning, and high inference latency, which collectively obstruct shared workspaces and require human recovery. Our metrics capture episode completion, team efficiency, human burden, human delayed time, robot contribution, and robot response, providing a comprehensive assessment of collaborative performance.",
-   "url": "https://arxiv.org/abs/2612.27404",
-   "pdf": "https://arxiv.org/pdf/2612.27404",
-   "project": "https://worv-ai.github.io/COOK-E/",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-16",
-   "topics": [
-    "FM",
-    "Agentic"
-   ],
-   "tracked_authors": [
-    "Yuke Zhu",
-    "Danfei Xu",
-    "Jiajun Wu"
-   ],
-   "kw_score": 42,
-   "tldr": "We introduce COOK-E (COllaborative Open Kitchen-Evaluation), an HRC benchmark comprising five long-horizon kitchen tasks designed to capture the diverse challenges of real-world collaboration, including sequential and parallel collaboration, fine-grained manipulation,…",
-   "summary": "We introduce COOK-E (COllaborative Open Kitchen-Evaluation), an HRC benchmark comprising five long-horizon kitchen tasks designed to capture the diverse challenges of real-world collaboration, including sequential and parallel collaboration, fine-grained manipulation, time-dependent constraints, and shared-resource constraints."
-  },
-  {
-   "id": "2612.27334",
-   "title": "ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation",
-   "authors": [
-    "Naman Shah",
-    "Yejin Kim",
-    "Rohun Tripathi",
-    "Sumeet Batra",
-    "Xinyu Zhang",
-    "Tobias Jülg",
-    "Jason Lee",
-    "Jordi Salvador",
-    "Stone Tao",
-    "Yichen Wei",
-    "Alvaro Herrasti",
-    "Harikrishnan Seetharaman",
-    "Rose Hendrix",
-    "Benned Hedegaard",
-    "Dongwon Son",
-    "Wilbert Pumacay",
-    "Yiqing Xu",
-    "Winson Han",
-    "Haibo Zhao",
-    "Eli VanderBilt",
-    "Arth Shukla",
-    "Cornelius Braun",
-    "Yi Ru Wang",
-    "Ge Yan",
-    "Jesse Zhang",
-    "Max Argus",
-    "Florian Shkurti",
-    "Dieter Fox"
-   ],
-   "abstract": "Evidence on how well robot foundation models generalize, or why they fail, is often inconclusive. Real-world evaluations rarely vary camera viewpoints, object layouts, or task structure independently, and the training data of most large robot models is not available for auditing. Simulation benchmarks are reproducible, but they rarely provide large-scale training data or control over how that data is generated. This paper presents ToyBlocks, a simulation framework for contact-rich and non-prehensile manipulation of semantically annotated blocks, in which one symbolic task specification drives data generation, policy training, and evaluation. ToyBlocks generates verified long-horizon demonstrations without teleoperation by sequencing motion-planned and reinforcement-learned skills with a task and skill planner across hundreds of parallel environments, trains hierarchical and end-to-end policies on the resulting data, and evaluates them with predicate-based measures of success and partial progress. Because the same specification is available at evaluation time, ToyBlocks can withhold parts of the task space by construction and replace either level of a hierarchical policy with an oracle. We use ToyBlocks for five studies. They show that fine-tuned vision-language-action models generalize poorly to withheld workspace regions and stack heights, and that simple changes to the training data recover much of the lost success; that the failures of a hierarchical VLA can be attributed to its planner or to its controller; that a frontier model acting through ToyBlocks skills plans reliably but makes perceptual errors; that video world models predict block interactions better than latent ones; and that policies trained only on ToyBlocks data transfer to a physical robot zero-shot. We release all code, data, models, and training recipes.",
-   "url": "https://arxiv.org/abs/2612.27334",
-   "pdf": "https://arxiv.org/pdf/2612.27334",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI"
-   ],
-   "published": "2026-12-16",
-   "topics": [
-    "FM",
-    "IL",
-    "Dex"
-   ],
-   "kw_score": 19,
-   "tldr": "This paper presents ToyBlocks, a simulation framework for contact-rich and non-prehensile manipulation of semantically annotated blocks, in which one symbolic task specification drives data generation, policy training, and evaluation.",
-   "summary": "This paper presents ToyBlocks, a simulation framework for contact-rich and non-prehensile manipulation of semantically annotated blocks, in which one symbolic task specification drives data generation, policy training, and evaluation."
-  },
-  {
    "id": "2612.25718",
    "title": "DesignAgent: Efficient and Adaptive Search Framework for Robot Morphology Design",
    "authors": [
@@ -1169,28 +1123,6 @@
    "summary": "We present DesignAgent, a model-agnostic agentic search framework that separates strategic reasoning from low-level design operations. A learned experience gate further improves reward by up to 0.56 over the ungated variant and reaches 99.0% of the full-budget performance using only one-tenth of the simulation budget.",
    "venue": "AAAI 2027",
    "citations": 0
-  },
-  {
-   "id": "2612.27559",
-   "title": "Benchmarking Deep Reinforcement Learning With Runtime Safety Monitoring for Cartesian Path Tracking of Free-Floating Space Robot Manipulators",
-   "authors": [
-    "Patrick S. Ermisch",
-    "Eric Guiffo Kaigom"
-   ],
-   "abstract": "The base reaction of free-floating space robots (FFSRs) complicates Cartesian path tracking of their end-effector. On-orbit data are scarce, making simulation-based control policy training through interaction and task-specific rewards attractive. This work benchmarks six deep reinforcement learning algorithms (TRPO, TD3, SAC, PPO, PG, and DDPG) for planar Cartesian path tracking of an FFSR in a physics-based Simulink/Simscape environment with runtime safety monitoring. Each configuration is trained with ten seeds. Success rate and performance of successful runs are evaluated separately with unified metrics. With default hyperparameters, only TRPO completes all ten runs without a safety abort caused by a monitored collision or joint-limit violation, whereas other agents terminate 40% to 80% of their evaluation episodes. Even in their successful runs, SAC, DDPG, and TD3 track the path with a significantly larger error than TRPO. A tuned PPO configuration also completes all runs and reaches the lowest mean squared tracking error (0.0041 compared with 0.0145 for TRPO) in less training time, but this difference is not statistically significant. On a piecewise-linear path, its tracking error is again lower than that of TRPO, but not significantly after a multiple-comparison correction. Both agents complete all runs under observation noise, reduced torque limits, an external joint torque, and masses, inertias, and joint damping uniformly increased by 50%. All results are simulation-based under controlled assumptions and do not establish operational readiness. The safety component comprises runtime monitors for selected properties and a formal check of torque saturation, but is not a formal proof of closed-loop safety.",
-   "url": "https://arxiv.org/abs/2612.27559",
-   "pdf": "https://arxiv.org/pdf/2612.27559",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-16",
-   "topics": [
-    "RL"
-   ],
-   "kw_score": 12,
-   "tldr": "This work benchmarks six deep reinforcement learning algorithms (TRPO, TD3, SAC, PPO, PG, and DDPG) for planar Cartesian path tracking of an FFSR in a physics-based Simulink/Simscape environment with runtime safety monitoring.",
-   "summary": "This work benchmarks six deep reinforcement learning algorithms (TRPO, TD3, SAC, PPO, PG, and DDPG) for planar Cartesian path tracking of an FFSR in a physics-based Simulink/Simscape environment with runtime safety monitoring. With default hyperparameters, only TRPO completes all ten runs without a safety abort caused by a monitored collision or joint-limit violation, whereas other agents terminate 40% to 80% of their evaluation episodes."
   },
   {
    "id": "2612.26057",
@@ -1336,6 +1268,64 @@
    "tldr": "Continuous-control reinforcement learning policies trained without latency can lose most of their return when actions are delayed.",
    "summary": "Continuous-control reinforcement learning policies trained without latency can lose most of their return when actions are delayed. Across five MuJoCo locomotion benchmarks, vanilla PPO loses 91% of its return under out-of-distribution delays of three to five steps.",
    "citations": 0
+  },
+  {
+   "id": "2612.27445",
+   "title": "Improving Generalist Policies via Contrastive Flow at Test-Time",
+   "authors": [
+    "Dwip Dalal",
+    "Chahit Jain",
+    "Aditya Potnis",
+    "Paul Pamichev",
+    "Yanlin Chen",
+    "Svetlana Lazebnik",
+    "Unnat Jain"
+   ],
+   "abstract": "Generalist robot policies often generate actions that follow the action distribution learned in the training scenes, even when the current observation differs. We make an interesting observation: such a policy already localizes the action-relevant visual regions in its text-to-vision attention, yet the generated actions remain under-conditioned on those regions. To ground the actions in these regions, we propose ContrastFlow, a test-time method that needs no additional training and no auxiliary models. ContrastFlow masks the attended visual tokens to obtain a negative reference from the policy itself, and amplifies the contrast between the velocity predictions with and without those tokens during flow integration. We show that ContrastFlow substantially improves the vision-language-action model $π_{0.5}$ and the world action model Cosmos3 on the out-of-distribution tests of LIBERO-PRO and the 120 tasks of RoboLab in simulation. In real-world evaluations across four fine-grained manipulation tasks, our method improves the performance of five models ($π_{0.5}$, MolmoAct2, Anchor-Align, Cosmos3-Edge, and Qwen-GR00T) spanning three architectures while incurring minimal inference overhead. We further show, through a detailed analysis, that ContrastFlow shifts action plans toward the target and reduces their variance by about half. Project Page: contrastflow.github.io",
+   "url": "https://arxiv.org/abs/2612.27445",
+   "pdf": "https://arxiv.org/pdf/2612.27445",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV"
+   ],
+   "published": "2026-12-16",
+   "topics": [
+    "FM"
+   ],
+   "kw_score": 7,
+   "tldr": "To ground the actions in these regions, we propose ContrastFlow, a test-time method that needs no additional training and no auxiliary models.",
+   "summary": "To ground the actions in these regions, we propose ContrastFlow, a test-time method that needs no additional training and no auxiliary models. We show that ContrastFlow substantially improves the vision-language-action model $π_{0.5}$ and the world action model Cosmos3 on the out-of-distribution tests of LIBERO-PRO and the 120 tasks of RoboLab in simulation."
+  },
+  {
+   "id": "2612.27056",
+   "title": "Safety Handshakes: Bidirectional Assurances for Hierarchical Embodied Systems",
+   "authors": [
+    "Milan Ganai",
+    "Jadelynn Dao",
+    "Finley R. Holt",
+    "Anushka Verma",
+    "John Irvin Alora",
+    "Reza Bosagh Zadeh",
+    "Clark Barrett",
+    "Marco Pavone"
+   ],
+   "abstract": "As agentic embodied systems grow in capability, ensuring safety becomes increasingly difficult as decisions span heterogeneous layers of autonomy. Conventional safety mechanisms provide physically grounded guarantees but struggle to accommodate implicit, context-dependent, and dynamically evolving hazards, while agentic reasoning offers semantic flexibility without the temporal and physical guarantees required for safety-critical execution. We test whether coordinating safety mechanisms across layers improves system-level safety and safe task completion compared with running the same mechanisms independently. We propose Safety Handshakes, a dual hierarchical architecture that augments an agentic autonomy stack with a parallel hierarchy of safety guardians coordinating through executable, versioned assume--guarantee protocols. A bidirectional cross-layer protocol refines semantic safety obligations into physically enforceable constraints downward while propagating assumption failures and enforcement feedback upward to guide contextual recovery. Our protocol coordinates the enforcement and revision of safety obligations in response to evolving evidence, while respecting timing constraints and preserving safety authority. Across over 10,000 simulated episodes and physical experiments spanning robotic manipulation (Franka FR3), multirotor autonomy (Neros Archer), and crewed aviation (Cirrus SR22T and Pilatus PC-12), results demonstrate its applicability across heterogeneous autonomous systems. Compared with independently operating guardians, coordinated assurance reduces safety violations by an order of magnitude in simulation. More broadly, we aim to establish compositional safety assurance as a foundation for increasingly capable autonomous systems.",
+   "url": "https://arxiv.org/abs/2612.27056",
+   "pdf": "https://arxiv.org/pdf/2612.27056",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI",
+    "cs.CV"
+   ],
+   "published": "2026-12-16",
+   "topics": [
+    "Agentic"
+   ],
+   "kw_score": 7,
+   "tldr": "We propose Safety Handshakes, a dual hierarchical architecture that augments an agentic autonomy stack with a parallel hierarchy of safety guardians coordinating through executable, versioned assume--guarantee protocols.",
+   "summary": "We propose Safety Handshakes, a dual hierarchical architecture that augments an agentic autonomy stack with a parallel hierarchy of safety guardians coordinating through executable, versioned assume--guarantee protocols. We test whether coordinating safety mechanisms across layers improves system-level safety and safe task completion compared with running the same mechanisms independently."
   }
  ],
  "trending_ml": [
