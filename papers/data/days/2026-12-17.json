@@ -1,13 +1,13 @@
 {
  "date": "2026-12-17",
- "generated_at": "2026-12-21T21:27:33+00:00",
+ "generated_at": "2026-12-22T14:09:43+00:00",
  "ranker": "Claude",
- "overview": "A strong day for generative policies. DirectAct shows VLA/WAM action experts can regress chunks in one pass with near-identical success to 10-step flow matching, while SFEdit and SRS push online RL for flow and frozen generative policies, with SFEdit tripling pi0.5's real success in 45 minutes. On the dexterous side, WISP and GrimoDex show VLM agents writing tactile hand policies with remarkably few rollouts, and PVD and FOCUS add careful work on distilling flow VLAs and curating demos by observability.",
+ "overview": "A small agentic and world-model day. EdgeRunner is the pick: a coding agent uses programmatic exploration to decide when RL is actually worth invoking. DiPA-WM fine-tunes diffusion policies in a continually adapted world model, offering a model-based route to RL with generative policies. The two JEPA papers (JEPath, 2-bit LeWM) are careful but tangential.",
  "stats": {
   "papers": 300,
   "cs_ro": 102,
   "relevant": 180,
-  "rated": 29
+  "rated": 31
  },
  "top_picks": [
   {
@@ -430,6 +430,43 @@
    "citations": 0
   },
   {
+   "id": "2612.29497",
+   "title": "Targeted Reinforcement Learning via Agentic Programmatic Exploration",
+   "authors": [
+    "Bowen Li",
+    "Ziyong Ma",
+    "Matteo Merler",
+    "Yichao Liang",
+    "Yifan Lin",
+    "Qianwei Wang",
+    "Sebastian Scherer",
+    "Ruwan Wickramarachchi",
+    "Jonathan Francis",
+    "Tom Silver"
+   ],
+   "abstract": "Long-horizon robot tasks demand diverse skills. Equipping LLM-based coding agents with deep reinforcement learning (RL) could enable hybrid skill libraries that combine modular programs with end-to-end learned policies. However, we observe that agents can overestimate the effectiveness and necessity of RL, invoking it prematurely for overly difficult or trivial tasks, resulting in prolonged training. We present EdgeRunner, an agentic system that uses programmatic exploration to inform task decomposition and RL allocation. Our key insight is that synthesizing and testing programmatic skills reveals task structure that helps agents revise their initial judgments before committing to RL. EdgeRunner first constructs a graph of candidate sub-MDPs through programmatic exploration. If no complete solution emerges within budget, the agent ranks unresolved gaps and generates RL training environments to learn end-to-end bridge policies. The resulting skills are composed to execute the full task. We evaluate EdgeRunner on two simulated tasks across a tabletop arm and a Unitree G1 humanoid, where it achieves performance comparable to or better than that achieved by a human expert. Our experiments show that programmatic exploration guides agents toward targeted RL subproblems. We further demonstrate sim-to-real transfer of the learned skills in a long-horizon whole-body loco-manipulation task.",
+   "url": "https://arxiv.org/abs/2612.29497",
+   "pdf": "https://arxiv.org/pdf/2612.29497",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-17",
+   "topics": [
+    "Agentic",
+    "RL",
+    "Control"
+   ],
+   "kw_score": 21,
+   "relevance": 6,
+   "quality": 6,
+   "tldr": "EdgeRunner: an LLM coding agent explores tasks with synthesized programs first, then allocates RL only to unresolved sub-MDPs.",
+   "summary": "Coding agents equipped with deep RL tend to invoke RL prematurely on tasks that are too hard or trivial. EdgeRunner builds a graph of candidate sub-MDPs via programmatic exploration, ranks unresolved gaps, and generates targeted RL environments only for them, yielding hybrid program/policy skill libraries for long-horizon tasks.",
+   "why": "A sensible agentic recipe for deciding when RL is worth it, relevant to my interest in agents that automate robot learning.",
+   "rated_by": "claude",
+   "citations": 0
+  },
+  {
    "id": "2612.29351",
    "title": "EgoCraft: A Recipe for Turning Human Experience into Robot Skills",
    "authors": [
@@ -589,6 +626,40 @@
    "venue": "AAAI 2027",
    "rated_by": "claude",
    "citations": 0
+  },
+  {
+   "id": "2612.29789",
+   "title": "DiPA-WM: Diffusion Policy Adaptation with Continual World Modeling",
+   "authors": [
+    "Imran Adham",
+    "Hang Wang",
+    "Boqi Zhao",
+    "Shatadal Mishra",
+    "Ahmadreza Moradipari",
+    "Nejib Ammar",
+    "Junshan Zhang"
+   ],
+   "abstract": "World models enable sample-efficient policy learning by allowing agents to optimize action decisions through rollouts based on physical environment representation. In the offline-to-online reinforcement learning setting, the data distribution often shifts as the policy improves, requiring the world model to continuously adapt to on-policy data. In this work, we propose DiPA-WM (Diffusion Policy Adaptation with Continual World Modeling), which addresses this tension through a factorized two-stage design, outlined as follows. In Stage 1, the world model is pretrained on offline data and a 1-step Gaussian policy is learned over imagination; and the context encoder is frozen after Stage 1 training. In Stage 2, a diffusion policy is initialized via behavior cloning and then trained further over imagination while the adapter is updated on freshly collected on-policy data. The frozen context encoder provides stationary conditioning features, mitigating representation drift; the world model adapter enables continual adaptation of the world model dynamics to the evolving policy distribution. To address possible non-stationarity, we further develop a nested two-loop adaptation for the world model and diffusion policy, facilitated by periodic updates of context encoder on a larger timescale. DiPA-WM is modular and general: it consistently improves multiple diffusion policy optimization methods across continuous locomotion, robotic manipulation, and autonomous driving benchmarks, outperforming frozen-world-model and model-free baselines without modifying any core training objectives.",
+   "url": "https://arxiv.org/abs/2612.29789",
+   "pdf": "https://arxiv.org/pdf/2612.29789",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-17",
+   "topics": [
+    "RLGen",
+    "IL",
+    "WM",
+    "RL"
+   ],
+   "kw_score": 23,
+   "relevance": 6,
+   "quality": 5,
+   "tldr": "Two-stage offline-to-online model-based RL: pretrained world model with frozen context encoder, then BC-initialized diffusion policy fine-tuned in imagination.",
+   "summary": "Offline-to-online RL suffers when the world model must keep up with on-policy data shift. DiPA-WM pretrains a world model and Gaussian policy offline, freezes the context encoder, then fine-tunes a BC-initialized diffusion policy in imagination while a lightweight adapter tracks fresh on-policy data.",
+   "why": "A model-based recipe for RL fine-tuning of diffusion policies, adjacent to DPPO-style work but evaluated mainly on sim benchmarks.",
+   "rated_by": "claude"
   },
   {
    "id": "2612.29249",
@@ -1017,39 +1088,6 @@
    "citations": 0
   },
   {
-   "id": "2612.29497",
-   "title": "Targeted Reinforcement Learning via Agentic Programmatic Exploration",
-   "authors": [
-    "Bowen Li",
-    "Ziyong Ma",
-    "Matteo Merler",
-    "Yichao Liang",
-    "Yifan Lin",
-    "Qianwei Wang",
-    "Sebastian Scherer",
-    "Ruwan Wickramarachchi",
-    "Jonathan Francis",
-    "Tom Silver"
-   ],
-   "abstract": "Long-horizon robot tasks demand diverse skills. Equipping LLM-based coding agents with deep reinforcement learning (RL) could enable hybrid skill libraries that combine modular programs with end-to-end learned policies. However, we observe that agents can overestimate the effectiveness and necessity of RL, invoking it prematurely for overly difficult or trivial tasks, resulting in prolonged training. We present EdgeRunner, an agentic system that uses programmatic exploration to inform task decomposition and RL allocation. Our key insight is that synthesizing and testing programmatic skills reveals task structure that helps agents revise their initial judgments before committing to RL. EdgeRunner first constructs a graph of candidate sub-MDPs through programmatic exploration. If no complete solution emerges within budget, the agent ranks unresolved gaps and generates RL training environments to learn end-to-end bridge policies. The resulting skills are composed to execute the full task. We evaluate EdgeRunner on two simulated tasks across a tabletop arm and a Unitree G1 humanoid, where it achieves performance comparable to or better than that achieved by a human expert. Our experiments show that programmatic exploration guides agents toward targeted RL subproblems. We further demonstrate sim-to-real transfer of the learned skills in a long-horizon whole-body loco-manipulation task.",
-   "url": "https://arxiv.org/abs/2612.29497",
-   "pdf": "https://arxiv.org/pdf/2612.29497",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-17",
-   "topics": [
-    "Agentic",
-    "RL",
-    "Control"
-   ],
-   "kw_score": 21,
-   "tldr": "We present EdgeRunner, an agentic system that uses programmatic exploration to inform task decomposition and RL allocation.",
-   "summary": "We present EdgeRunner, an agentic system that uses programmatic exploration to inform task decomposition and RL allocation. We evaluate EdgeRunner on two simulated tasks across a tabletop arm and a Unitree G1 humanoid, where it achieves performance comparable to or better than that achieved by a human expert.",
-   "citations": 0
-  },
-  {
    "id": "2612.27965",
    "title": "Time-Aligned Sim-Real Co-Training and Guarded Execution for Dual-Arm Manipulation",
    "authors": [
@@ -1277,31 +1315,6 @@
    "kw_score": 10,
    "tldr": "One-shot imitation transfers a skill from a single demonstration to a new scene with different object poses.",
    "summary": "One-shot imitation transfers a skill from a single demonstration to a new scene with different object poses. On 451 real-world rollouts from seven multi-phase tasks, PFO predicted failure before motion with a mean AUROC of 0.969 and accepted 72.2% of rollouts on average, reducing the failure rate from 29.2% to 4.5%.",
-   "citations": 0
-  },
-  {
-   "id": "2612.27954",
-   "title": "Multiple Shooting for Gradient-Based Planning with World Models",
-   "authors": [
-    "Oumayma Bounou",
-    "Yann LeCun"
-   ],
-   "abstract": "Planning with world models is typically framed as a trajectory optimization problem where the goal is to find an action sequence that drives a system from an initial to a target state. Since world models are trained purely for prediction, the task-specific objective is specified only at inference, making the planner a key determinant of success. Standard approaches formulate this as a single shooting problem, where actions are the only optimization variables and the objective is evaluated by unrolling a learned latent dynamics model. However, optimizing through these rollouts compounds model errors, exposes the optimizer to many local minima, and is inherently sequential. Multiple shooting formulations sidestep these issues by treating states as additional optimization variables but traditionally rely on second-order methods that scale poorly to high-dimensional latent spaces. We propose PALM, a first-order multiple shooting planner for learned latent spaces. PALM treats latent states as explicit optimization variables and enforces dynamics consistency through an augmented Lagrangian. By relaxing dynamics constraints during optimization, PALM can move through infeasible regions and find better solutions on tasks where single shooting methods stall. We evaluate PALM on navigation (Wall, PointMaze) and manipulation (PushT) tasks. On Wall and PointMaze, PALM outperforms gradient-based baselines on average and degrades more slowly as the goal gets further: on the longest Wall crossing tasks, it succeeds on $82\\%$ of tasks, against at most $31\\%$ for other gradient-based planners. CEM achieves higher final success, but PALM reaches competitive success in less wall-clock time. On PushT, all planners reach similar success rates.",
-   "url": "https://arxiv.org/abs/2612.27954",
-   "pdf": "https://arxiv.org/pdf/2612.27954",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.LG"
-   ],
-   "published": "2026-12-17",
-   "topics": [
-    "WM",
-    "Control"
-   ],
-   "kw_score": 10,
-   "tldr": "We propose PALM, a first-order multiple shooting planner for learned latent spaces.",
-   "summary": "We propose PALM, a first-order multiple shooting planner for learned latent spaces. On Wall and PointMaze, PALM outperforms gradient-based baselines on average and degrades more slowly as the goal gets further: on the longest Wall crossing tasks, it succeeds on $82\\%$ of tasks, against at most $31\\%$ for other gradient-based planners.",
    "citations": 0
   }
  ],
