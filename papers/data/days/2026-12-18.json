@@ -1,13 +1,13 @@
 {
  "date": "2026-12-18",
- "generated_at": "2026-12-22T19:48:29+00:00",
+ "generated_at": "2026-12-23T14:11:44+00:00",
  "ranker": "Claude",
- "overview": "A strong day for dexterity and RL with generative policies. TacFRS and DS-GRPO both exploit the noise space of frozen flow/diffusion policies, one for high-frequency tactile correction and the other for GRPO steering verified in action space. DAPC tackles credit assignment across denoising steps for flow-VLA RL. On the dexterous side, TacMimic (tactile-aware world model), PWAM (proprioceptive in-hand reorientation) and UniHand2Rob (cross-hand transfer) stand out, while Factored Q-Chunking and Solis push action chunking and streaming unified world models.",
+ "overview": "A short day. CORES is the standout: one policy trained on 1.4M simulated demos across 86k generated embodiments, conditioned on an embodiment token, that transfers zero-shot to new robots. The point-trajectory world model is a smaller step toward consistent wrist-view prediction, and a finite-time analysis questions whether DQN needs target networks.",
  "stats": {
   "papers": 255,
   "cs_ro": 89,
   "relevant": 155,
-  "rated": 28
+  "rated": 32
  },
  "top_picks": [
   {
@@ -321,6 +321,47 @@
    "citations": 0
   },
   {
+   "id": "2612.31577",
+   "title": "Scaling Embodiments for Robot Manipulation",
+   "authors": [
+    "Bo Ai",
+    "Shresth Grover",
+    "Darin Djapri",
+    "Etienne Casanova",
+    "Marcel Torne",
+    "Yixuan Huang",
+    "Jiankai Sun",
+    "Tom Silver",
+    "Anirudha Majumdar",
+    "Dhruv Shah",
+    "Chelsea Finn"
+   ],
+   "abstract": "Robot foundation models underpin the vision of controlling any robot to perform any task, but existing robot datasets cover only a sparse set of embodiments, fundamentally limiting the breadth of cross-embodiment transfer. We introduce a training recipe that enables a single policy to control robots that differ in sensing, kinematics, dynamics, actuation, and control interfaces, seen or unseen during training. The core idea is to leverage simulation to generate demonstrations from many embodiment variations at scale, and to encode each embodiment as a token that conditions the policy, so that it learns control signals as an explicit function of the embodiment. Trained on public robot datasets and 1.4 million demonstrations across 86,000 generated embodiments from simulation, our policy, CORES, transfers zero-shot to embodiments absent from its training data, including two TidyBots with xArm and Kinova arms, respectively, and a static YAM. These results establish large-scale embodiment variation and explicit embodiment conditioning as a feasible route to generalist policies that broadly transfer across robot embodiments.",
+   "url": "https://arxiv.org/abs/2612.31577",
+   "pdf": "https://arxiv.org/pdf/2612.31577",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI",
+    "cs.LG"
+   ],
+   "published": "2026-12-18",
+   "topics": [
+    "FM",
+    "IL"
+   ],
+   "tracked_authors": [
+    "Chelsea Finn"
+   ],
+   "kw_score": 18,
+   "relevance": 7,
+   "quality": 8,
+   "tldr": "CORES trains one policy on 1.4M sim demos over 86k generated embodiments, conditioning on an embodiment token for zero-shot cross-embodiment transfer.",
+   "summary": "Cross-embodiment transfer is limited by the few embodiments in real datasets. CORES uses simulation to generate demonstrations for 86,000 embodiment variations (sensing, kinematics, dynamics, actuation) and conditions the policy on an embodiment token, combined with public robot data. The resulting policy transfers zero-shot to embodiments unseen in training.",
+   "why": "A scalable cross-embodiment recipe me could borrow for hand/arm variation in foundation-policy training.",
+   "rated_by": "claude"
+  },
+  {
    "id": "2612.30212",
    "title": "UniHand2Rob: Contact-Guided Cross-Morphology Latent Space for Unified Hand-to-Robot Dexterous Manipulation",
    "authors": [
@@ -388,7 +429,9 @@
    "why": "A compelling agent-driven data engine for dexterous whole-body data, relevant to both dex and agentic interests.",
    "rated_by": "claude",
    "citations": 0
-  },
+  }
+ ],
+ "roundup": [
   {
    "id": "2612.30701",
    "title": "A Bias-Variance Perspective on Diffusion Models and Flow Matching",
@@ -417,9 +460,7 @@
    "summary": "After aligning time parameterizations by arc length, the authors decompose the risk of idealized empirical estimators into structural bias, variance and an interaction term, and give conditions under which flow matching has lower risk at small sample sizes.",
    "why": "Theory on diffusion vs flow equivalence and estimation, a direct match to my generative-theory interests.",
    "rated_by": "claude"
-  }
- ],
- "roundup": [
+  },
   {
    "id": "2612.30865",
    "title": "Force-Aware Keypoint Policies: Visuo-Tactile Generalization for Tool-Use",
@@ -620,6 +661,33 @@
    "why": "A cheap auxiliary-loss trick for VLA training recipes that me could reuse.",
    "rated_by": "claude",
    "citations": 0
+  },
+  {
+   "id": "2612.31674",
+   "title": "Learning Action-Conditioned World Model through Point Trajectory Forecasting",
+   "authors": [
+    "Yuanbin Man",
+    "Miao Yin"
+   ],
+   "abstract": "Predicting how the dynamic world evolves in response to robotic actions is fundamental to policy learning and evaluation. In particular, accurate wrist-view prediction is essential for fine-gained manipulation. While recent video world models have explored joint prediction of external and wrist views, maintaining their geometric and temporal consistency remains challenging, as wrist-mounted cameras undergo continuous viewpoint changes during robotic manipulation, unlike fixed external cameras. Consequently, existing approaches often suffer from cross-view inconsistency, geometric drift, and blurry wrist-view predictions. To address these challenges, we propose an action-conditioned multi-view world model that jointly predicts future visual observations and 3D trajectories, explicitly modeling persistent 3D structure to enable geometrically and temporally consistent future state prediction. Specifically, we introduce a Mixture-of-Transformers (MoT) architecture that facilitates feature sharing and mutual information exchange between visual latent and 3D trajectory prediction. Furthermore, we integrate in-flight inference with diffusion forcing to enable efficient long-horizon autoregressive generation. Extensive experiments on the DROID dataset and our in-lab-collected dual-arm robotic manipulation dataset demonstrate that the proposed framework outperforms state-of-the-art world models by approximately 2.2 dB in PSNR and reduces 3D error by 38.9\\%, highlighting its effectiveness in generating high-fidelity and geometrically consistent future observations.",
+   "url": "https://arxiv.org/abs/2612.31674",
+   "pdf": "https://arxiv.org/pdf/2612.31674",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI"
+   ],
+   "published": "2026-12-18",
+   "topics": [
+    "WM",
+    "Video"
+   ],
+   "kw_score": 18,
+   "relevance": 6,
+   "quality": 6,
+   "tldr": "Action-conditioned multi-view world model that jointly forecasts future images and 3D point trajectories to keep wrist and external views geometrically consistent.",
+   "summary": "Video world models predicting both wrist and external views suffer cross-view inconsistency and blurry wrist predictions. The authors jointly predict future observations and 3D point trajectories, explicitly modeling persistent 3D structure. This improves geometric and temporal consistency of wrist-view prediction for manipulation.",
+   "why": "Relevant to my interest in video world models for policy evaluation, especially wrist-view fidelity.",
+   "rated_by": "claude"
   },
   {
    "id": "2612.30380",
@@ -957,30 +1025,60 @@
    "citations": 0
   },
   {
-   "id": "2612.31692",
-   "title": "FLaME: Grounding Large Language Models for Embodied Reasoning of Spatial Processes",
+   "id": "2612.31641",
+   "title": "Planning with Value-Aware Learned Goals for Hierarchical Reinforcement Learning",
    "authors": [
-    "Sai Krishna Ghanta",
-    "Ramvyas Parasuraman"
+    "M. Okan Araz",
+    "Haldun Balim",
+    "Na Li"
    ],
-   "abstract": "AI foundation models have significantly improved spatial reasoning over qualitative and quantitative relationships among physical objects, but many applications in robotics and sensing require reasoning about continuous spatial processes, such as temperature, gas, and radio propagation. These processes vary across space, are only partially observed through sparse measurements, and are shaped by physical structure and objects. To address this problem, we propose FLaME, which constructs a hierarchical spatial memory by combining scene context with spatial beliefs. By coupling this memory with large language models (LLMs), FLaME guides embodied decision-making and answers queries about partially observed spatial processes. To reason beyond current observations, FLaME couples this memory with a counterfactual model that predicts how the field changes under structured interventions. We also introduce FLaME-Sim, a simulator that generates diverse scenarios with ground-truth spatial fields and environment-specific Q&A pairs, and provides an embodied robotic interface for active sensing and perception measurements, reconstructing scene and spatial fields. We evaluate FLaME in both simulated and real-world experiments on static indoor WiFi fields across seven reasoning categories. In simulation, FLaME improves the overall reasoning score by 19.9 percentage points over the strongest baseline, demonstrating that grounding language in spatial memory enables embodied agents to sense, reason, and predict the effects of interventions on spatial processes.",
-   "url": "https://arxiv.org/abs/2612.31692",
-   "pdf": "https://arxiv.org/pdf/2612.31692",
-   "primary": "cs.RO",
+   "abstract": "Hierarchical reinforcement learning (HRL) decomposes long-horizon decision making across temporal scales, with a high-level policy periodically specifying goals and a low-level controller realizing them through primitive actions. Departing from the conventional use of learned goal-conditioned policies for low-level control, we introduce Value-Aware Latent-Space Planning (VALP), a novel low-level policy-free framework that combines reinforcement learning for strategic decision making with world model-based planning for closed-loop control. VALP learns a compact, value-aware latent space that preserves task-relevant information, in which a high-level policy specifies temporally extended abstract goals, while a model-predictive planner directly synthesizes primitive actions by planning through a learned latent world model toward these objectives. By coupling value-based representation learning and model-based planning, VALP separates learning task-relevant objectives for long-horizon decision making from their realization through short-horizon control. VALP significantly outperforms state-of-the-art HRL methods on long-horizon control tasks. Our findings highlight the importance of a task-relevant communication interface for hierarchical control and demonstrate how reinforcement learning for long-horizon decision making can be effectively combined with world model-based control for goal realization.",
+   "url": "https://arxiv.org/abs/2612.31641",
+   "pdf": "https://arxiv.org/pdf/2612.31641",
+   "primary": "cs.LG",
    "categories": [
-    "cs.RO",
-    "cs.AI",
     "cs.LG",
-    "cs.NI"
+    "cs.RO"
    ],
    "published": "2026-12-18",
    "topics": [
-    "Agentic"
+    "RL",
+    "WM"
    ],
-   "kw_score": 21,
-   "tldr": "To address this problem, we propose FLaME, which constructs a hierarchical spatial memory by combining scene context with spatial beliefs.",
-   "summary": "To address this problem, we propose FLaME, which constructs a hierarchical spatial memory by combining scene context with spatial beliefs. AI foundation models have significantly improved spatial reasoning over qualitative and quantitative relationships among physical objects, but many applications in robotics and sensing require reasoning about continuous spatial processes, such as temperature, gas, and radio propagation.",
-   "venue": "AAAI 2027"
+   "kw_score": 14,
+   "relevance": 4,
+   "quality": 5,
+   "tldr": "VALP replaces the low-level goal-conditioned policy in HRL with latent world-model MPC toward goals set by a high-level RL policy in a value-aware latent space.",
+   "summary": "Hierarchical RL typically uses a learned low-level goal-conditioned policy. VALP instead learns a compact value-aware latent space where a high-level policy sets abstract goals and an MPC planner through a latent world model produces primitive actions. It improves long-horizon performance.",
+   "why": "Policy-free low-level planning in latent space touches my TD-MPC-style interests.",
+   "rated_by": "claude"
+  },
+  {
+   "id": "2612.31470",
+   "title": "Do We Need Target Networks in Deep Q-Learning? (Comparing targetless DQN with classical DDQN)",
+   "authors": [
+    "Arunselvan Ramaswamy",
+    "Anton Linder"
+   ],
+   "abstract": "We analyze the role of a target network in finding an optimal policy in Deep Q-Learning, an important Deep Reinforcement Learning (DeepRL) algorithm. It is generally regarded as a key component of a successful implementation. We mathematically compare the performance of the DQL with and without a target network in various learning scenarios. We do this by presenting a finite-time analysis for online DQL. We calculate the rate at which the two policies, with and without a target network, diverge. We show that the rate is governed by the average Euclidean distance between the state-actions explored by the two versions. We also found that dropping the target network after some initial training does not affect the quality of the policy found. Surprisingly, we found that dropping the target network reduces training variance, boosting numerical stability in the later training stages. A target network is used by Double Deep Q-Learning (DDQL), a popular variant of DQL, to mitigate the overestimation (of the Q-function) problem. We show that this mitigation is only transient, and they both have identical asymptotic performance. To summarize, our analyses suggest that a target network only contributes to numerical stability, not towards finding an optimal policy or in mitigating the overestimation problem.",
+   "url": "https://arxiv.org/abs/2612.31470",
+   "pdf": "https://arxiv.org/pdf/2612.31470",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG"
+   ],
+   "published": "2026-12-18",
+   "topics": [
+    "RL",
+    "Control"
+   ],
+   "kw_score": 14,
+   "relevance": 4,
+   "quality": 5,
+   "tldr": "Finite-time analysis comparing DQN with and without target networks; finds dropping the target network later in training is harmless and reduces variance.",
+   "summary": "Target networks are considered essential for deep Q-learning. The authors give a finite-time analysis of online DQL, showing the divergence between targetless and target-network policies depends on the distance between explored state-actions. Empirically, dropping the target network after initial training doesn't hurt and reduces variance.",
+   "why": "A small RL-fundamentals result relevant to my interest in RL tricks like layer norm and target-free critics.",
+   "rated_by": "claude"
   },
   {
    "id": "2612.30334",
@@ -1041,70 +1139,6 @@
    "venue": "ICLR 2027"
   },
   {
-   "id": "2612.31577",
-   "title": "Scaling Embodiments for Robot Manipulation",
-   "authors": [
-    "Bo Ai",
-    "Shresth Grover",
-    "Darin Djapri",
-    "Etienne Casanova",
-    "Marcel Torne",
-    "Yixuan Huang",
-    "Jiankai Sun",
-    "Tom Silver",
-    "Anirudha Majumdar",
-    "Dhruv Shah",
-    "Chelsea Finn"
-   ],
-   "abstract": "Robot foundation models underpin the vision of controlling any robot to perform any task, but existing robot datasets cover only a sparse set of embodiments, fundamentally limiting the breadth of cross-embodiment transfer. We introduce a training recipe that enables a single policy to control robots that differ in sensing, kinematics, dynamics, actuation, and control interfaces, seen or unseen during training. The core idea is to leverage simulation to generate demonstrations from many embodiment variations at scale, and to encode each embodiment as a token that conditions the policy, so that it learns control signals as an explicit function of the embodiment. Trained on public robot datasets and 1.4 million demonstrations across 86,000 generated embodiments from simulation, our policy, CORES, transfers zero-shot to embodiments absent from its training data, including two TidyBots with xArm and Kinova arms, respectively, and a static YAM. These results establish large-scale embodiment variation and explicit embodiment conditioning as a feasible route to generalist policies that broadly transfer across robot embodiments.",
-   "url": "https://arxiv.org/abs/2612.31577",
-   "pdf": "https://arxiv.org/pdf/2612.31577",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI",
-    "cs.LG"
-   ],
-   "published": "2026-12-18",
-   "topics": [
-    "FM",
-    "IL"
-   ],
-   "tracked_authors": [
-    "Chelsea Finn"
-   ],
-   "kw_score": 18,
-   "tldr": "We introduce a training recipe that enables a single policy to control robots that differ in sensing, kinematics, dynamics, actuation, and control interfaces, seen or unseen during training.",
-   "summary": "We introduce a training recipe that enables a single policy to control robots that differ in sensing, kinematics, dynamics, actuation, and control interfaces, seen or unseen during training."
-  },
-  {
-   "id": "2612.31680",
-   "title": "Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation",
-   "authors": [
-    "Pablo Valle",
-    "Paola Roggero",
-    "Julio Sebastian Zevallos",
-    "Miren Illarramendi",
-    "Shaukat Ali",
-    "Aitor Arrieta"
-   ],
-   "abstract": "Vision-Language-Action (VLA) models aim to guide autonomous robots directly from RGB observations and natural-language instructions without requiring prebuilt maps. NVIDIA recently introduced Alpamayo 2 Edge for Robotics and reported strong results on indoor route-following and object-goal navigation benchmarks. However, independent closed-loop evaluations comparing foundation VLA navigation against conventional modular stacks in realistic robotic setups remain limited. To this end, this paper presents an empirical comparison of zero-shot Alpamayo, Alpamayo wrapped with a reactive LiDAR safety shield (Alpamayo + shield), and a modular ROS 2 Nav2 baseline across two legged robots (the Unitree G1 humanoid and the Unitree Go2 quadruped), two simulators (MuJoCo and NVIDIA IsaacSim), two reconstructed buildings, six routes, and five unmapped obstacle scenarios across 540 closed-loop simulations, including 360 default-camera runs and 180 G1 camera-configuration runs. Under default cameras and a 0.60m collision-free criterion, Nav2 achieved 76.7% success with zero falls, whereas Alpamayo reached 6.7% and collided in 70.8% of runs. Adding Nav2's reactive LiDAR shield worsened results, dropping success to 4.2% while increasing collisions and falls. Matching the G1 camera to Alpamayo's benchmark setup raised success from 8.3% to 43.3%, still below Nav2 (70.0%), and relaxing the arrival radius up to 5.0m showed the same conclusions. These results favor modular navigation for the mapped indoor routes evaluated and demonstrate how aggregate success rates can conceal regressions, physical collisions, and sensitivity to deployment configurations.",
-   "url": "https://arxiv.org/abs/2612.31680",
-   "pdf": "https://arxiv.org/pdf/2612.31680",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.SE"
-   ],
-   "published": "2026-12-18",
-   "topics": [
-    "FM"
-   ],
-   "kw_score": 16,
-   "tldr": "To this end, this paper presents an empirical comparison of zero-shot Alpamayo, Alpamayo wrapped with a reactive LiDAR safety shield (Alpamayo + shield), and a modular ROS 2 Nav2 baseline across two legged robots (the Unitree G1 humanoid and the Unitree Go2 quadruped), two…",
-   "summary": "To this end, this paper presents an empirical comparison of zero-shot Alpamayo, Alpamayo wrapped with a reactive LiDAR safety shield (Alpamayo + shield), and a modular ROS 2 Nav2 baseline across two legged robots (the Unitree G1 humanoid and the Unitree Go2 quadruped), two simulators (MuJoCo and NVIDIA IsaacSim), two reconstructed buildings, six routes, and five unmapped obstacle scenarios across 540 closed-loop simulations, including 360 default-camera runs and 180 G1 camera-configuration runs. Under default cameras and a 0.60m collision-free criterion, Nav2 achieved 76.7% success with zero falls, whereas Alpamayo reached 6.7% and collided in 70.8% of runs."
-  },
-  {
    "id": "2612.30279",
    "title": "Vision-Language Reward Models Confuse Near-Misses with Successes in Robot Manipulation",
    "authors": [
@@ -1132,31 +1166,6 @@
    "summary": "Vision-language models (VLMs) are increasingly used as reward models for robot manipulation, where they filter and rerank a policy's rollouts. When a judge picks the best of three rollouts, near-misses erase on average 30-61% of its advantage over picking at random, depending on the suite.",
    "venue": "ICLR 2027",
    "citations": 0
-  },
-  {
-   "id": "2612.31641",
-   "title": "Planning with Value-Aware Learned Goals for Hierarchical Reinforcement Learning",
-   "authors": [
-    "M. Okan Araz",
-    "Haldun Balim",
-    "Na Li"
-   ],
-   "abstract": "Hierarchical reinforcement learning (HRL) decomposes long-horizon decision making across temporal scales, with a high-level policy periodically specifying goals and a low-level controller realizing them through primitive actions. Departing from the conventional use of learned goal-conditioned policies for low-level control, we introduce Value-Aware Latent-Space Planning (VALP), a novel low-level policy-free framework that combines reinforcement learning for strategic decision making with world model-based planning for closed-loop control. VALP learns a compact, value-aware latent space that preserves task-relevant information, in which a high-level policy specifies temporally extended abstract goals, while a model-predictive planner directly synthesizes primitive actions by planning through a learned latent world model toward these objectives. By coupling value-based representation learning and model-based planning, VALP separates learning task-relevant objectives for long-horizon decision making from their realization through short-horizon control. VALP significantly outperforms state-of-the-art HRL methods on long-horizon control tasks. Our findings highlight the importance of a task-relevant communication interface for hierarchical control and demonstrate how reinforcement learning for long-horizon decision making can be effectively combined with world model-based control for goal realization.",
-   "url": "https://arxiv.org/abs/2612.31641",
-   "pdf": "https://arxiv.org/pdf/2612.31641",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.RO"
-   ],
-   "published": "2026-12-18",
-   "topics": [
-    "RL",
-    "WM"
-   ],
-   "kw_score": 14,
-   "tldr": "Departing from the conventional use of learned goal-conditioned policies for low-level control, we introduce Value-Aware Latent-Space Planning (VALP), a novel low-level policy-free framework that combines reinforcement learning for strategic decision making with world…",
-   "summary": "Departing from the conventional use of learned goal-conditioned policies for low-level control, we introduce Value-Aware Latent-Space Planning (VALP), a novel low-level policy-free framework that combines reinforcement learning for strategic decision making with world model-based planning for closed-loop control. VALP significantly outperforms state-of-the-art HRL methods on long-horizon control tasks."
   },
   {
    "id": "2612.30140",
