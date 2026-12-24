@@ -1,13 +1,13 @@
 {
  "date": "2026-12-21",
- "generated_at": "2026-12-23T19:27:06+00:00",
+ "generated_at": "2026-12-24T14:09:40+00:00",
  "ranker": "Claude",
- "overview": "A big day for agentic and dexterous robotics. DexWLA proposes a dexterous world-language-action foundation model, controlled by a VLM and trained on everything from egocentric video to tactile teleop data. FoCo-WAM lets LLM planners predict contact forces before they act. SIMON (Karen Liu's group) and PRIME push code-as-policy agents much further. Rehearsal, HATSUNE and PARIS cover RL fine-tuning of VLAs, and the JEPA-in-pi0.5 and AfterImage papers offer useful mechanistic findings.",
+ "overview": "The standout is Scaling RL in World Models, which trains a VLA with PPO inside a learned world model over up to 1,024 tasks and lifts real-robot success on 228 unseen tasks from 42% to 71%. FOVI-Dex is the pick for dexterity, using foveated rendering and learned gaze to make vision-based sim-to-real RL for hands much cheaper. The VLA quantization study is a small but useful note that diffusion timestep embeddings are the fragile part.",
  "stats": {
   "papers": 310,
   "cs_ro": 121,
   "relevant": 183,
-  "rated": 30
+  "rated": 33
  },
  "top_picks": [
   {
@@ -66,6 +66,46 @@
    "tldr": "DexWLA is a dexterous World-Language-Action foundation model under a VLM planner, trained on heterogeneous data from egocentric video to teleoperated tactile recordings.",
    "summary": "Using VLMs directly for dexterous execution is slow and open-loop. The authors propose a two-level design: a general VLM for semantic reasoning and DexWLA for reactive control, built for multi-granularity instruction following, heterogeneous data integration (egocentric video to tactile teleop) and omni-world modeling. It scales embodied foundation models for agentic dexterous manipulation.",
    "why": "Hits nearly every core interest of me: dexterous hands, tactile data, human video, world-action models and agentic control.",
+   "rated_by": "claude",
+   "citations": 0
+  },
+  {
+   "id": "2612.35592",
+   "title": "Scaling Reinforcement Learning in World Models for Generalist Embodied Agents",
+   "authors": [
+    "Zhilong Zhang",
+    "Yihao Sun",
+    "Longfei Li",
+    "Hao Luo",
+    "Da Peng",
+    "Yucheng Wang",
+    "Guanghao Li",
+    "Juncheng Mu",
+    "Heyuan Yao",
+    "Yang Yu",
+    "Ceyuan Yang",
+    "Qian Wang"
+   ],
+   "abstract": "We investigate whether scaling reinforcement learning (RL) in a world model improves robot policy generalization to unseen real-world tasks. We begin by fine-tuning Omni, a pretrained unified multimodal model, on egocentric human video, UMI recordings, and real-robot trajectories to predict multi-view observations from visual histories and robot actions for closed-loop rollouts on novel tasks. To supply diverse training tasks at scale, we build an agent-driven task construction pipeline that grounds manipulation tasks in recorded robot videos, expands initial-scene diversity through image editing, and validates candidates via world-model rollouts. Across this task pool, our model-based RL system collects parallel rollouts in the world model and optimizes a vision-language-action (VLA) policy with PPO using feedback from a VLM reward model. Scaling from 16 to 64, 256, and 1,024 tasks with 16,384 initial scenes yields consistent gains on 228 unseen real-robot tasks, raising success from 41.58% before RL to 70.70%. Beyond higher success rates, RL improves instruction following and accelerates execution, making the VLA a more reliable low-level controller for long-horizon embodied agents.",
+   "url": "https://arxiv.org/abs/2612.35592",
+   "pdf": "https://arxiv.org/pdf/2612.35592",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-21",
+   "topics": [
+    "WM",
+    "RL",
+    "FM",
+    "Agentic"
+   ],
+   "kw_score": 49,
+   "relevance": 8,
+   "quality": 8,
+   "tldr": "Scales PPO fine-tuning of a VLA inside a learned multimodal world model across up to 1,024 agent-generated tasks, improving real-robot generalization.",
+   "summary": "Asks whether scaling RL inside a world model improves generalization of a robot policy. A unified multimodal model (Omni) is fine-tuned on egocentric human video, UMI, and robot data as a world model; an agent pipeline builds tasks and initial scenes, and a VLA is trained with PPO using VLM rewards. Scaling from 16 to 1,024 tasks (16,384 scenes) raises success on 228 unseen real tasks from 41.6% to 70.7%.",
+   "why": "A large-scale real-robot result for RL fine-tuning of VLAs in world models, directly in my RL+FM and world-model interests.",
    "rated_by": "claude",
    "citations": 0
   },
@@ -292,6 +332,48 @@
    "tldr": "PRIME trains a 27B VLM with multi-turn RL in 512 agent-generated programmable physical worlds, where it writes Python to perceive and plan, using only binary rewards.",
    "summary": "Bringing coding-agent flexibility to robot control, PRIME lets the agent write code each turn to measure from RGB-D, compute trajectories and act. A separate agent builds 512 procedural environments with verifiers. Training from binary success without demos or SFT improves robotic problem solving.",
    "why": "RL for code-as-policy agents at scale, a strong agentic-robotics paper.",
+   "rated_by": "claude",
+   "citations": 0
+  },
+  {
+   "id": "2612.35975",
+   "title": "FOVI-Dex: Foveation enables efficient perceptive learning of dexterous manipulation in simulation",
+   "authors": [
+    "Nicholas M. Blauch",
+    "Nicolas Moenne-Loccoz",
+    "Jayjun Lee",
+    "Patrick Yin",
+    "Asif Rana",
+    "Mohak Bhardwaj",
+    "Jessica Yin",
+    "Sam Mady",
+    "Marilyn Reeb",
+    "Karl Van Wyk",
+    "Nathan Ratliff",
+    "Jae-Hyun Jung",
+    "Ruth Rosenholtz",
+    "Ankur Handa",
+    "Gavriel State"
+   ],
+   "abstract": "Simulation promises to support the next-generation of robot learning, yet training perception-native policies remains challenging and resource-intensive. Here, we combine foveated ray tracing with active perception to achieve large efficiency gains: compared to a uniform resolution baseline, our approach uses 8.8x less rays and 8.9x less vision tokens, supporting 6x more parallel environments and 4.4x higher training throughput. We train a perception-native, language-conditioned policy to control a dexterous arm-hand to find and grasp a specific target object in clutter, with no demonstrations. Using a fixed training budget, FOVI-Dex outperforms uniform resolution baselines, performing approximately 3x better in zero-shot sim2real transfer. We demonstrate extensions of our approach to a stereo humanoid vision system, combining eye (software) and neck (hardware) gaze control to achieve fast and flexible visual focusing, along with a community-oriented SO-101 example in which gaze intelligently selects a target and its target-dependent goal. Our results highlight foveation as a promising direction for sim2real robotics.",
+   "url": "https://arxiv.org/abs/2612.35975",
+   "pdf": "https://arxiv.org/pdf/2612.35975",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV"
+   ],
+   "published": "2026-12-21",
+   "topics": [
+    "Dex",
+    "IL"
+   ],
+   "kw_score": 16,
+   "relevance": 7,
+   "quality": 7,
+   "tldr": "Uses foveated ray tracing plus active gaze to train perception-native dexterous grasping policies in simulation far more efficiently.",
+   "summary": "Rendering cost limits RL training of vision-based dexterous policies. FOVI-Dex foveates rays and vision tokens (8.8x fewer rays, 8.9x fewer tokens) with learned gaze control, enabling 6x more parallel envs and 4.4x throughput; a language-conditioned arm-hand policy for grasping targets in clutter trained without demos achieves about 3x better zero-shot sim2real than uniform-resolution baselines.",
+   "why": "A practical trick for scaling vision-based sim-to-real RL for hands, relevant to my dexterity work.",
    "rated_by": "claude",
    "citations": 0
   }
@@ -917,6 +999,35 @@
    "citations": 0
   },
   {
+   "id": "2612.35884",
+   "title": "Where Low-Bit VLA Policies Fail: Layer Isolation and Conditional Recovery on LIBERO-Spatial",
+   "authors": [
+    "Khagendra Khatri",
+    "Moayed Daniel Daneshyari"
+   ],
+   "abstract": "Which weights cause a robot policy to fail after quantization, and when does restoring them recover task success? We test vision-language-action policies in paired closed-loop episodes on LIBERO-Spatial using simulated weight-only quantization. In Cosmos Policy, symmetric per-channel four-bit rounding of the timestep embedder alone reduced success from 97/100 to 0/100 across two disjoint panels. On one 50-episode panel, quantizing only the first timestep projection yielded 0/50 successes, while quantizing only the second yielded 50/50. Keeping the first projection at reference precision while quantizing the other 453 eligible linear weight tensors recovered 48/50, compared with 49/50 at reference precision. Grouped four-bit rounding of all 454 tensors also reached 49/50. In OpenVLA-OFT, protecting the action-output projection raised four-bit success from 8/50 to 49/50 but left per-channel three-bit success at 0/50. In Octo-Small, quantizing the output projection alone eliminated success, while restoring it in the four-bit head recovered 23/50 against 35/50 at reference precision. These results show why testing a layer in isolation and measuring the benefit of protecting it answer different questions. The experiments assess sensitivity in simulation. Deployment speed and memory use remain unmeasured.",
+   "url": "https://arxiv.org/abs/2612.35884",
+   "pdf": "https://arxiv.org/pdf/2612.35884",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI",
+    "cs.LG"
+   ],
+   "published": "2026-12-21",
+   "topics": [
+    "FM"
+   ],
+   "kw_score": 21,
+   "relevance": 4,
+   "quality": 5,
+   "tldr": "Finds which layers make 4-bit quantized VLA policies fail on LIBERO-Spatial and shows protecting one or two tensors recovers success.",
+   "summary": "Studies weight-only quantization failures in Cosmos Policy, OpenVLA-OFT, and Octo. Quantizing only the first timestep-embedding projection of Cosmos Policy drops success from 97/100 to 0, while keeping it full precision with 453 other tensors at 4-bit recovers 48/50; protecting action-output projections similarly rescues OpenVLA-OFT (8/50 to 49/50).",
+   "why": "Useful deployment detail for fast VLA inference, especially the sensitivity of diffusion timestep embeddings, but narrow.",
+   "rated_by": "claude",
+   "citations": 0
+  },
+  {
    "id": "2612.35350",
    "title": "Project MoMaInf: Towards Scaling and Standardizing Sandbox Infrastructure for Embodied Agents",
    "authors": [
@@ -1100,66 +1211,6 @@
    "citations": 0
   },
   {
-   "id": "2612.35592",
-   "title": "Scaling Reinforcement Learning in World Models for Generalist Embodied Agents",
-   "authors": [
-    "Zhilong Zhang",
-    "Yihao Sun",
-    "Longfei Li",
-    "Hao Luo",
-    "Da Peng",
-    "Yucheng Wang",
-    "Guanghao Li",
-    "Juncheng Mu",
-    "Heyuan Yao",
-    "Yang Yu",
-    "Ceyuan Yang",
-    "Qian Wang"
-   ],
-   "abstract": "We investigate whether scaling reinforcement learning (RL) in a world model improves robot policy generalization to unseen real-world tasks. We begin by fine-tuning Omni, a pretrained unified multimodal model, on egocentric human video, UMI recordings, and real-robot trajectories to predict multi-view observations from visual histories and robot actions for closed-loop rollouts on novel tasks. To supply diverse training tasks at scale, we build an agent-driven task construction pipeline that grounds manipulation tasks in recorded robot videos, expands initial-scene diversity through image editing, and validates candidates via world-model rollouts. Across this task pool, our model-based RL system collects parallel rollouts in the world model and optimizes a vision-language-action (VLA) policy with PPO using feedback from a VLM reward model. Scaling from 16 to 64, 256, and 1,024 tasks with 16,384 initial scenes yields consistent gains on 228 unseen real-robot tasks, raising success from 41.58% before RL to 70.70%. Beyond higher success rates, RL improves instruction following and accelerates execution, making the VLA a more reliable low-level controller for long-horizon embodied agents.",
-   "url": "https://arxiv.org/abs/2612.35592",
-   "pdf": "https://arxiv.org/pdf/2612.35592",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-21",
-   "topics": [
-    "RL",
-    "FM",
-    "Agentic"
-   ],
-   "kw_score": 49,
-   "tldr": "We investigate whether scaling reinforcement learning (RL) in a world model improves robot policy generalization to unseen real-world tasks.",
-   "summary": "We investigate whether scaling reinforcement learning (RL) in a world model improves robot policy generalization to unseen real-world tasks. Scaling from 16 to 64, 256, and 1,024 tasks with 16,384 initial scenes yields consistent gains on 228 unseen real-robot tasks, raising success from 41.58% before RL to 70.70%.",
-   "citations": 0
-  },
-  {
-   "id": "2612.35884",
-   "title": "Where Low-Bit VLA Policies Fail: Layer Isolation and Conditional Recovery on LIBERO-Spatial",
-   "authors": [
-    "Khagendra Khatri",
-    "Moayed Daniel Daneshyari"
-   ],
-   "abstract": "Which weights cause a robot policy to fail after quantization, and when does restoring them recover task success? We test vision-language-action policies in paired closed-loop episodes on LIBERO-Spatial using simulated weight-only quantization. In Cosmos Policy, symmetric per-channel four-bit rounding of the timestep embedder alone reduced success from 97/100 to 0/100 across two disjoint panels. On one 50-episode panel, quantizing only the first timestep projection yielded 0/50 successes, while quantizing only the second yielded 50/50. Keeping the first projection at reference precision while quantizing the other 453 eligible linear weight tensors recovered 48/50, compared with 49/50 at reference precision. Grouped four-bit rounding of all 454 tensors also reached 49/50. In OpenVLA-OFT, protecting the action-output projection raised four-bit success from 8/50 to 49/50 but left per-channel three-bit success at 0/50. In Octo-Small, quantizing the output projection alone eliminated success, while restoring it in the four-bit head recovered 23/50 against 35/50 at reference precision. These results show why testing a layer in isolation and measuring the benefit of protecting it answer different questions. The experiments assess sensitivity in simulation. Deployment speed and memory use remain unmeasured.",
-   "url": "https://arxiv.org/abs/2612.35884",
-   "pdf": "https://arxiv.org/pdf/2612.35884",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI",
-    "cs.LG"
-   ],
-   "published": "2026-12-21",
-   "topics": [
-    "FM"
-   ],
-   "kw_score": 21,
-   "tldr": "Which weights cause a robot policy to fail after quantization, and when does restoring them recover task success?",
-   "summary": "Which weights cause a robot policy to fail after quantization, and when does restoring them recover task success?",
-   "citations": 0
-  },
-  {
    "id": "2612.35966",
    "title": "Noise-conditioned Q-Adjoint Anchoring",
    "authors": [
@@ -1187,71 +1238,6 @@
    "tldr": "We propose Noise-conditioned Q-Adjoint Anchoring (NQA), an inference-efficient technique that advances the state-of-the-art in offline-to-online reinforcement learning (RL).",
    "summary": "We propose Noise-conditioned Q-Adjoint Anchoring (NQA), an inference-efficient technique that advances the state-of-the-art in offline-to-online reinforcement learning (RL). Expressive RL approaches combining generative policies, distributional critics, and action chunking achieve strong performance, yet incur substantial computational overhead.",
    "venue": "ICLR 2027",
-   "citations": 0
-  },
-  {
-   "id": "2612.35975",
-   "title": "FOVI-Dex: Foveation enables efficient perceptive learning of dexterous manipulation in simulation",
-   "authors": [
-    "Nicholas M. Blauch",
-    "Nicolas Moenne-Loccoz",
-    "Jayjun Lee",
-    "Patrick Yin",
-    "Asif Rana",
-    "Mohak Bhardwaj",
-    "Jessica Yin",
-    "Sam Mady",
-    "Marilyn Reeb",
-    "Karl Van Wyk",
-    "Nathan Ratliff",
-    "Jae-Hyun Jung",
-    "Ruth Rosenholtz",
-    "Ankur Handa",
-    "Gavriel State"
-   ],
-   "abstract": "Simulation promises to support the next-generation of robot learning, yet training perception-native policies remains challenging and resource-intensive. Here, we combine foveated ray tracing with active perception to achieve large efficiency gains: compared to a uniform resolution baseline, our approach uses 8.8x less rays and 8.9x less vision tokens, supporting 6x more parallel environments and 4.4x higher training throughput. We train a perception-native, language-conditioned policy to control a dexterous arm-hand to find and grasp a specific target object in clutter, with no demonstrations. Using a fixed training budget, FOVI-Dex outperforms uniform resolution baselines, performing approximately 3x better in zero-shot sim2real transfer. We demonstrate extensions of our approach to a stereo humanoid vision system, combining eye (software) and neck (hardware) gaze control to achieve fast and flexible visual focusing, along with a community-oriented SO-101 example in which gaze intelligently selects a target and its target-dependent goal. Our results highlight foveation as a promising direction for sim2real robotics.",
-   "url": "https://arxiv.org/abs/2612.35975",
-   "pdf": "https://arxiv.org/pdf/2612.35975",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.CV"
-   ],
-   "published": "2026-12-21",
-   "topics": [
-    "Dex",
-    "IL"
-   ],
-   "kw_score": 16,
-   "tldr": "Simulation promises to support the next-generation of robot learning, yet training perception-native policies remains challenging and resource-intensive.",
-   "summary": "Simulation promises to support the next-generation of robot learning, yet training perception-native policies remains challenging and resource-intensive. Here, we combine foveated ray tracing with active perception to achieve large efficiency gains: compared to a uniform resolution baseline, our approach uses 8.8x less rays and 8.9x less vision tokens, supporting 6x more parallel environments and 4.4x higher training throughput.",
-   "citations": 0
-  },
-  {
-   "id": "2612.35707",
-   "title": "RT-Glance: Context-Aware Adaptive Reasoning for Driving VLAs",
-   "authors": [
-    "Bimal Thapa Magar",
-    "Dawei Chen",
-    "Yingcong Li",
-    "Qingzhao Zhang",
-    "Liangkai Liu"
-   ],
-   "abstract": "Vision-language-action (VLA) models offer a promising paradigm for autonomous driving, but their high inference latency hinders real-time deployment on edge devices. A 10 Hz planner allows 100 ms per step, yet Alpamayo-R1 takes 172 ms on an H100 GPU even with FlashDrive, a state-of-the-art acceleration pipeline. Existing driving VLAs perform context-agnostic computation, processing all camera views at every step regardless of relevance. Our key insight is that the amount and spatial distribution of visual information needed for accurate planning vary across driving contexts, creating an opportunity for inference optimization. We present RT-Glance, a lightweight framework that adapts VLA reasoning computation to driving context. Unlike existing acceleration techniques, RT-Glance determines where computation is needed before processing new frames. It projects a corridor along the model's previous trajectory into each camera, encodes only cameras that see it, and refreshes tokens ranked highest by a learned scorer. Other tokens retain their previous representations, allowing the model to maintain a view of the whole scene. To prevent incorrect plans from persisting without correction, RT-Glance bounds every token's age and refreshes the whole scene at low speed. We evaluate RT-Glance on three Alpamayo models (2B to 10B parameters) across server and edge GPUs. On an H100, it runs Alpamayo-R1 and Alpamayo 1.5 in about 81 ms per step, meeting the 100 ms deadline in 99% of steps. This is a 2.1x speedup over FlashDrive without accuracy degradation on either model. On a Jetson AGX Thor, it accelerates Alpamayo 2 Edge by 2.7x with no accuracy loss. These results show that driving context provides a new, complementary dimension for VLA inference optimization, improving the latency-accuracy trade-off for real-time deployment on resource-constrained edge devices.",
-   "url": "https://arxiv.org/abs/2612.35707",
-   "pdf": "https://arxiv.org/pdf/2612.35707",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.RO"
-   ],
-   "published": "2026-12-21",
-   "topics": [
-    "FM"
-   ],
-   "kw_score": 16,
-   "tldr": "We present RT-Glance, a lightweight framework that adapts VLA reasoning computation to driving context.",
-   "summary": "We present RT-Glance, a lightweight framework that adapts VLA reasoning computation to driving context. A 10 Hz planner allows 100 ms per step, yet Alpamayo-R1 takes 172 ms on an H100 GPU even with FlashDrive, a state-of-the-art acceleration pipeline.",
    "citations": 0
   },
   {
@@ -1312,6 +1298,78 @@
    "summary": "This paper proposes RF-DROPO, the first Adaptive Domain Randomization technique specifically designed for Sim-to-Real transfer in soft robotics under partial observability.",
    "venue": "IJRR",
    "citations": 0
+  },
+  {
+   "id": "2612.36025",
+   "title": "Interaction-Aware Diffusion for Safety-Critical Scenario Generation via Latent World Models",
+   "authors": [
+    "Huiwen Yang",
+    "Yu Zhou",
+    "Luciano Baresi",
+    "Taolue Chen"
+   ],
+   "abstract": "Effective simulation-based testing of autonomous driving systems (ADSs) requires realistic and safety-critical scenarios in which surrounding vehicles interact with the ego vehicle to expose unsafe decisions. However, search-based methods rely on costly simulation runs to observe such interactions, whereas learning-based methods are either constrained by predefined behavior templates or primarily guided by adversarial objectives that overlook the resulting interactions. In this paper, we present DiffScenario, an interaction-aware scenario generation framework that combines a conditional diffusion model with a latent world model. The world model predicts how the ego vehicle responds to candidate trajectories of surrounding vehicles and evaluates the scenario risk and interaction intensity, which are used to fine-tune the diffusion model to generate safety-critical scenarios. Furthermore, smoothness guidance during sampling ensures that the generated trajectories can be tracked by simulator controllers. We evaluate DiffScenario against four baselines on two ADSs: one end-to-end and one modular. The results show that, after filtering out false-positive collisions, DiffScenario achieves the highest valid collision rates of 21.00% and 18.50% on the two ADSs, outperforming the strongest baseline by 31.25% and 23.33%, respectively, while maintaining the realism and executability of the generated trajectories.",
+   "url": "https://arxiv.org/abs/2612.36025",
+   "pdf": "https://arxiv.org/pdf/2612.36025",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.SE"
+   ],
+   "published": "2026-12-21",
+   "topics": [
+    "WM",
+    "GenModel"
+   ],
+   "kw_score": 13,
+   "tldr": "In this paper, we present DiffScenario, an interaction-aware scenario generation framework that combines a conditional diffusion model with a latent world model.",
+   "summary": "In this paper, we present DiffScenario, an interaction-aware scenario generation framework that combines a conditional diffusion model with a latent world model. The results show that, after filtering out false-positive collisions, DiffScenario achieves the highest valid collision rates of 21.00% and 18.50% on the two ADSs, outperforming the strongest baseline by 31.25% and 23.33%, respectively, while maintaining the realism and executability of the generated trajectories."
+  },
+  {
+   "id": "2612.35965",
+   "title": "Scaling by Structure: The Champion Solution to the 2026 BEHAVIOR Challenge",
+   "authors": [
+    " Huawei Noah EAI Team"
+   ],
+   "abstract": "What forms can scaling take in embodied intelligence? Modern discussions of scaling have largely centered on increasing training data, neural network size, and computation. Yet an earlier tradition in symbolic AI pursued a complementary route: expanding the knowledge, rules, and procedures available to an intelligent system. These perspectives emphasize different forms of growth: model training on one side, and explicit, executable structure on the other. As multimodal large language models become increasingly capable of writing and revising code, code-as-policy offers a bridge between these traditions. This raises a central question: can embodied intelligence scale through the construction and refinement of symbolic and programmatic structure? Our BEHAVIOR-1K solution adopts hierarchical physical recursive self-improvement (HiPhys-RSI) to explore this direction. With the VLM backbone frozen, an agent builds robotic pipelines using classical perception, planning, and control methods, then diagnoses failures and revises its code using execution feedback and videos. Knowledge accumulates as reusable procedures, tools, constraints, and conditional behaviors. Inference-time routing selects among these pipelines and VLA policies. We compare this system with multiple vision-language-action models trained end to end, examining task performance, generalization, and feedback-driven refinement. We also use pipeline-generated trajectories to fine-tune VLAs, exploring if executable program refinement can support learned policy improvement.",
+   "url": "https://arxiv.org/abs/2612.35965",
+   "pdf": "https://arxiv.org/pdf/2612.35965",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-21",
+   "topics": [
+    "FM"
+   ],
+   "kw_score": 13,
+   "tldr": "What forms can scaling take in embodied intelligence?",
+   "summary": "What forms can scaling take in embodied intelligence? Our BEHAVIOR-1K solution adopts hierarchical physical recursive self-improvement (HiPhys-RSI) to explore this direction."
+  },
+  {
+   "id": "2612.35732",
+   "title": "Physics-Aware Action Shaping for Safe Reinforcement Learning of Tilt-Rotor VTOL Velocity Control",
+   "authors": [
+    "Wan Faris Aizat Wan Aasim",
+    "Ahmad Mahmood",
+    "James Richard Forbes",
+    "Mohamed Okasha"
+   ],
+   "abstract": "A reinforcement learning (RL) outer loop in cascade autonomous aerial vehicle (AAV) control issues velocity commands that, unchecked, can exceed what the vehicle can realise. On a quad tilt-rotor vertical take-off and landing (VTOL) aircraft, whose actuator authority depends on rotor tilt and roll, feasibility is per-axis and state-dependent, which safe-RL methods commonly address by projection hidden from the agent or unenforced penalties. The proposed Physics-Aware Action Shaper is a dual-role module at that interface. Each step it derives per axis, from current tilt and roll authority, the largest speed from which the vehicle can stop, clips the agent's command to it, and returns the plan velocity with command quality and smoothness scores as observations and reward terms. Twin Delayed Deep Deterministic Policy Gradient (TD3) is used unmodified. Over a simulated five-stage curriculum (1 m at 10 degrees tilt to 5 m at 30 degrees; five seeds per condition, survival-gated), four of five seeds passed the first gate with 99.5 to 100% random-target success and no safety termination. One chain reached the full envelope and, as a single-chain case study, matched a classical Finite Time Lyapunov Control cascade on identical episodes (100% against 98.5% success). In first-stage ablations no seed learned without the shaper, none passed the gate without enforcement, and without signals every policy relied on enforcement (at most 0.5% success without it). A run-time physics ceiling enforcing kinematic stop-feasibility is a viable safety mechanism for cascade RL under state-dependent actuator authority; closed-loop safety was measured in nominal simulation.",
+   "url": "https://arxiv.org/abs/2612.35732",
+   "pdf": "https://arxiv.org/pdf/2612.35732",
+   "primary": "eess.SY",
+   "categories": [
+    "eess.SY",
+    "cs.RO"
+   ],
+   "published": "2026-12-21",
+   "topics": [
+    "RL"
+   ],
+   "kw_score": 13,
+   "tldr": "A reinforcement learning (RL) outer loop in cascade autonomous aerial vehicle (AAV) control issues velocity commands that, unchecked, can exceed what the vehicle can realise.",
+   "summary": "A reinforcement learning (RL) outer loop in cascade autonomous aerial vehicle (AAV) control issues velocity commands that, unchecked, can exceed what the vehicle can realise. Over a simulated five-stage curriculum (1 m at 10 degrees tilt to 5 m at 30 degrees; five seeds per condition, survival-gated), four of five seeds passed the first gate with 99.5 to 100% random-target success and no safety termination."
   }
  ],
  "trending_ml": [
