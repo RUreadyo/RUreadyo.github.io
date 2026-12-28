@@ -1,13 +1,13 @@
 {
  "date": "2026-12-23",
- "generated_at": "2026-12-25T19:11:40+00:00",
+ "generated_at": "2026-12-28T14:09:54+00:00",
  "ranker": "Claude",
- "overview": "A strong day for dexterity and touch. Belief in Hand does purely tactile in-hand reorientation from unknown poses with a flow-matching particle filter and belief-conditioned RL, transferred to a real humanoid hand; TacSpace fuses hand-anchored tactile and scene point clouds into a flow-matching policy; and Ego2Dex learns a shared human-robot hand latent for pretraining from egocentric video. On the policy-learning side, ReCycle turns action-free video into supervision for video-action diffusion policies via cycle consistency, while FastWhirl and DashFORL both push first-order gradient RL for fast contact-rich training.",
+ "overview": "A short day. SwiftRTC is the most relevant: it makes real-time chunking cheap enough on world action models to matter on a conveyor-grasping robot. Fast Touch Processing (tactile token pruning) is a simple trick for faster visuotactile encoders, and Virtual Hand shows a neat digital-twin canonicalization for sim-trained VLA insertion. The MPPI warm-start stability paper is a nice theory side-read.",
  "stats": {
   "papers": 248,
   "cs_ro": 97,
   "relevant": 134,
-  "rated": 30
+  "rated": 35
  },
  "top_picks": [
   {
@@ -367,6 +367,41 @@
    "citations": 0
   },
   {
+   "id": "2612.39884",
+   "title": "SwiftRTC: Accelerating Real-Time Chunking in World Action Models Without Retraining",
+   "authors": [
+    "Jiaming Tan",
+    "Guodong Lv",
+    "Yixing Zhang",
+    "Xiangrui Wang",
+    "Daquan Zhou",
+    "Yuchao Yang",
+    "Yuqi Su"
+   ],
+   "abstract": "Training-time real-time chunking (RTC) incurs computational and time overhead, while inference-time RTC adds guidance latency. SwiftRTC preserves the original RTC update on existing world action models (WAMs) without retraining. AutoAct identifies action-independent context, frozen-context VJP (FC-VJP) restricts attention backpropagation to action queries, and cross-step overlap (XSO) executes the next video step concurrently with the current action update. Across OpenWAM, Phoenix-MWA, Flex-$π$ and EWAM, SwiftRTC accelerates CUDA-graph-optimized RTC by 1.71$\\times$ to 2.40$\\times$ on RTX PRO 6000 and H800 GPUs, with bitwise agreement in deterministic FP32 reference tests. On a dual-arm AgileX PiPER robot at 30 Hz, SwiftRTC achieved a conveyor grasping success rate of 86.7% on the same Phoenix-MWA checkpoint, versus 53.3% for naive async and 13.3% for inference-time RTC.",
+   "url": "https://arxiv.org/abs/2612.39884",
+   "pdf": "https://arxiv.org/pdf/2612.39884",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI"
+   ],
+   "published": "2026-12-23",
+   "topics": [
+    "FM",
+    "IL",
+    "GenModel"
+   ],
+   "kw_score": 16,
+   "relevance": 7,
+   "quality": 6,
+   "tldr": "SwiftRTC speeds up real-time chunking guidance in world action models 1.7-2.4x without retraining via frozen-context VJPs and step overlap.",
+   "summary": "Inference-time real-time chunking adds guidance latency in large world action models. SwiftRTC identifies action-independent context, restricts backprop to action queries and overlaps the next video step with the current action update, giving 1.71-2.40x speedups with bitwise-identical outputs. On a dual-arm PiPER at 30 Hz conveyor grasping, success is 86.7% vs 53.3% naive async and 13.3% for unaccelerated RTC.",
+   "why": "Directly about making real-time chunking practical, a core interest; mostly a systems contribution.",
+   "rated_by": "claude",
+   "citations": 0
+  },
+  {
    "id": "2612.38386",
    "title": "Transductive Generative Modeling: Learning Robot Policies that can Extend to Unseen Conditions",
    "authors": [
@@ -397,7 +432,9 @@
    "why": "Theory-backed OOD generalization for diffusion/flow policies, in my core area.",
    "rated_by": "claude",
    "citations": 0
-  },
+  }
+ ],
+ "roundup": [
   {
    "id": "2612.38679",
    "title": "Agent-Guided Reinforcement Learning for Robot Policy Improvement",
@@ -432,9 +469,7 @@
    "why": "Combines RL fine-tuning of BC/VLA policies with agentic guidance, two reader interests.",
    "rated_by": "claude",
    "citations": 0
-  }
- ],
- "roundup": [
+  },
   {
    "id": "2612.39768",
    "title": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
@@ -502,6 +537,40 @@
    "tldr": "Extends trust-region Q-adjoint matching to flow policies on R^n x SO(3) for RL fine-tuning of Riemannian flow VLAs.",
    "summary": "The authors build a joint Gaussian/heat-kernel path and a lean adjoint that accounts for frame rotation via a Lie bracket, proving the entropy-regularized optimal drift is the unique stationary point of the update and bounding path relative entropy for finite steps. The paper is theoretical, with no empirical results in the abstract.",
    "why": "Directly on RL fine-tuning of flow policies, though purely theoretical.",
+   "rated_by": "claude",
+   "citations": 0
+  },
+  {
+   "id": "2612.40345",
+   "title": "Fast Touch Processing via Tactile Token Pruning",
+   "authors": [
+    "Max Haufe",
+    "Christian Mayr",
+    "Roberto Calandra"
+   ],
+   "abstract": "Vision Transformers (ViTs) are increasingly used for processing touch. A standard ViT processes an image as a sequence of patch tokens; however, not every patch contains useful tactile information. This motivates our work: can we accelerate ViTs by pruning uninformative tokens? To this end, we propose Tactile Token Pruning (TTP) for tactile ViTs. By subtracting the no-contact reference from the current image and applying Otsu's method, TTP automatically determines which tokens to prune or retain before the first transformer block. This avoids manually chosen thresholds or retention rates. We evaluate our approach on four tactile downstream tasks and across multiple ViT model sizes. Experimental results show that up to 88% of the input tokens can be pruned while largely retaining task performance, substantially reducing computation and end-to-end inference latency. On an NVIDIA Jetson AGX Xavier, TTP achieves an inference speedup of $3.5\\times$ on the largest evaluated ViT backbone compared with a standard, unpruned ViT. We envision touch processing in future robotic systems becoming increasingly local and decentralized, with TTP providing a step toward more efficient on-device tactile computation. Code is available at: https://github.com/lasr-lab/tactile-token-pruning",
+   "url": "https://arxiv.org/abs/2612.40345",
+   "pdf": "https://arxiv.org/pdf/2612.40345",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.LG",
+    "cs.RO"
+   ],
+   "published": "2026-12-23",
+   "topics": [
+    "Tactile",
+    "Dex"
+   ],
+   "tracked_authors": [
+    "Roberto Calandra"
+   ],
+   "kw_score": 32,
+   "relevance": 6,
+   "quality": 6,
+   "tldr": "Prunes uninformative patch tokens in tactile ViTs using no-contact reference subtraction and Otsu thresholding.",
+   "summary": "Not every patch of a visuotactile image carries contact information, so TTP subtracts a no-contact reference image and applies Otsu's method to decide which tokens to drop before the first transformer block. Up to 88% of tokens can be pruned with little loss on four tactile tasks, giving a 3.5x speedup on a Jetson AGX Xavier.",
+   "why": "A simple, threshold-free trick me could use to speed up tactile encoders in real-time dexterous policies.",
    "rated_by": "claude",
    "citations": 0
   },
@@ -749,6 +818,41 @@
    "citations": 0
   },
   {
+   "id": "2612.40013",
+   "title": "Virtual Hand: Test-Time Grasp Canonicalization for Sim-Trained VLAs in Precision Insertion",
+   "authors": [
+    "Kai Pei",
+    "Jiaqi Shan",
+    "Boyu Yang",
+    "Chencheng Wu",
+    "Siqi Zhang",
+    "Jiakang Wang",
+    "Qiufeng Wang",
+    "Yaran Chen"
+   ],
+   "abstract": "Simulation offers scalable demonstrations for precision insertion, but vision-language-action (VLA) policies fine-tuned on them face two sim-to-real gaps, namely an appearance gap and an in-hand offset that long parts amplify until insertion fails. An intuitive fix rotates the gripper to align the part with the socket. However, it fails even in simulation, since the rotated gripper is out-of-distribution. Grasp randomization requires new training data and retraining, and in simulation its success drops to 34% at a $45^\\circ$ in-hand tilt, beyond the randomized range. We propose Virtual Hand, which requires neither. As in twin-mediated observation, a digital twin reconstructed from estimated poses replaces camera images, bypassing the appearance gap. The real gripper is rotated to align the part, while the twin re-renders the arm in the nominal grasp of the demonstrations and maps its actions back to the real arm, so that any grasp appears in-distribution to the policy. In simulation, it succeeds in 99% of episodes at $45^\\circ$. On two real tasks with 2.5 mm radial clearance, it succeeds in 90.8% of 120 episodes, and with unperturbed grasps it raises $π_{0.5}$ from 17.5% with camera images to 95%.",
+   "url": "https://arxiv.org/abs/2612.40013",
+   "pdf": "https://arxiv.org/pdf/2612.40013",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-23",
+   "topics": [
+    "FM",
+    "Dex",
+    "Control"
+   ],
+   "kw_score": 21,
+   "relevance": 5,
+   "quality": 6,
+   "tldr": "Uses a digital twin that re-renders the arm in the nominal grasp so sim-trained VLAs handle in-hand offsets during precision insertion.",
+   "summary": "Sim-trained VLAs fail on real insertion because of appearance gaps and in-hand part offsets; rotating the gripper to compensate is out-of-distribution. Virtual Hand feeds the policy a twin rendering in the demo's nominal grasp while the real gripper is rotated, then maps actions back. It reaches 99% at 45° tilt in sim and 90.8% over 120 real episodes with 2.5 mm clearance, lifting pi0.5 from 17.5% to 95%.",
+   "why": "A clever test-time observation-canonicalization trick for sim-to-real VLA insertion; useful but gripper-centric.",
+   "rated_by": "claude",
+   "citations": 0
+  },
+  {
    "id": "2612.38688",
    "title": "Predicting What Matters: Calibrated Action Risk for Accepting Latent Forecasts in Dynamic Robot Manipulation",
    "authors": [
@@ -843,6 +947,35 @@
    "tldr": "Sim-to-real visual-force imitation policy for inserting crimped terminals into connectors, including learned recovery from failures.",
    "summary": "LATCH injects measured latching force profiles into simulation and trains on 3,424 scripted demos including recovery from induced failures. It reaches 95.4% in sim and 19/20 real; recovery demos raise success from 1/15 to 15/15 on hardware.",
    "why": "Good example of force-aware recovery data for contact-rich insertion.",
+   "rated_by": "claude",
+   "citations": 0
+  },
+  {
+   "id": "2612.39999",
+   "title": "What Should We Collect Next? Budget-Aware Data Mixture Allocation for Policy Hill Climbing",
+   "authors": [
+    "Xinyuan Liu",
+    "Ransalu Senanayake"
+   ],
+   "abstract": "Robot policies are often improved through hill climbing, an iterative process of collecting new demonstration data, updating the policy, and evaluating it. Each hill-climbing step typically has a limited collection budget, and some demonstrations cost substantially more to obtain than others. Collecting data uniformly across available demonstration sources can be inefficient. Sources may differ in task type, demonstrator proficiency, or collection environment (simulation vs. real world). Tasks may improve at different rates and plateau at different performance levels, while demonstration sources vary in their collection costs and learning benefits. We study how to allocate each hill-climbing step's budget to collect a mixture of demonstrations from available sources so that a single policy meets all task-specific success targets at the lowest cumulative collection cost. We propose Budget-Aware Adaptive Data Mixture (BudgetMix), which uses a surrogate model to actively predict how candidate demonstration mixtures affect success rates across tasks. BudgetMix uses these predictions and source-specific collection costs to adapt the demonstration mixture over successive hill-climbing steps under a per-step budget constraint, updating the surrogate as changes in task success rates become observable. Across five simulated settings and a physical Unitree G1 humanoid, experiments with behavioral cloning policies, diffusion policies, and vision-language-action (VLA) models show that BudgetMix reduces cumulative data collection cost by up to half while meeting all task success targets.",
+   "url": "https://arxiv.org/abs/2612.39999",
+   "pdf": "https://arxiv.org/pdf/2612.39999",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.LG"
+   ],
+   "published": "2026-12-23",
+   "topics": [
+    "IL",
+    "FM"
+   ],
+   "kw_score": 17,
+   "relevance": 5,
+   "quality": 5,
+   "tldr": "BudgetMix uses a surrogate model to allocate per-step demonstration collection budgets across sources for policy hill climbing.",
+   "summary": "Policy improvement through iterative data collection wastes budget when collected uniformly across sources with different costs and benefits. BudgetMix predicts how candidate mixtures change per-task success and picks cost-aware mixtures each step, updating the surrogate as results come in. It halves cumulative collection cost across five sim settings and a Unitree G1 with BC, diffusion and VLA policies.",
+   "why": "Relevant to my interest in data mixtures, though the contribution is data-collection planning rather than policy learning.",
    "rated_by": "claude",
    "citations": 0
   },
@@ -984,6 +1117,33 @@
    "citations": 0
   },
   {
+   "id": "2612.40082",
+   "title": "A Hidden Path: Stabilising MPPI via Warm Starts",
+   "authors": [
+    "Yunda Yan"
+   ],
+   "abstract": "In model predictive path integral control (MPPI), the warm start maps the updated control plan to the next sampling mean. We show how to stabilise the closed loop by designing the gain on this hidden feedback path while keeping the prediction horizon, sampling covariance and temperature fixed. For unconstrained linear quadratic problems, we derive the joint dynamics of the plant state and the sampling mean in the infinite-sample limit. This yields a static output-feedback formulation and a linear matrix inequality for synthesising stabilising gains. For finite samples, we bound the probability of leaving a prescribed Lyapunov sublevel set over a fixed horizon. The bound scales inversely with the number of samples per step. In two numerical examples, warm-start design alone stabilises the nominal closed loop even when all five conventional initialisation strategies fail.",
+   "url": "https://arxiv.org/abs/2612.40082",
+   "pdf": "https://arxiv.org/pdf/2612.40082",
+   "primary": "eess.SY",
+   "categories": [
+    "eess.SY",
+    "cs.RO"
+   ],
+   "published": "2026-12-23",
+   "topics": [
+    "Control"
+   ],
+   "kw_score": 12,
+   "relevance": 4,
+   "quality": 6,
+   "tldr": "Shows MPPI closed-loop stability can be designed through the warm-start gain, with an LMI synthesis and finite-sample bounds.",
+   "summary": "The warm start mapping the updated plan to the next sampling mean is a hidden feedback path in MPPI. For linear-quadratic problems the authors derive joint plant/sampling-mean dynamics in the infinite-sample limit, yielding an LMI for stabilising gains and a finite-sample probability bound scaling inversely with samples. In two examples warm-start design alone stabilises loops where five standard initialisations fail.",
+   "why": "A neat theoretical insight on MPPI, tangential unless me uses sampling-based MPC.",
+   "rated_by": "claude",
+   "citations": 0
+  },
+  {
    "id": "2612.39048",
    "title": "MARLIN-VLA: Motion-Aware Representation Learning with Intermediate-Layer Networks for Disturbed Docking",
    "authors": [
@@ -1102,122 +1262,6 @@
    "citations": 0
   },
   {
-   "id": "2612.40345",
-   "title": "Fast Touch Processing via Tactile Token Pruning",
-   "authors": [
-    "Max Haufe",
-    "Christian Mayr",
-    "Roberto Calandra"
-   ],
-   "abstract": "Vision Transformers (ViTs) are increasingly used for processing touch. A standard ViT processes an image as a sequence of patch tokens; however, not every patch contains useful tactile information. This motivates our work: can we accelerate ViTs by pruning uninformative tokens? To this end, we propose Tactile Token Pruning (TTP) for tactile ViTs. By subtracting the no-contact reference from the current image and applying Otsu's method, TTP automatically determines which tokens to prune or retain before the first transformer block. This avoids manually chosen thresholds or retention rates. We evaluate our approach on four tactile downstream tasks and across multiple ViT model sizes. Experimental results show that up to 88% of the input tokens can be pruned while largely retaining task performance, substantially reducing computation and end-to-end inference latency. On an NVIDIA Jetson AGX Xavier, TTP achieves an inference speedup of $3.5\\times$ on the largest evaluated ViT backbone compared with a standard, unpruned ViT. We envision touch processing in future robotic systems becoming increasingly local and decentralized, with TTP providing a step toward more efficient on-device tactile computation. Code is available at: https://github.com/lasr-lab/tactile-token-pruning",
-   "url": "https://arxiv.org/abs/2612.40345",
-   "pdf": "https://arxiv.org/pdf/2612.40345",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.LG",
-    "cs.RO"
-   ],
-   "published": "2026-12-23",
-   "topics": [
-    "Tactile",
-    "Dex"
-   ],
-   "tracked_authors": [
-    "Roberto Calandra"
-   ],
-   "kw_score": 32,
-   "tldr": "To this end, we propose Tactile Token Pruning (TTP) for tactile ViTs.",
-   "summary": "To this end, we propose Tactile Token Pruning (TTP) for tactile ViTs. Experimental results show that up to 88% of the input tokens can be pruned while largely retaining task performance, substantially reducing computation and end-to-end inference latency.",
-   "citations": 0
-  },
-  {
-   "id": "2612.40013",
-   "title": "Virtual Hand: Test-Time Grasp Canonicalization for Sim-Trained VLAs in Precision Insertion",
-   "authors": [
-    "Kai Pei",
-    "Jiaqi Shan",
-    "Boyu Yang",
-    "Chencheng Wu",
-    "Siqi Zhang",
-    "Jiakang Wang",
-    "Qiufeng Wang",
-    "Yaran Chen"
-   ],
-   "abstract": "Simulation offers scalable demonstrations for precision insertion, but vision-language-action (VLA) policies fine-tuned on them face two sim-to-real gaps, namely an appearance gap and an in-hand offset that long parts amplify until insertion fails. An intuitive fix rotates the gripper to align the part with the socket. However, it fails even in simulation, since the rotated gripper is out-of-distribution. Grasp randomization requires new training data and retraining, and in simulation its success drops to 34% at a $45^\\circ$ in-hand tilt, beyond the randomized range. We propose Virtual Hand, which requires neither. As in twin-mediated observation, a digital twin reconstructed from estimated poses replaces camera images, bypassing the appearance gap. The real gripper is rotated to align the part, while the twin re-renders the arm in the nominal grasp of the demonstrations and maps its actions back to the real arm, so that any grasp appears in-distribution to the policy. In simulation, it succeeds in 99% of episodes at $45^\\circ$. On two real tasks with 2.5 mm radial clearance, it succeeds in 90.8% of 120 episodes, and with unperturbed grasps it raises $π_{0.5}$ from 17.5% with camera images to 95%.",
-   "url": "https://arxiv.org/abs/2612.40013",
-   "pdf": "https://arxiv.org/pdf/2612.40013",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-23",
-   "topics": [
-    "FM",
-    "Dex",
-    "Control"
-   ],
-   "kw_score": 21,
-   "tldr": "We propose Virtual Hand, which requires neither.",
-   "summary": "We propose Virtual Hand, which requires neither. Grasp randomization requires new training data and retraining, and in simulation its success drops to 34% at a $45^\\circ$ in-hand tilt, beyond the randomized range.",
-   "citations": 0
-  },
-  {
-   "id": "2612.39999",
-   "title": "What Should We Collect Next? Budget-Aware Data Mixture Allocation for Policy Hill Climbing",
-   "authors": [
-    "Xinyuan Liu",
-    "Ransalu Senanayake"
-   ],
-   "abstract": "Robot policies are often improved through hill climbing, an iterative process of collecting new demonstration data, updating the policy, and evaluating it. Each hill-climbing step typically has a limited collection budget, and some demonstrations cost substantially more to obtain than others. Collecting data uniformly across available demonstration sources can be inefficient. Sources may differ in task type, demonstrator proficiency, or collection environment (simulation vs. real world). Tasks may improve at different rates and plateau at different performance levels, while demonstration sources vary in their collection costs and learning benefits. We study how to allocate each hill-climbing step's budget to collect a mixture of demonstrations from available sources so that a single policy meets all task-specific success targets at the lowest cumulative collection cost. We propose Budget-Aware Adaptive Data Mixture (BudgetMix), which uses a surrogate model to actively predict how candidate demonstration mixtures affect success rates across tasks. BudgetMix uses these predictions and source-specific collection costs to adapt the demonstration mixture over successive hill-climbing steps under a per-step budget constraint, updating the surrogate as changes in task success rates become observable. Across five simulated settings and a physical Unitree G1 humanoid, experiments with behavioral cloning policies, diffusion policies, and vision-language-action (VLA) models show that BudgetMix reduces cumulative data collection cost by up to half while meeting all task success targets.",
-   "url": "https://arxiv.org/abs/2612.39999",
-   "pdf": "https://arxiv.org/pdf/2612.39999",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.LG"
-   ],
-   "published": "2026-12-23",
-   "topics": [
-    "FM",
-    "IL"
-   ],
-   "kw_score": 17,
-   "tldr": "We propose Budget-Aware Adaptive Data Mixture (BudgetMix), which uses a surrogate model to actively predict how candidate demonstration mixtures affect success rates across tasks.",
-   "summary": "We propose Budget-Aware Adaptive Data Mixture (BudgetMix), which uses a surrogate model to actively predict how candidate demonstration mixtures affect success rates across tasks. Robot policies are often improved through hill climbing, an iterative process of collecting new demonstration data, updating the policy, and evaluating it.",
-   "citations": 0
-  },
-  {
-   "id": "2612.39884",
-   "title": "SwiftRTC: Accelerating Real-Time Chunking in World Action Models Without Retraining",
-   "authors": [
-    "Jiaming Tan",
-    "Guodong Lv",
-    "Yixing Zhang",
-    "Xiangrui Wang",
-    "Daquan Zhou",
-    "Yuchao Yang",
-    "Yuqi Su"
-   ],
-   "abstract": "Training-time real-time chunking (RTC) incurs computational and time overhead, while inference-time RTC adds guidance latency. SwiftRTC preserves the original RTC update on existing world action models (WAMs) without retraining. AutoAct identifies action-independent context, frozen-context VJP (FC-VJP) restricts attention backpropagation to action queries, and cross-step overlap (XSO) executes the next video step concurrently with the current action update. Across OpenWAM, Phoenix-MWA, Flex-$π$ and EWAM, SwiftRTC accelerates CUDA-graph-optimized RTC by 1.71$\\times$ to 2.40$\\times$ on RTX PRO 6000 and H800 GPUs, with bitwise agreement in deterministic FP32 reference tests. On a dual-arm AgileX PiPER robot at 30 Hz, SwiftRTC achieved a conveyor grasping success rate of 86.7% on the same Phoenix-MWA checkpoint, versus 53.3% for naive async and 13.3% for inference-time RTC.",
-   "url": "https://arxiv.org/abs/2612.39884",
-   "pdf": "https://arxiv.org/pdf/2612.39884",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI"
-   ],
-   "published": "2026-12-23",
-   "topics": [
-    "IL",
-    "GenModel"
-   ],
-   "kw_score": 16,
-   "tldr": "Training-time real-time chunking (RTC) incurs computational and time overhead, while inference-time RTC adds guidance latency.",
-   "summary": "Training-time real-time chunking (RTC) incurs computational and time overhead, while inference-time RTC adds guidance latency. On a dual-arm AgileX PiPER robot at 30 Hz, SwiftRTC achieved a conveyor grasping success rate of 86.7% on the same Phoenix-MWA checkpoint, versus 53.3% for naive async and 13.3% for inference-time RTC.",
-   "citations": 0
-  },
-  {
    "id": "2612.39800",
    "title": "From Parts to Sim: Bottom-Up Autoregressive Generation of Sim-Ready 3D Assets",
    "authors": [
@@ -1254,59 +1298,6 @@
    "tldr": "We present a bottom-up autoregressive framework that models fine-grained geometric components and rigid kinematic links as distinct but connected levels, enabling the unified generation of geometry, articulation, and simulation-relevant physical attributes, including joint…",
    "summary": "We present a bottom-up autoregressive framework that models fine-grained geometric components and rigid kinematic links as distinct but connected levels, enabling the unified generation of geometry, articulation, and simulation-relevant physical attributes, including joint dynamics. Experiments demonstrate state-of-the-art performance in geometric fidelity, articulation accuracy, and simulation executability.",
    "venue": "ICLR 2027",
-   "citations": 0
-  },
-  {
-   "id": "2612.40082",
-   "title": "A Hidden Path: Stabilising MPPI via Warm Starts",
-   "authors": [
-    "Yunda Yan"
-   ],
-   "abstract": "In model predictive path integral control (MPPI), the warm start maps the updated control plan to the next sampling mean. We show how to stabilise the closed loop by designing the gain on this hidden feedback path while keeping the prediction horizon, sampling covariance and temperature fixed. For unconstrained linear quadratic problems, we derive the joint dynamics of the plant state and the sampling mean in the infinite-sample limit. This yields a static output-feedback formulation and a linear matrix inequality for synthesising stabilising gains. For finite samples, we bound the probability of leaving a prescribed Lyapunov sublevel set over a fixed horizon. The bound scales inversely with the number of samples per step. In two numerical examples, warm-start design alone stabilises the nominal closed loop even when all five conventional initialisation strategies fail.",
-   "url": "https://arxiv.org/abs/2612.40082",
-   "pdf": "https://arxiv.org/pdf/2612.40082",
-   "primary": "eess.SY",
-   "categories": [
-    "eess.SY",
-    "cs.RO"
-   ],
-   "published": "2026-12-23",
-   "topics": [
-    "Control"
-   ],
-   "kw_score": 12,
-   "tldr": "In model predictive path integral control (MPPI), the warm start maps the updated control plan to the next sampling mean.",
-   "summary": "In model predictive path integral control (MPPI), the warm start maps the updated control plan to the next sampling mean.",
-   "citations": 0
-  },
-  {
-   "id": "2612.39819",
-   "title": "SSPARC: Stable Streaming Parallel Text-to-Motion Humanoid Robot Controller",
-   "authors": [
-    "Jinyi Sun",
-    "Zuxing Lu",
-    "Yangsong Zhang",
-    "Han Zhou",
-    "Kangjie Ye",
-    "Ivan Laptev",
-    "Xingxing Zuo"
-   ],
-   "abstract": "Natural language offers an intuitive interface for controlling humanoid robots, yet real-world interaction demands more than executing isolated prompts: a robot must incorporate newly arriving instructions on the fly while concurrently coordinating independent actions across body parts. However, existing generator-tracker approaches still face two key limitations: kinematic motion generators struggle to jointly support streaming and multi-track composition directly in robot space without retargeting artifacts, while whole-body controllers often degrade on unfamiliar generated compositions and lack autonomous recovery from falls. We present Stable Streaming Parallel Text-to-Motion Humanoid Robot Controller (SSPARC), a unified framework that translates online multi-track language timelines directly into physically executable whole-body humanoid motion. Our generator operates natively in humanoid motion space via a part-aware causal autoencoder and an interval-aware rectified-flow denoiser, refined with root-smoothness fine-tuning to suppress token-boundary discontinuities. To close the distribution gap between generated references and physical control, we augment the controller's motion library with streams from the frozen generator and train a single unified whole-body policy through a differentiable world model, integrating hidden-reference fall recovery with a fall-state curriculum. On HumanML3D-G1, our generator approaches ground-truth text alignment (R@3 of 0.866 vs. 0.876) and reduces FID by over $40\\times$ relative to the strongest robot-native baseline (0.015 vs. 0.621). In physics simulation, SSPARC achieves 97.1% and 95.2% execution success on HumanML3D-G1 and BABEL-G1 with the lowest root-relative MPJPE (16.8 and 18.0 mm), and transfers zero-shot to a physical Unitree G1 for live streaming multi-track control, autonomous fall recovery, and motion resumption.",
-   "url": "https://arxiv.org/abs/2612.39819",
-   "pdf": "https://arxiv.org/pdf/2612.39819",
-   "project": "https://rcl-robotics.github.io/ssparc-project/",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-23",
-   "topics": [
-    "WM",
-    "Dex"
-   ],
-   "kw_score": 12,
-   "tldr": "We present Stable Streaming Parallel Text-to-Motion Humanoid Robot Controller (SSPARC), a unified framework that translates online multi-track language timelines directly into physically executable whole-body humanoid motion.",
-   "summary": "We present Stable Streaming Parallel Text-to-Motion Humanoid Robot Controller (SSPARC), a unified framework that translates online multi-track language timelines directly into physically executable whole-body humanoid motion. In physics simulation, SSPARC achieves 97.1% and 95.2% execution success on HumanML3D-G1 and BABEL-G1 with the lowest root-relative MPJPE (16.8 and 18.0 mm), and transfers zero-shot to a physical Unitree G1 for live streaming multi-track control, autonomous fall recovery, and motion resumption.",
    "citations": 0
   },
   {
@@ -1429,6 +1420,36 @@
    "summary": "This paper addresses the problem of generating a steady wheel gait, which is achieved by rotating the stance and swing legs in the same direction. Second, the condition for achieving periodic angular velocity of the reaction wheel is formulated by setting the time integral of the net control torque over one step to zero, and the control system for achieving this is designed based on the method of continuous-time output deadbeat control.",
    "venue": "ICRA 2024",
    "citations": 5
+  },
+  {
+   "id": "2612.38404",
+   "title": "UAV-MapVQA: Evaluating Foundation Models on Instance-to-Entity Grounding Question Answering across UAV Imagery and Vector Maps",
+   "authors": [
+    "Zhiyun Deng",
+    "Shuo Xing",
+    "Austin Case",
+    "Sichang Su",
+    "Zeping Liu",
+    "Qian Cao",
+    "Yutian Pang",
+    "John-Paul Clarke",
+    "Zhengzhong Tu",
+    "Gengchen Mai",
+    "Luis Sentis"
+   ],
+   "abstract": "Current aerial perception benchmarks largely evaluate class-level recognition within the image plane, such as detection, counting, and scene understanding, but do not test whether models can ground visual instances to their corresponding real-world entities in a vector map. This capability is critical for UAV applications that rely on vector maps as compact, structured world knowledge for linking observations to semantics, attributes, and spatial context. We introduce UAV-MapVQA, the first benchmark for cross-view instance-level grounding and geospatial reasoning between UAV images and vector maps. The benchmark contains 336K multiple-choice QA pairs generated from 14,000 real-world UAV images collected across 3 countries (USA, China, and Germany) and more than 1,000 km of flights, using an automatic registration and formally verified QA generation pipeline with human validation. It spans eight tasks across four levels. Each question is provided with two alternative representations of the same vector map (a rendered raster map and a structured entity table), enabling controlled study of how map representation affects cross-view grounding and geospatial reasoning. Evaluating 15 foundation models, we find that no zero-shot model exceeds 50% overall accuracy, against 94.8% for humans. Supervised fine-tuning on UAV-MapVQA raises Qwen2.5-VL-32B from 23.0% to 57.2%, surpassing all zero-shot models, yet a large gap to humans remains, and aligning the map to the UAV heading shows that orientation errors propagate into downstream reasoning but explain only part of this gap. Fine-tuning also raises Gemma 3 27B accuracy from 26.9% to 50.8% on Visual and from 30.1% to 48.5% on Tabular. These findings expose major gaps in cross-view instance grounding and map-conditioned geospatial reasoning, establishing UAV-MapVQA as a new evaluation and training resource for map-aware multimodal intelligence.",
+   "url": "https://arxiv.org/abs/2612.38404",
+   "pdf": "https://arxiv.org/pdf/2612.38404",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.RO"
+   ],
+   "published": "2026-12-23",
+   "kw_score": 10,
+   "tldr": "We introduce UAV-MapVQA, the first benchmark for cross-view instance-level grounding and geospatial reasoning between UAV images and vector maps.",
+   "summary": "We introduce UAV-MapVQA, the first benchmark for cross-view instance-level grounding and geospatial reasoning between UAV images and vector maps. Evaluating 15 foundation models, we find that no zero-shot model exceeds 50% overall accuracy, against 94.8% for humans.",
+   "venue": "ICLR 2027"
   }
  ],
  "trending_ml": [
