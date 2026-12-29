@@ -1,12 +1,12 @@
 {
  "date": "2026-12-24",
- "generated_at": "2026-12-28T23:11:16+00:00",
+ "generated_at": "2026-12-29T20:37:15+00:00",
  "ranker": "Claude",
  "overview": "A strong day for dexterity from human data: LeanRetarget argues that good kinematic and actuator-aware references make physics-based dexterous retargeting simple, and DexTrust learns from noisy monocular hand-object estimates by trusting different reference parts before and after contact. WAM Beats VLA is a carefully controlled comparison showing video-prediction supervision is what helps. Also worth a look: SuTaR (tactile residuals for flow VLAs), Semi-Supervised IDM (10k hours of action-labeled human video), and WEDex/ProDigi on frontier-model agents driving dexterous hands.",
  "stats": {
-  "papers": 183,
-  "cs_ro": 70,
-  "relevant": 103,
+  "papers": 205,
+  "cs_ro": 74,
+  "relevant": 115,
   "rated": 31
  },
  "top_picks": [
@@ -624,7 +624,7 @@
     "Chao Yu",
     "Yu Wang"
    ],
-   "abstract": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations. Yet scaling tasks within a single simulator still shares one physical model; training across simulators introduces variations in appearance, dynamics, and embodiment that complicate exploration and training, but can improve generalization. We introduce RUA-R1, a generalist RUA trained from Qwen3.8-27B via online RL alone across 13,890 scenarios spanning seven simulators, five physics engines, and ten robot embodiments. To support learning at this scale, RUA-Harness enables cross-embodiment exploration through 3D geometric perception, action chunking, and a shared coordinate frame; RUA-Infra balances asynchronous rollouts despite a 20x episode-duration skew; and DAGPO (Decoupled Asynchronous Group Policy Optimization) pairs asynchronous optimization with a progressive frontier curriculum. Our central finding is that simulator diversity changes how physical generalization scales with experience. At a fixed update budget, training on more simulators improves sample efficiency and transfer. As interaction scales, uniform training in fixed domains plateaus, whereas pairing broader simulator and task coverage with frontier sampling sustains gains across unseen perturbations, simulators, and embodiments. Across LIBERO, LIBERO-PRO, RoboLab-120, and RoboTwin 2.0, RUA-R1 reaches 80.0% average success (+60.1 percentage points over Qwen3.8-27B), achieving 89.0% on LIBERO and 88.3% on zero-shot LIBERO-PRO while preserving general multimodal, math, and coding capabilities. RUA-R1 transfers zero-shot to four single- and dual-arm physical robot platforms, matching GPT-6 Astra in paired trials with up to a 3.1x end-to-end speedup.",
+   "abstract": "Online reinforcement learning (RL) enables robot-use agents (RUAs) to learn manipulation without teacher demonstrations. Efforts to scale such learning mostly expand tasks within a single simulator, yet thousands of tasks can still share one simulator's model of the physical world. Training across heterogeneous simulators varies appearance, dynamics, and embodiment, complicating exploration and training, but strengthening generalization. We introduce RUA-R1, a generalist RUA trained from Qwen3.8-27B via online RL alone across 13,890 scenarios spanning seven simulators, five simulation stacks, and ten robot embodiments. RUA-Harness enables cross-embodiment exploration via 3D geometric perception, action chunking, and a shared coordinate frame; DAGPO (Decoupled Asynchronous Group Policy Optimization) stabilizes multi-turn asynchronous RL while balancing cross-simulator and frontier sampling; and RUA-Infra provides a scalable RL infrastructure sustaining high-throughput training under a $20\\times$ episode-duration skew. We find that simulator diversity changes how physical generalization scales with experience: diversifying simulators improves target-domain sample efficiency, cuts single-domain OOD drops, and strengthens closed-loop error recovery, while progressive domain and frontier expansion overcomes fixed-pool saturation. Across nine simulation benchmarks, RUA-R1 achieves a 57.3% average (+37.6 percentage points over Qwen3.8-27B and +13.8 over Lento 1.0), reaching 89.0% on LIBERO and 83.8% on zero-shot LIBERO-PRO while preserving general multimodal, math, and coding capabilities. RUA-R1 deploys zero-shot across four single- and dual-arm physical robot platforms, matching GPT-6 Astra in task success (82.0% vs. 80.0%) with a $3.0\\times$--$5.6\\times$ end-to-end speedup.",
    "url": "https://arxiv.org/abs/2612.41437",
    "pdf": "https://arxiv.org/pdf/2612.41437",
    "project": "https://rua-r1.github.io",
@@ -911,9 +911,9 @@
     "Hongxin Chen",
     "Liang Zhong",
     "Yangxin Wu",
+    "Ruixiang Sun",
     "Yiming Wan",
     "Bin Zhang",
-    "Ruixiang Sun",
     "Yi Sun",
     "Kai Liang",
     "Ruoyu Chen",
@@ -1160,6 +1160,73 @@
    "citations": 0
   },
   {
+   "id": "2612.43759",
+   "title": "The Laboratory as a World Model: An Agentic Physical AI Platform for Science",
+   "authors": [
+    "Kaize Wu",
+    "Binxu Li",
+    "Kelsey Fu",
+    "Runchuan \"Ricky\" Feng",
+    "Di Yin",
+    "Junze Zhang",
+    "Brian Chang",
+    "Peiqi Liu",
+    "Yu Long",
+    "Ming Yin",
+    "Shilong Liu",
+    "Xu Kuang",
+    "Le Cong",
+    "Mengdi Wang"
+   ],
+   "abstract": "Laboratory protocols specify what should happen, but the evidence of what happened is often split across video recordings, instrument logs and experimental readouts. Here we introduce LabWM, a physical AI platform that links these records to instrument control and robotic manipulation. Instrument telemetry and standard operating procedures ground the Lab Ontology in recorded events. Multimodal recordings and telemetry capture the laboratory scene, hand and object motion, and instrument state in a dynamic 4D world model. Agents act through LabWM-IDE, which combines instrument computer use and sim-to-real robotic manipulation. We evaluated LabWM on two public reconstruction benchmarks, 153 tasks spanning instrument software and simulated manipulation, and an end-to-end PCR workflow on laboratory hardware. LabWM reduced furniture reconstruction error by 10.8% versus single-pass GPT-6.3 Astra on HARMONY300 and hand-object motion deviation by 79.5% versus HOPformer on ARCTIC. Across 104 instrument software tasks, LabWM-IDE raised mean scores by 8.26 points for GPT-6.2 Astra and 15.39 points for Qwen 3.8 27B while reducing GPT-6.2 Astra's mean cost per task by 20.5%. Practice raised GPT-6.3 Astra's success rate from 73.5% to 77.6% across 49 simulated manipulation tasks, four refined skills transferred to laboratory hardware, and simulator calibration reduced median absolute peak-force error by 90.4% in replay experiments. Finally, LabWM autonomously performed PCR and gel electrophoresis starting from prepared tubes, reducing human hands-on time from 49 minutes to zero and producing bands near the expected 700 bp position in both sample lanes, consistent with manual execution.",
+   "url": "https://arxiv.org/abs/2612.43759",
+   "pdf": "https://arxiv.org/pdf/2612.43759",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CV",
+    "cs.RO"
+   ],
+   "published": "2026-12-24",
+   "topics": [
+    "WM",
+    "Agentic",
+    "Dex"
+   ],
+   "kw_score": 31,
+   "tldr": "Here we introduce LabWM, a physical AI platform that links these records to instrument control and robotic manipulation.",
+   "summary": "Here we introduce LabWM, a physical AI platform that links these records to instrument control and robotic manipulation. LabWM reduced furniture reconstruction error by 10.8% versus single-pass GPT-6.3 Astra on HARMONY300 and hand-object motion deviation by 79.5% versus HOPformer on ARCTIC."
+  },
+  {
+   "id": "2612.41525",
+   "title": "Back to State: Explicit Physical State World Models for Continuous Control",
+   "authors": [
+    "Youyuan Long",
+    "Gökhan Solak",
+    "Heng Zhang",
+    "Arash Ajoudani"
+   ],
+   "abstract": "Temporal difference learning for model predictive control (TD-MPC) and its recent variants achieve strong continuous control performance by learning task-oriented latent dynamics and performing short-horizon planning entirely in latent space. For state-based control, however, this removes the physical semantics from imagined trajectories and makes physical state predictions unavailable for deployment-time objectives. Prior work has attempted to recover explicit state predictions from latent world models, but reconstruction-based approaches can suffer substantial performance degradation on challenging high-dimensional continuous control tasks. In this work, we introduce State TD-MPC (S-TD-MPC), which directly propagates the normalized physical state while augmenting it with learned latent features recomputed at each imagined step, providing explicit physical state predictions while retaining strong representation capacity. We further align value learning with MPC through MPC-based Bellman targets and introduce reanalysis via Bellman target bounds to refresh stale planner targets selectively. Beyond the training objective, we study three capabilities enabled by explicit state predictions: zero-shot transfer across tasks with shared dynamics, deployment-time state constraints, and analytic reward evaluation during training. Experiments on challenging continuous control tasks show that S-TD-MPC matches the performance of state-of-the-art methods in the TD-MPC family, achieving an average return 2.2% higher than the strongest baseline, while enabling these constraint-aware and transferable control capabilities.",
+   "url": "https://arxiv.org/abs/2612.41525",
+   "pdf": "https://arxiv.org/pdf/2612.41525",
+   "project": "https://longyouyuan.github.io/back-to-state/",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.RO"
+   ],
+   "published": "2026-12-24",
+   "topics": [
+    "Control",
+    "RL",
+    "WM"
+   ],
+   "kw_score": 27,
+   "tldr": "In this work, we introduce State TD-MPC (S-TD-MPC), which directly propagates the normalized physical state while augmenting it with learned latent features recomputed at each imagined step, providing explicit physical state predictions while retaining strong representation…",
+   "summary": "In this work, we introduce State TD-MPC (S-TD-MPC), which directly propagates the normalized physical state while augmenting it with learned latent features recomputed at each imagined step, providing explicit physical state predictions while retaining strong representation capacity. Temporal difference learning for model predictive control (TD-MPC) and its recent variants achieve strong continuous control performance by learning task-oriented latent dynamics and performing short-horizon planning entirely in latent space.",
+   "venue": "ICLR 2027"
+  },
+  {
    "id": "2612.40383",
    "title": "PNEO: Pairwise Neural Energy Operators for Scalable Collision Dynamics of 3D Deformable Objects",
    "authors": [
@@ -1214,6 +1281,27 @@
    "tldr": "We present JASPER, an end-to-end latent world-action model that jointly learns the encoder, an action-unconditioned future predictor, and a policy that attends to the imagined future while generating actions.",
    "summary": "We present JASPER, an end-to-end latent world-action model that jointly learns the encoder, an action-unconditioned future predictor, and a policy that attends to the imagined future while generating actions. We show that explicit future prediction significantly improves closed-loop control when the world model is trained end-to-end with control-relevant representations.",
    "citations": 0
+  },
+  {
+   "id": "2612.41474",
+   "title": "Trust Rules as Explicit MPC: Three Thresholds Match Receding-Horizon Control of Drone Search Fleets",
+   "authors": [
+    "Nicholas Cheng"
+   ],
+   "abstract": "A drone fleet searching a forest for a lost person must keep deciding whom to trust. An alarm may be the person or a jacket-coloured rock, and a silent teammate may have crashed or only be out of radio range. The goal is the fastest find with no forest left unsearched when drones fail. We give each drone three trust rules it checks on its own: slow down for a few seconds over a weak alarm to re-check it before calling a ground team (the slowed burst); take over a silent teammate's unsearched area only when that beats its own route (the value gate); and let exactly one drone claim each such area (the registry). In a field-calibrated forest simulator, a fleet using the burst finds the person 16.4-17.0 min sooner than the field threshold L1, the detector setting used in practice, on held-out worlds at every tested fleet size; at 65 drones the mean time to find, capped at two hours, falls from 83.6 to 66.6 min. The rules were found post hoc on development worlds, and no myopic sequential test, learned residual policy or per-condition tuned rule improves on the burst. Read as control, the rules can do the work of an online receding-horizon planner (model predictive control, MPC): errors that cannot be undone are charged as a terminal cost, and with shared resources priced, the best decision on each alarm or silence is a threshold on one local number. A development-cell pilot against a centralised MPC that sees the whole fleet instantly is reported, and a pre-registered held-out comparison against an equally tuned one is designed.",
+   "url": "https://arxiv.org/abs/2612.41474",
+   "pdf": "https://arxiv.org/pdf/2612.41474",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-24",
+   "topics": [
+    "Control"
+   ],
+   "kw_score": 12,
+   "tldr": "A drone fleet searching a forest for a lost person must keep deciding whom to trust.",
+   "summary": "A drone fleet searching a forest for a lost person must keep deciding whom to trust. The rules were found post hoc on development worlds, and no myopic sequential test, learned residual policy or per-condition tuned rule improves on the burst."
   },
   {
    "id": "2612.41306",
@@ -1404,79 +1492,6 @@
    "tldr": "To address this limitation, we propose a Geometric Relational Action Model (GRAM), a unified model that integrates geometric perception, relational modeling, and action proposal generation.",
    "summary": "To address this limitation, we propose a Geometric Relational Action Model (GRAM), a unified model that integrates geometric perception, relational modeling, and action proposal generation. Recent Vision-Language-Action models have achieved strong robotic manipulation performance by predicting future visual goals to guide action generation through inverse dynamics.",
    "citations": 0
-  },
-  {
-   "id": "2612.40286",
-   "title": "The cost of repeated robot reconfiguration: an experimental comparison of imitation learning and conventional programming",
-   "authors": [
-    "Joung Min Choi",
-    "In Seon Jang",
-    "Hyun Jong Na",
-    "Jin Young Suh",
-    "Si Chan Yang"
-   ],
-   "abstract": "The cost of reprogramming robots limits automation in small-batch production. Imitation learning (IL) has been proposed to reduce this cost by letting operators demonstrate new tasks instead of programming them. However, a short demonstration need not mean a short changeover, and manufacturers have little evidence on how much operator time IL saves over adapting an existing program, or how IL affects cell availability. In this paper, we directly compare IL with conventional programming (CP) on operator time, changeover time, and cost, over two sequences of 27 jobs. Our findings show that IL requires 63% less operator time but 38% more changeover time than CP, because the cell waits during training. Whether the labour saving becomes a cost saving depends on what operators do during training and on the period over which costs are assessed. Counting only labour and computing, IL would cost 48% and 69% less if operators did other work throughout training, but costs more when operators are idle, as in our experiment. Even then, IL costs 30% less over the last 18 jobs of one sequence, but 7% more over all 27. We derive break-even conditions against which manufacturers can compare their programming times, staffing, and cell value.",
-   "url": "https://arxiv.org/abs/2612.40286",
-   "pdf": "https://arxiv.org/pdf/2612.40286",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-24",
-   "topics": [
-    "IL"
-   ],
-   "kw_score": 10,
-   "tldr": "In this paper, we directly compare IL with conventional programming (CP) on operator time, changeover time, and cost, over two sequences of 27 jobs.",
-   "summary": "In this paper, we directly compare IL with conventional programming (CP) on operator time, changeover time, and cost, over two sequences of 27 jobs. Our findings show that IL requires 63% less operator time but 38% more changeover time than CP, because the cell waits during training.",
-   "citations": 0
-  },
-  {
-   "id": "2612.40433",
-   "title": "DiffTau: Gradients Through Hard-Contact Events via Saltation Matrices for Both Actor and Critic",
-   "authors": [
-    "Xiaoyong Zhang",
-    "Xiyan Liu",
-    "Guoyong Mao"
-   ],
-   "abstract": "A key challenge for first-order reinforcement learning on legged robots is computing accurate gradients through hard contact. Each update of the policy, or actor, relies on two gradients, one through a short window of differentiable simulation and one from a critic that estimates the return beyond it. Neither is reliable. At touchdown, both velocity and contact force jump, and when sliding starts or stops, friction can jump although velocity is continuous. Small changes in state or action shift these jumps in time and thus alter all later motion. Time-stepping simulators hide this shift, so the first gradient misses its effect. The second is unreliable because a critic fitted only to values can predict the return accurately yet misjudge how it changes with the state. Fitting the critic to gradients as well helps, but these gradients pass through the same contacts and carry the same error. We present DiffTau, which computes when every contact event occurs and how this time changes with the state. The resulting saltation matrices carry gradients across each event, so one backward pass supplies exact gradients for both actor and critic. On HalfCheetah, the gradients match finite differences to a median relative error below $10^{-7}$. With event times held fixed, or with only touchdown differentiated, 99% of them are off by more than 1%. After one million samples, DiffTau attains a return of 8114, against 7478 for SAC, 6283 for PPO, and 5504 for SHAC. It reaches the final return of PPO with 12 times fewer samples and in 35% of the time of a full PPO run. Fitting the critic to gradients as well contributes a factor of 4.2 to the saving in samples.",
-   "url": "https://arxiv.org/abs/2612.40433",
-   "pdf": "https://arxiv.org/pdf/2612.40433",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "physics.app-ph"
-   ],
-   "published": "2026-12-24",
-   "topics": [
-    "RL"
-   ],
-   "kw_score": 9,
-   "tldr": "We present DiffTau, which computes when every contact event occurs and how this time changes with the state.",
-   "summary": "We present DiffTau, which computes when every contact event occurs and how this time changes with the state. With event times held fixed, or with only touchdown differentiated, 99% of them are off by more than 1%.",
-   "citations": 0
-  },
-  {
-   "id": "2612.40549",
-   "title": "LoopRUA: A Self-Improving Robot-Use Agent: the Winning Solution to PhyRC 2027 Phase 1",
-   "authors": [
-    "Jiaming Wang"
-   ],
-   "abstract": "Robot-use agents (RUAs), which operate a robot through its sensors and actuators, have demonstrated tabletop, dexterous, and household manipulation, including folding garments on a table, yet little research has examined how they manipulate deformable objects with two coordinated robots. We present LoopRUA, a robot-use agent that improves a program through recursive self-improvement (RSI) on a long-horizon task in which two mobile manipulators dress a seated manikin in a T-shirt. In a closed loop, a coding agent with fixed weights formulates hypotheses, tests them on the simulated robots under human supervision, verifies each resulting modification, and revises the program, its tools, and its memory accordingly. The resulting system won Phase 1 of the ICRA 2027 PhyRC challenge, obtaining the full 50 points on every hidden layout at 0.39 points per second, compared to 0.16 for the only other team with full points.",
-   "url": "https://arxiv.org/abs/2612.40549",
-   "pdf": "https://arxiv.org/pdf/2612.40549",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-24",
-   "topics": [
-    "Dex"
-   ],
-   "kw_score": 8,
-   "tldr": "We present LoopRUA, a robot-use agent that improves a program through recursive self-improvement (RSI) on a long-horizon task in which two mobile manipulators dress a seated manikin in a T-shirt.",
-   "summary": "We present LoopRUA, a robot-use agent that improves a program through recursive self-improvement (RSI) on a long-horizon task in which two mobile manipulators dress a seated manikin in a T-shirt.",
-   "citations": 0
   }
  ],
  "trending_ml": [
@@ -1542,15 +1557,14 @@
    ],
    "abstract": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. We evaluate reconstructions using 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts. Across eight frontier models, overall test pass rates range from 7.3% to 26.1%. The best-performing model, Claude Opus 5.5, passes 71.2% of tests for individual page responses but only 21.8% of tests for interactive workflows. Our trajectory analysis reveals three failure modes: (1) underexploration, (2) failure to implement observed behavior, and (3) early stopping despite substantial time remaining. Agents fail to reproduce 89.7% of the stateful workflows they explore on the reference websites. In a separate experiment on 18 websites, providing Grok 4.6 with human exploration traces increases its mean per-site score from 2.8% to 9.8%. These findings suggest that both discovering how a website works and translating that understanding into working code remain significant challenges for current AI agents. Code and data are available on the project page: https://website-bench.com/",
    "summary": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The…",
-   "upvotes": 237,
+   "upvotes": 243,
    "github": "https://github.com/TIGER-AI-Lab/WebsiteBench",
-   "stars": 1257,
+   "stars": 1259,
    "project": "https://website-bench.com/",
    "org": "Natural and Artificial Intelligence Lab",
    "url": "https://arxiv.org/abs/2612.39766",
    "pdf": "https://arxiv.org/pdf/2612.39766",
-   "hf": "https://huggingface.co/papers/2612.39766",
-   "citations": 0
+   "hf": "https://huggingface.co/papers/2612.39766"
   },
   {
    "id": "2612.37536",
@@ -1569,15 +1583,14 @@
    ],
    "abstract": "Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost. We present MemoraX-Text-Writer-1.0 (MemoraX W1), a family of dedicated memory-writing models built on Qwen3.5-9B, together with the EvalFramework end-to-end evaluation framework and the MemoraX-MemBench private benchmark. Our models use a unified five-field protocol to produce structured, traceable memories. A content-driven multi-route data pipeline provides supervision for two-stage training. Supervised fine-tuning first produces an SFT model, followed by two sequential reinforcement learning phases that use the same reward formulation combining downstream answer quality with an output-length penalty. The first phase places greater emphasis on answer quality to obtain Quality Writer; the second continues from Quality Writer and places greater emphasis on output-length control to obtain Efficient Writer. On the three internal monitoring sets, the Efficient Writer reduces the total number of serialized memory tokens across valid outputs by 52.1% relative to Quality Writer, while mean offline QA decreases by 3.13 points. During evaluation, we hold the answer model and judge fixed, and assess performance on the private benchmark and eight public benchmarks. Across private and public evaluations, the highest score in each setting is achieved by a MemorySystem instance using either Quality Writer or Efficient Writer. Finally, offline experiments on quality-efficiency unification show that directional preference optimization followed by dual-teacher offline distillation enables a single dense model to switch between Quality and Efficient modes through a system prompt, providing a direction for future deployment.",
    "summary": "MemoraX W1 memory-writing models use two-stage supervised and reinforcement learning with quality and length rewards to produce structured memories, while an Efficient Writer reduces serialized memory tokens and offline distillation enables mode switching.",
-   "upvotes": 221,
+   "upvotes": 227,
    "github": "",
    "stars": 0,
    "project": "https://www.memoraxai.com/",
    "org": "MemoraX AI",
    "url": "https://arxiv.org/abs/2612.37536",
    "pdf": "https://arxiv.org/pdf/2612.37536",
-   "hf": "https://huggingface.co/papers/2612.37536",
-   "citations": 0
+   "hf": "https://huggingface.co/papers/2612.37536"
   },
   {
    "id": "2612.37079",
@@ -1595,15 +1608,14 @@
    ],
    "abstract": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel. Such parallelism, however, conflicts with the sequential nature of denoising. Our key insight is to amortize the sequential denoising process across replanning steps, enabling the parallel computation of successive action chunks within each forward pass. In this paper, we present OneFlow, a universal framework for one-pass action generation of any pretrained flow-based robot policy. Specifically, OneFlow maintains a rolling pipeline of action chunks at staggered noise levels. At each replanning step, it advances the chunks in parallel with a single forward pass, fully denoising the final chunk for execution. As execution progresses, OneFlow introduces streaming alignment to slide the chunks along the advancing action horizon and parallel reconstruction to update them with the latest observation. To further accelerate inference, we introduce a system-level execution engine optimized for our parallel denoising pipeline. Experiments on RoboTwin, SimplerEnv, and RoboMimic demonstrate that OneFlow matches or exceeds multi-step task performance with a single forward pass across flow-matching policies, vision--language--action models, and world action models. With the execution engine, OneFlow+ delivers up to 30times end-to-end action-generation speedups relative to native implementations, reducing latency to 9.77 ms for GR00T N1.7 and 16.62 ms for Fast-WAM.",
    "summary": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising…",
-   "upvotes": 91,
+   "upvotes": 93,
    "github": "https://github.com/ky-ji/OneFlow",
-   "stars": 95,
+   "stars": 97,
    "project": "https://ky-ji.github.io/oneflow/",
    "org": "Tsinghua University",
    "url": "https://arxiv.org/abs/2612.37079",
    "pdf": "https://arxiv.org/pdf/2612.37079",
-   "hf": "https://huggingface.co/papers/2612.37079",
-   "citations": 0
+   "hf": "https://huggingface.co/papers/2612.37079"
   },
   {
    "id": "2612.32044",
@@ -1619,15 +1631,14 @@
    ],
    "abstract": "Multimodal Large Language Models (MLLMs) trained on sequential tasks suffer from catastrophic forgetting. We study this problem in LoRA-based multimodal continual instruction tuning. By analyzing the diagonal Fisher information of LoRA parameters, we find that forgetting is amplified not merely by shared high-sensitivity parameters across tasks, but by the concentration of updates on those shared parameters, i.e., some tasks distribute their change uniformly across parameters, while others pack most of it into a narrow subset, causing disproportionate interference on the parameters that prior tasks depend on. We further observe that this concentration manifests in the dominant directions of recent gradients. Based on this insight, we propose Dominant-direction Gradient Projection (DiGPro), which maintains a short buffer of recent gradient directions, extracts their dominant subspace with adaptive rank selection, and attenuates the parallel component for each optimizer step. Crucially, DiGPro requires no prior-task data or stored subspaces, operating on the current gradient history. Experiments on cross-modal and vision-centric continual learning benchmarks show DiGPro consistently reduces forgetting and attains competitive final results. Project repository: https://github.com/AMAP-ML/DiGPro.",
    "summary": "A gradient-projection method for LoRA-based multimodal continual instruction tuning reduces catastrophic forgetting by attenuating update components aligned with dominant recent gradient directions.",
-   "upvotes": 64,
+   "upvotes": 66,
    "github": "https://github.com/AMAP-ML/DiGPro",
    "stars": 67,
    "project": "",
    "org": "AMAP-ML",
    "url": "https://arxiv.org/abs/2612.32044",
    "pdf": "https://arxiv.org/pdf/2612.32044",
-   "hf": "https://huggingface.co/papers/2612.32044",
-   "citations": 2
+   "hf": "https://huggingface.co/papers/2612.32044"
   },
   {
    "id": "2612.39625",
@@ -1691,15 +1702,14 @@
    ],
    "abstract": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions. We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and Agent-Venus-35BA3B) spanning diverse agentic domains alongside corresponding execution and content safety. For capability construction, a tri-engine recursive self-improvement loop uses recurring failures and costly successes to co-evolve verifiable environments, execution harnesses, and process-audited supervision. On the same executable environments, counterfactual controls over intent, evidence, and permission under a unified safety taxonomy train agents to enforce risk and authorization boundaries while completing safe work. We consolidate these signals through three-stage post-training combining early safety exposure, turn-level loss masking, and compact safety annealing, supported by a 256K-context multimodal stack on domestic AI accelerators. Across 20 capability benchmarks, Agent-Venus-125BA6B outperforms all evaluated baselines on 18 with 6B active parameters while cutting generated tokens on 12 of 16 matched-harness benchmarks versus its backbone (up to 61.7%). On safety, both Agent-Venus models outperform all evaluated baselines on the 10-benchmark agentic behavioral safety aggregate while preserving high task utility, and lead all evaluated open-weight models on our locally reproduced Artificial Analysis Safety Index v1.",
    "summary": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions. We introduce…",
-   "upvotes": 59,
+   "upvotes": 61,
    "github": "https://github.com/inclusionAI/Agent-Venus",
-   "stars": 102,
+   "stars": 106,
    "project": "https://www.inclusion-ai.org/Agent-Venus/",
    "org": "inclusionAI",
    "url": "https://arxiv.org/abs/2612.39625",
    "pdf": "https://arxiv.org/pdf/2612.39625",
-   "hf": "https://huggingface.co/papers/2612.39625",
-   "citations": 0
+   "hf": "https://huggingface.co/papers/2612.39625"
   },
   {
    "id": "2612.36232",
@@ -1712,15 +1722,14 @@
    ],
    "abstract": "Simultaneous machine translation (SiMT) must balance translation quality against latency through irrevocable READ/WRITE decisions at every step. Adapting a large language model to this setting requires both suitable streaming supervision and effective optimization of conflicting objectives. We present Confucius4-T3PO, a text-to-text SiMT model trained through a two-stage pipeline. First, Sentence-wise Iterative Beam Search Segmentation (SIBS) constructs segment-aligned data using the target model itself as the translator. It combines latency-guided segmentation sampling with soft linguistic weights and iterative beam search scored by full-text translation quality, providing model-aligned supervision for streaming cold-start. Second, Frontier-Aware Trajectory-GRPO (FAT-GRPO) augments sampled rollouts with shared-prefix alternatives that explore earlier or later commitment. Its Satisficing Pareto Advantage (SPA) prioritizes quality-aware Pareto ranks and regulates within-rank latency preferences, rather than ordering all trajectories by a fixed-weight scalar reward. This encourages exploration of quality--latency trade-offs while discouraging low-quality, low-latency shortcuts. Built on Qwen2.5-14B-Instruct, our model achieves 86.95 COMET with a mean source-segment length of 4.50 words on ACL 60/60 English--Chinese; its low-latency setting achieves 85.65 COMET at 2.82 words. Evaluations on RealSI, newstest2021, and CoVoST 2 further characterize its quality--latency trade-offs, and training comparisons show greater frontier advancement than a scalar-reward GRPO baseline. We release the model at https://github.com/netease-youdao/Confucius4-T3PO.",
    "summary": "A two-stage pipeline trains a text-to-text simultaneous translation model by constructing segment-aligned streaming supervision and using Pareto-aware trajectory optimization to balance translation quality and latency.",
-   "upvotes": 54,
+   "upvotes": 55,
    "github": "https://github.com/netease-youdao/Confucius4-T3PO",
    "stars": 146,
    "project": "https://github.com/netease-youdao/Confucius4-T3PO",
    "org": "Netease Youdao",
    "url": "https://arxiv.org/abs/2612.36232",
    "pdf": "https://arxiv.org/pdf/2612.36232",
-   "hf": "https://huggingface.co/papers/2612.36232",
-   "citations": 0
+   "hf": "https://huggingface.co/papers/2612.36232"
   },
   {
    "id": "2612.34004",
@@ -1748,8 +1757,7 @@
    "org": "LongCat",
    "url": "https://arxiv.org/abs/2612.34004",
    "pdf": "https://arxiv.org/pdf/2612.34004",
-   "hf": "https://huggingface.co/papers/2612.34004",
-   "citations": 0
+   "hf": "https://huggingface.co/papers/2612.34004"
   },
   {
    "id": "2612.37032",
@@ -1773,13 +1781,12 @@
    "summary": "FeelFormer jointly predicts hand pose, surface interaction, contact, and tactile response from egocentric RGB video, improving accuracy and generalizing to novel objects.",
    "upvotes": 34,
    "github": "https://github.com/ant-research/Touch-AoE",
-   "stars": 20,
+   "stars": 21,
    "project": "https://ant-research.github.io/Touch-AoE/",
    "org": "Ant Digital",
    "url": "https://arxiv.org/abs/2612.37032",
    "pdf": "https://arxiv.org/pdf/2612.37032",
-   "hf": "https://huggingface.co/papers/2612.37032",
-   "citations": 0
+   "hf": "https://huggingface.co/papers/2612.37032"
   },
   {
    "id": "2612.34691",
@@ -1807,8 +1814,7 @@
    "org": "Beijing Academy of Artificial Intelligence",
    "url": "https://arxiv.org/abs/2612.34691",
    "pdf": "https://arxiv.org/pdf/2612.34691",
-   "hf": "https://huggingface.co/papers/2612.34691",
-   "citations": 0
+   "hf": "https://huggingface.co/papers/2612.34691"
   },
   {
    "id": "2612.38306",
@@ -1827,13 +1833,12 @@
    "summary": "WorldRUA lets a language-model agent operate a robot by growing a persistent, foveated world model that rehearses actions and certifies safe steps, improving success and efficiency in simulated and real tasks.",
    "upvotes": 31,
    "github": "https://github.com/WURO-AI/WorldRUA",
-   "stars": 15,
+   "stars": 16,
    "project": "https://wuro-ai.github.io/WorldRUA/",
    "org": "Shanghai Jiao Tong University",
    "url": "https://arxiv.org/abs/2612.38306",
    "pdf": "https://arxiv.org/pdf/2612.38306",
-   "hf": "https://huggingface.co/papers/2612.38306",
-   "citations": 0
+   "hf": "https://huggingface.co/papers/2612.38306"
   }
  ]
 }
