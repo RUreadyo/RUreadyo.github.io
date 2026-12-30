@@ -1,13 +1,13 @@
 {
  "date": "2026-12-24",
- "generated_at": "2026-12-29T20:37:15+00:00",
+ "generated_at": "2026-12-30T14:12:11+00:00",
  "ranker": "Claude",
- "overview": "A strong day for dexterity from human data: LeanRetarget argues that good kinematic and actuator-aware references make physics-based dexterous retargeting simple, and DexTrust learns from noisy monocular hand-object estimates by trusting different reference parts before and after contact. WAM Beats VLA is a carefully controlled comparison showing video-prediction supervision is what helps. Also worth a look: SuTaR (tactile residuals for flow VLAs), Semi-Supervised IDM (10k hours of action-labeled human video), and WEDex/ProDigi on frontier-model agents driving dexterous hands.",
+ "overview": "A small day with two papers. LabWM is an ambitious agentic lab platform that practices and refines manipulation skills before running a full PCR workflow on hardware, while S-TD-MPC keeps explicit physical state inside TD-MPC planning so constraints and analytic rewards can be used at deployment. Neither is core dexterity work, but S-TD-MPC is worth a skim for the model-based RL angle.",
  "stats": {
   "papers": 205,
   "cs_ro": 74,
   "relevant": 115,
-  "rated": 31
+  "rated": 33
  },
  "top_picks": [
   {
@@ -457,6 +457,39 @@
  ],
  "roundup": [
   {
+   "id": "2612.41525",
+   "title": "Back to State: Explicit Physical State World Models for Continuous Control",
+   "authors": [
+    "Youyuan Long",
+    "Gökhan Solak",
+    "Heng Zhang",
+    "Arash Ajoudani"
+   ],
+   "abstract": "Temporal difference learning for model predictive control (TD-MPC) and its recent variants achieve strong continuous control performance by learning task-oriented latent dynamics and performing short-horizon planning entirely in latent space. For state-based control, however, this removes the physical semantics from imagined trajectories and makes physical state predictions unavailable for deployment-time objectives. Prior work has attempted to recover explicit state predictions from latent world models, but reconstruction-based approaches can suffer substantial performance degradation on challenging high-dimensional continuous control tasks. In this work, we introduce State TD-MPC (S-TD-MPC), which directly propagates the normalized physical state while augmenting it with learned latent features recomputed at each imagined step, providing explicit physical state predictions while retaining strong representation capacity. We further align value learning with MPC through MPC-based Bellman targets and introduce reanalysis via Bellman target bounds to refresh stale planner targets selectively. Beyond the training objective, we study three capabilities enabled by explicit state predictions: zero-shot transfer across tasks with shared dynamics, deployment-time state constraints, and analytic reward evaluation during training. Experiments on challenging continuous control tasks show that S-TD-MPC matches the performance of state-of-the-art methods in the TD-MPC family, achieving an average return 2.2% higher than the strongest baseline, while enabling these constraint-aware and transferable control capabilities.",
+   "url": "https://arxiv.org/abs/2612.41525",
+   "pdf": "https://arxiv.org/pdf/2612.41525",
+   "project": "https://longyouyuan.github.io/back-to-state/",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.RO"
+   ],
+   "published": "2026-12-24",
+   "topics": [
+    "RL",
+    "Control",
+    "WM"
+   ],
+   "kw_score": 27,
+   "relevance": 5,
+   "quality": 6,
+   "tldr": "S-TD-MPC propagates explicit normalized physical state augmented with latent features inside TD-MPC planning.",
+   "summary": "Latent-only TD-MPC loses physical semantics, so S-TD-MPC rolls out normalized physical state plus per-step recomputed latent features, uses MPC-based Bellman targets and selective reanalysis via target bounds. It matches TD-MPC2-family returns (+2.2% over the strongest baseline) while enabling zero-shot transfer across tasks with shared dynamics, state constraints and analytic rewards.",
+   "why": "Relevant to my TD-MPC2 interest; a clean way to keep interpretable state in model-based RL.",
+   "venue": "ICLR 2027",
+   "rated_by": "claude"
+  },
+  {
    "id": "2612.40587",
    "title": "EquiKey: Object-Centric SE(3)-Equivariant Keypose Guidance for One-Shot VLA Adaptation",
    "authors": [
@@ -735,6 +768,48 @@
    "why": "A practical sim-to-real patching approach for dexterous hands; human-in-the-loop and open-loop, so limited generality.",
    "rated_by": "claude",
    "citations": 0
+  },
+  {
+   "id": "2612.43759",
+   "title": "The Laboratory as a World Model: An Agentic Physical AI Platform for Science",
+   "authors": [
+    "Kaize Wu",
+    "Binxu Li",
+    "Kelsey Fu",
+    "Runchuan \"Ricky\" Feng",
+    "Di Yin",
+    "Junze Zhang",
+    "Brian Chang",
+    "Peiqi Liu",
+    "Yu Long",
+    "Ming Yin",
+    "Shilong Liu",
+    "Xu Kuang",
+    "Le Cong",
+    "Mengdi Wang"
+   ],
+   "abstract": "Laboratory protocols specify what should happen, but the evidence of what happened is often split across video recordings, instrument logs and experimental readouts. Here we introduce LabWM, a physical AI platform that links these records to instrument control and robotic manipulation. Instrument telemetry and standard operating procedures ground the Lab Ontology in recorded events. Multimodal recordings and telemetry capture the laboratory scene, hand and object motion, and instrument state in a dynamic 4D world model. Agents act through LabWM-IDE, which combines instrument computer use and sim-to-real robotic manipulation. We evaluated LabWM on two public reconstruction benchmarks, 153 tasks spanning instrument software and simulated manipulation, and an end-to-end PCR workflow on laboratory hardware. LabWM reduced furniture reconstruction error by 10.8% versus single-pass GPT-6.3 Astra on HARMONY300 and hand-object motion deviation by 79.5% versus HOPformer on ARCTIC. Across 104 instrument software tasks, LabWM-IDE raised mean scores by 8.26 points for GPT-6.2 Astra and 15.39 points for Qwen 3.8 27B while reducing GPT-6.2 Astra's mean cost per task by 20.5%. Practice raised GPT-6.3 Astra's success rate from 73.5% to 77.6% across 49 simulated manipulation tasks, four refined skills transferred to laboratory hardware, and simulator calibration reduced median absolute peak-force error by 90.4% in replay experiments. Finally, LabWM autonomously performed PCR and gel electrophoresis starting from prepared tubes, reducing human hands-on time from 49 minutes to zero and producing bands near the expected 700 bp position in both sample lanes, consistent with manual execution.",
+   "url": "https://arxiv.org/abs/2612.43759",
+   "pdf": "https://arxiv.org/pdf/2612.43759",
+   "primary": "cs.AI",
+   "categories": [
+    "cs.AI",
+    "cs.CV",
+    "cs.RO"
+   ],
+   "published": "2026-12-24",
+   "topics": [
+    "Agentic",
+    "WM",
+    "Dex"
+   ],
+   "kw_score": 31,
+   "relevance": 5,
+   "quality": 6,
+   "tldr": "LabWM links lab video, instrument telemetry and SOPs into a 4D world model that agents use to control instruments and robot arms.",
+   "summary": "LabWM grounds a lab ontology in recorded events and captures scene, hand/object motion and instrument state in a dynamic 4D world model; agents act via an IDE combining instrument computer use and sim-to-real manipulation. It improves instrument-software task scores by 8-15 points, raises simulated manipulation success from 73.5% to 77.6% through practice, and autonomously runs PCR plus gel electrophoresis on real hardware.",
+   "why": "An ambitious agentic physical-AI system; tangential to my dexterity focus but a good example of agents that practice and refine skills.",
+   "rated_by": "claude"
   },
   {
    "id": "2612.40471",
@@ -1158,73 +1233,6 @@
    "why": "Incremental hierarchical agentic system evaluated in sim only.",
    "rated_by": "claude",
    "citations": 0
-  },
-  {
-   "id": "2612.43759",
-   "title": "The Laboratory as a World Model: An Agentic Physical AI Platform for Science",
-   "authors": [
-    "Kaize Wu",
-    "Binxu Li",
-    "Kelsey Fu",
-    "Runchuan \"Ricky\" Feng",
-    "Di Yin",
-    "Junze Zhang",
-    "Brian Chang",
-    "Peiqi Liu",
-    "Yu Long",
-    "Ming Yin",
-    "Shilong Liu",
-    "Xu Kuang",
-    "Le Cong",
-    "Mengdi Wang"
-   ],
-   "abstract": "Laboratory protocols specify what should happen, but the evidence of what happened is often split across video recordings, instrument logs and experimental readouts. Here we introduce LabWM, a physical AI platform that links these records to instrument control and robotic manipulation. Instrument telemetry and standard operating procedures ground the Lab Ontology in recorded events. Multimodal recordings and telemetry capture the laboratory scene, hand and object motion, and instrument state in a dynamic 4D world model. Agents act through LabWM-IDE, which combines instrument computer use and sim-to-real robotic manipulation. We evaluated LabWM on two public reconstruction benchmarks, 153 tasks spanning instrument software and simulated manipulation, and an end-to-end PCR workflow on laboratory hardware. LabWM reduced furniture reconstruction error by 10.8% versus single-pass GPT-6.3 Astra on HARMONY300 and hand-object motion deviation by 79.5% versus HOPformer on ARCTIC. Across 104 instrument software tasks, LabWM-IDE raised mean scores by 8.26 points for GPT-6.2 Astra and 15.39 points for Qwen 3.8 27B while reducing GPT-6.2 Astra's mean cost per task by 20.5%. Practice raised GPT-6.3 Astra's success rate from 73.5% to 77.6% across 49 simulated manipulation tasks, four refined skills transferred to laboratory hardware, and simulator calibration reduced median absolute peak-force error by 90.4% in replay experiments. Finally, LabWM autonomously performed PCR and gel electrophoresis starting from prepared tubes, reducing human hands-on time from 49 minutes to zero and producing bands near the expected 700 bp position in both sample lanes, consistent with manual execution.",
-   "url": "https://arxiv.org/abs/2612.43759",
-   "pdf": "https://arxiv.org/pdf/2612.43759",
-   "primary": "cs.AI",
-   "categories": [
-    "cs.AI",
-    "cs.CV",
-    "cs.RO"
-   ],
-   "published": "2026-12-24",
-   "topics": [
-    "WM",
-    "Agentic",
-    "Dex"
-   ],
-   "kw_score": 31,
-   "tldr": "Here we introduce LabWM, a physical AI platform that links these records to instrument control and robotic manipulation.",
-   "summary": "Here we introduce LabWM, a physical AI platform that links these records to instrument control and robotic manipulation. LabWM reduced furniture reconstruction error by 10.8% versus single-pass GPT-6.3 Astra on HARMONY300 and hand-object motion deviation by 79.5% versus HOPformer on ARCTIC."
-  },
-  {
-   "id": "2612.41525",
-   "title": "Back to State: Explicit Physical State World Models for Continuous Control",
-   "authors": [
-    "Youyuan Long",
-    "Gökhan Solak",
-    "Heng Zhang",
-    "Arash Ajoudani"
-   ],
-   "abstract": "Temporal difference learning for model predictive control (TD-MPC) and its recent variants achieve strong continuous control performance by learning task-oriented latent dynamics and performing short-horizon planning entirely in latent space. For state-based control, however, this removes the physical semantics from imagined trajectories and makes physical state predictions unavailable for deployment-time objectives. Prior work has attempted to recover explicit state predictions from latent world models, but reconstruction-based approaches can suffer substantial performance degradation on challenging high-dimensional continuous control tasks. In this work, we introduce State TD-MPC (S-TD-MPC), which directly propagates the normalized physical state while augmenting it with learned latent features recomputed at each imagined step, providing explicit physical state predictions while retaining strong representation capacity. We further align value learning with MPC through MPC-based Bellman targets and introduce reanalysis via Bellman target bounds to refresh stale planner targets selectively. Beyond the training objective, we study three capabilities enabled by explicit state predictions: zero-shot transfer across tasks with shared dynamics, deployment-time state constraints, and analytic reward evaluation during training. Experiments on challenging continuous control tasks show that S-TD-MPC matches the performance of state-of-the-art methods in the TD-MPC family, achieving an average return 2.2% higher than the strongest baseline, while enabling these constraint-aware and transferable control capabilities.",
-   "url": "https://arxiv.org/abs/2612.41525",
-   "pdf": "https://arxiv.org/pdf/2612.41525",
-   "project": "https://longyouyuan.github.io/back-to-state/",
-   "primary": "cs.LG",
-   "categories": [
-    "cs.LG",
-    "cs.RO"
-   ],
-   "published": "2026-12-24",
-   "topics": [
-    "Control",
-    "RL",
-    "WM"
-   ],
-   "kw_score": 27,
-   "tldr": "In this work, we introduce State TD-MPC (S-TD-MPC), which directly propagates the normalized physical state while augmenting it with learned latent features recomputed at each imagined step, providing explicit physical state predictions while retaining strong representation…",
-   "summary": "In this work, we introduce State TD-MPC (S-TD-MPC), which directly propagates the normalized physical state while augmenting it with learned latent features recomputed at each imagined step, providing explicit physical state predictions while retaining strong representation capacity. Temporal difference learning for model predictive control (TD-MPC) and its recent variants achieve strong continuous control performance by learning task-oriented latent dynamics and performing short-horizon planning entirely in latent space.",
-   "venue": "ICLR 2027"
   },
   {
    "id": "2612.40383",
