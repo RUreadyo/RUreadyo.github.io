@@ -1,6 +1,6 @@
 {
  "date": "2026-12-28",
- "generated_at": "2026-12-31T14:09:40+00:00",
+ "generated_at": "2026-12-31T20:24:13+00:00",
  "ranker": "Claude",
  "overview": "A light day. The standout is the Failure-Driven Flywheel, the winning RoboSynChallenge entry, a practical catalogue of data, staged-training and chunk-smoothing fixes for sim-to-real bimanual policies. Agentic Interactive Real-to-Sim finds that frontier agents can probe scenes to recover geometry and mass but still miss friction and contact forces, and HandCrafter improves hand pose recovery from occluded HOI video.",
  "stats": {
@@ -99,6 +99,7 @@
    "abstract": "A dexterous intent never specifies how the fingers should contact the object, often omits the finger motion, and is accompanied by an object state that is refreshed intermittently and with error. We argue that a dexterous controller should be trained and judged by what happens to the object, so that it completes what the intent leaves out. We present Heft, a single tactile policy that encodes a hand-object intent as a discrete action code and closes the feedback loop at every control step using proprioception and touch. Heft is trained through a learned world model that predicts per-link contact forces, with a return defined on the object that extends beyond the end of the intent. Across 939 held-out references on the 22-joint Sharpa Wave hand in simulation, Heft completes 53.6% of the intents, compared with 31.3% for Dexify, the strongest of three generalist trackers, and 33.9% versus 4.1% on in-hand reorientation, although Dexify scores higher on a coarse tracking criterion. Without finger trajectories, Heft still completes 38.6%, exceeding Dexify with full intents. When the object state is refreshed only every 16 to 50 steps and corrupted by noise, Heft-C, a variant trained on such states, completes 31.4%, compared with 8.2% for Heft. These results indicate that completion requires allowing the fingers to deviate from the command and training the controller on the state it receives at deployment.",
    "url": "https://arxiv.org/abs/2612.44851",
    "pdf": "https://arxiv.org/pdf/2612.44851",
+   "project": "https://mxiteam.github.io/MXI-Heft/",
    "primary": "cs.RO",
    "categories": [
     "cs.RO"
@@ -458,7 +459,38 @@
    "id": "2612.44337",
    "title": "DM1-Flash: Towards Dexterous Intelligence",
    "authors": [
-    " Dexmal Team"
+    " Dexmal Team",
+    "Jiarui Chen",
+    "Ze Chen",
+    "Yaning Du",
+    "Oran Ge",
+    "Yunxia Han",
+    "Ruitao Hao",
+    "Xinran Hao",
+    "Guang Huang",
+    "Nan Jiang",
+    "Xinghui Jing",
+    "Jialong Li",
+    "Lianqiang Li",
+    "Kaixin Liu",
+    "Ke Liu",
+    "Yu Liu",
+    "Yuhao Liu",
+    "Wenguang Niu",
+    "Yang Ren",
+    "Lixia Wang",
+    "Ping Wang",
+    "Qi Wang",
+    "Sisi Wang",
+    "Yuanhao Wang",
+    "Yunfei Wei",
+    "Caolu Xu",
+    "Qi Yang",
+    "Haibin Zhang",
+    "Meng Zhang",
+    "Ruitao Zhang",
+    "Erjin Zhou",
+    "Yuxuan Zou"
    ],
    "abstract": "Open-world manipulation requires dexterous intelligence, the ability to integrate reasoning with precise motor control. We introduce DM1-Flash, a lightweight 5B-parameter robot foundation model that unifies both capabilities within a single policy. DM1-Flash combines text recognition, logical reasoning, and task planning with precise manipulation and closed-loop error correction. We pretrain DM1-Flash on over one million hours of embodied data and large-scale multimodal corpora, explicitly supervising the reasoning behind demonstrated actions. We align action plans with continuous movements and use a unified action representation across robot embodiments. We then refine the policy through online learning on over 1,500 simulated tasks. Across 178 real-world manipulation tasks, DM1-Flash achieves a zero-shot success rate of 62.92%, outperforming DM0.5 (24.16%) and Skydive (34.27%) while approaching GPT-6.3 Astra (74.16%). It completes tasks in 64s on average, substantially faster than Skydive (265s) and GPT-6.3 Astra (1,028s). Across eight robot configurations, its mean zero-shot success rate exceeds that of DM0.5 by more than 30 percentage points. The same model demonstrates strong visual understanding across 13 vision--language benchmarks and achieves competitive results on RoboChallenge Zero, LIBERO-PRO, RoboLab, and RoboDojo-Sim without benchmark-specific fine-tuning. After fine-tuning for humanoid mobile manipulation, DM1-Flash sets a new state of the art on LocoManiLab. We release the model weights and inference code at https://github.com/dexmal/opendm .",
    "url": "https://arxiv.org/abs/2612.44337",
@@ -708,7 +740,8 @@
    "tldr": "HandCrafter reconstructs 3D hand motion from monocular HOI video by synthesizing extra viewpoints with a video diffusion model.",
    "summary": "Occlusions make monocular hand reconstruction ambiguous. HandCrafter warps the video to novel views with a geometry model, completes them with an adapted video diffusion model, and decodes crop-free MANO parameters from cross-view diffusion features, mixing limited multi-view with monocular data. It reports superior accuracy under severe occlusion and in-the-wild generalization.",
    "why": "Better hand pose from egocentric/HOI video could improve human-to-robot dexterous data pipelines.",
-   "rated_by": "claude"
+   "rated_by": "claude",
+   "citations": 0
   },
   {
    "id": "2612.45572",
@@ -814,7 +847,7 @@
     "Xi Chen",
     "Chu He"
    ],
-   "abstract": "General-purpose vision-language models (VLMs) offer strong semantic understanding and reasoning, yet their high inference latency and potential for harmful interventions limit their deployment in real-time robot control. We introduce S$^2$Ctrl, a speculative steering framework for non-blocking vision-language-action (VLA) control. While the VLA continuously executes actions, S$^2$Ctrl employs an independent VLM for asynchronous lookahead reasoning and a lightweight Cross-Temporal Semantic Alignment (CTSA) module to selectively apply external steering signals based on the current execution state. With both foundation models frozen, S$^2$Ctrl trains only 1.71M parameters, enabling concurrent reasoning and execution without blocking the control loop. Across 10,000 paired episodes on LIBERO and LIBERO-Pro, S$^2$Ctrl improves the average success rate of $π_{0.5}$ by 3.31 percentage points across four generalization perturbations -- including an average gain of 7.15 percentage points under position and task perturbations -- while maintaining comparable in-distribution performance. Ablation studies further show that CTSA reduces harmful interventions by 90.4%. Moreover, S$^2$Ctrl transfers across VLMs and VLA implementations without retraining, offering a lightweight, non-blocking, and transferable paradigm for coordinating independently pretrained VLMs and VLAs.",
+   "abstract": "General-purpose vision-language models (VLMs) offer strong semantic understanding and reasoning, yet their high inference latency and potential for harmful interventions limit their deployment in real-time robot control. We introduce S$^2$Ctrl, a speculative steering framework for non-blocking vision-language-action (VLA) control. While the VLA continuously executes actions, S$^2$Ctrl employs an independent VLM for asynchronous lookahead reasoning and a lightweight Cross-Temporal Semantic Alignment (CTSA) module to selectively apply external steering signals based on the current execution state. With both foundation models frozen, S$^2$Ctrl trains only 1.71M parameters, enabling concurrent reasoning and execution without blocking the control loop. Across 10,000 paired episodes on LIBERO and LIBERO-Pro, S$^2$Ctrl improves the average success rate of $π_{0.5}$ by 3.31 percentage points over four perturbation types and by 7.15 points under position and task perturbations. On standard LIBERO, it maintains comparable in-distribution performance. Ablation studies further show that CTSA reduces harmful interventions by 90.4%. Moreover, S$^2$Ctrl transfers across VLMs and VLA implementations without retraining, offering a lightweight, non-blocking, and transferable paradigm for coordinating independently pretrained VLMs and VLAs.",
    "url": "https://arxiv.org/abs/2612.45130",
    "pdf": "https://arxiv.org/pdf/2612.45130",
    "project": "https://chujie-wang.github.io/S2Ctrl/",
@@ -1365,7 +1398,8 @@
    ],
    "kw_score": 7,
    "tldr": "We present VLMotion, a training-free, plug-and-play framework that shifts frozen closed-loop VLM agents from reactive control to plan-guided closed-loop refinement without robot demonstrations, policy training, or parameter updates.",
-   "summary": "We present VLMotion, a training-free, plug-and-play framework that shifts frozen closed-loop VLM agents from reactive control to plan-guided closed-loop refinement without robot demonstrations, policy training, or parameter updates. Evaluated across 142 tasks on three benchmarks, VLMotion consistently improves success over native closed-loop VLM agents on fixed-base bimanual manipulation in RoboTwin 2.0 (+5.2 percentage points) and RoboDojo (+2.4 percentage points), and achieves 97.2% overall success and 97.5% success on unseen tasks in RoboCasa365, alongside real-robot trials."
+   "summary": "We present VLMotion, a training-free, plug-and-play framework that shifts frozen closed-loop VLM agents from reactive control to plan-guided closed-loop refinement without robot demonstrations, policy training, or parameter updates. Evaluated across 142 tasks on three benchmarks, VLMotion consistently improves success over native closed-loop VLM agents on fixed-base bimanual manipulation in RoboTwin 2.0 (+5.2 percentage points) and RoboDojo (+2.4 percentage points), and achieves 97.2% overall success and 97.5% success on unseen tasks in RoboCasa365, alongside real-robot trials.",
+   "citations": 0
   },
   {
    "id": "2612.44705",
@@ -1419,7 +1453,8 @@
    ],
    "kw_score": 7,
    "tldr": "We present RoboFlywheel, an open, reproducible, and continuously evolving data-centric foundation for embodied AI research.",
-   "summary": "We present RoboFlywheel, an open, reproducible, and continuously evolving data-centric foundation for embodied AI research."
+   "summary": "We present RoboFlywheel, an open, reproducible, and continuously evolving data-centric foundation for embodied AI research.",
+   "citations": 0
   }
  ],
  "trending_ml": [
@@ -1438,9 +1473,9 @@
    ],
    "abstract": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module. We present Uspace, a native MLLM that unifies streaming spatial reasoning and 3D reconstruction. In a single causal pass over the incoming video, prediction heads decode per-frame dense depth and camera pose directly from the MLLM's hidden states, while the model draws on the same states to answer questions and decide when to respond as frames arrive. Uspace thus requires no external geometry module, as the MLLM itself serves as the online 3D reconstructor. Since online geometry relies on correspondence across frames while standard ViTs process frames independently, we introduce StreamLink, which adds early temporal modeling to the vision encoder and links each frame to past frames before its tokens enter the LLM. We train Uspace on a mixture of geometric and spatial instruction data, and find that geometric supervision in turn improves spatial reasoning. Uspace-4B matches the streaming reconstruction model CUT3R in Co3Dv2 pose and surpasses it in KITTI video depth, while the same weights reach 74.2 on VSI-Bench, the best among the compared spatial MLLMs. It further attains an answer-timing accuracy of 96.1% on Stream3D-Bench and processes each streamed frame in about 33 ms on a single GPU. These results suggest that 3D reconstruction and spatial reasoning, long handled by separate models, can be served by one simple MLLM.",
    "summary": "Uspace is a native multimodal large language model that unifies streaming spatial reasoning and 3D reconstruction by decoding per-frame depth and camera pose from hidden states while answering spatial questions and deciding when to respond, aided by a temporal vision encoder called StreamLink.",
-   "upvotes": 100,
+   "upvotes": 101,
    "github": "https://github.com/H-EmbodVis/Uspace",
-   "stars": 148,
+   "stars": 156,
    "project": "https://h-embodvis.github.io/Uspace/",
    "org": "H-EmbodVis",
    "url": "https://arxiv.org/abs/2612.41456",
@@ -1461,9 +1496,9 @@
    ],
    "abstract": "Muon orthogonalizes momentum so that the norm of each matrix update is fixed by the learning rate and the matrix shape. However, we observe that weight norms keep growing during training while update norms remain nearly constant, so each update moves the weights by a shrinking fraction even at a constant learning rate. We refer to this as implicit step decay: the angular step, i.e., the update norm relative to the weight norm, decays at a rate dictated by weight growth rather than by the learning-rate schedule. Based on this insight, we propose Angle-Scheduled Muon (ASM), which replaces implicit step decay with an explicit schedule. ASM keeps Muon's orthogonalized update direction and sets each update's length to a prescribed fraction of the current weight norm, so that every weight matrix follows the same angular-step schedule. Crucially, ASM is a drop-in modification of Muon that adds only norm computations, requiring no additional orthogonalization or gradient evaluations. Experiments on language modeling and image classification show that ASM consistently improves over Muon and recent Muon variants with limited overhead.",
    "summary": "Angle-Scheduled Muon replaces Muon's implicit step decay with an explicit angular-step schedule that scales updates relative to current weight norms, improving language modeling and image classification with minimal overhead.",
-   "upvotes": 61,
+   "upvotes": 62,
    "github": "https://github.com/AMAP-ML/ASM",
-   "stars": 65,
+   "stars": 66,
    "project": "",
    "org": "AMAP-ML",
    "url": "https://arxiv.org/abs/2612.34357",
@@ -1494,6 +1529,27 @@
    "url": "https://arxiv.org/abs/2612.37610",
    "pdf": "https://arxiv.org/pdf/2612.37610",
    "hf": "https://huggingface.co/papers/2612.37610",
+   "citations": 1
+  },
+  {
+   "id": "2612.39241",
+   "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+   "authors": [
+    "Debangshu Banerjee",
+    "Hrishi Sunder",
+    "Changming Xu",
+    "Gagandeep Singh"
+   ],
+   "abstract": "Large language model (LLM) agents increasingly perform tasks such as resolving customer support requests and making bookings. These tasks require agents to follow domain-specific policies across multiple tool calls. Existing guardrails can miss the future consequences of proposed actions, and many offer little guidance after a rejection. This leaves the model with little context for correcting its mistake, often leading to task abandonment or repeated errors. We aim to steer the model away from these failures through corrective feedback. To this end, we design a declarative policy language, write-once temporal data logic (WO-TDL), for expressing rules about the order of actions and relationships between their data values. Our design builds on the observation that important facts, such as an authenticated user identity or an order price, often remain fixed throughout a transaction. We prove that, for every WO-TDL policy, we can decide whether a proposed action preserves the possibility of a policy-compliant completion. We precompute these checks to make online monitoring efficient. When an action is rejected, our algorithms generate actionable feedback, including alternative arguments, short sequences of prerequisite actions, and explanations of when a desired action is impossible. We also extend our approach to adversarial tool responses, deciding whether the agent can guarantee a compliant ending regardless of which tool responses the environment chooses. We implement these techniques in SteerGen and evaluate it on τ^2-bench and MANTRA using frontier GPT models and an open-weight model. SteerGen improves task-completion accuracy over the strongest baseline by up to 18.4 percentage points.",
+   "summary": "A declarative temporal policy language with precomputed checks and corrective feedback steers LLM agents toward policy-compliant task completion, improving accuracy on benchmarks.",
+   "upvotes": 19,
+   "github": "https://github.com/uiuc-focal-lab/steergen",
+   "stars": 8,
+   "project": "",
+   "org": "University of Illinois at Urbana-Champaign",
+   "url": "https://arxiv.org/abs/2612.39241",
+   "pdf": "https://arxiv.org/pdf/2612.39241",
+   "hf": "https://huggingface.co/papers/2612.39241",
    "citations": 0
   },
   {
@@ -1527,27 +1583,6 @@
    "citations": 0
   },
   {
-   "id": "2612.39241",
-   "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
-   "authors": [
-    "Debangshu Banerjee",
-    "Hrishi Sunder",
-    "Changming Xu",
-    "Gagandeep Singh"
-   ],
-   "abstract": "Large language model (LLM) agents increasingly perform tasks such as resolving customer support requests and making bookings. These tasks require agents to follow domain-specific policies across multiple tool calls. Existing guardrails can miss the future consequences of proposed actions, and many offer little guidance after a rejection. This leaves the model with little context for correcting its mistake, often leading to task abandonment or repeated errors. We aim to steer the model away from these failures through corrective feedback. To this end, we design a declarative policy language, write-once temporal data logic (WO-TDL), for expressing rules about the order of actions and relationships between their data values. Our design builds on the observation that important facts, such as an authenticated user identity or an order price, often remain fixed throughout a transaction. We prove that, for every WO-TDL policy, we can decide whether a proposed action preserves the possibility of a policy-compliant completion. We precompute these checks to make online monitoring efficient. When an action is rejected, our algorithms generate actionable feedback, including alternative arguments, short sequences of prerequisite actions, and explanations of when a desired action is impossible. We also extend our approach to adversarial tool responses, deciding whether the agent can guarantee a compliant ending regardless of which tool responses the environment chooses. We implement these techniques in SteerGen and evaluate it on τ^2-bench and MANTRA using frontier GPT models and an open-weight model. SteerGen improves task-completion accuracy over the strongest baseline by up to 18.4 percentage points.",
-   "summary": "A declarative temporal policy language with precomputed checks and corrective feedback steers LLM agents toward policy-compliant task completion, improving accuracy on benchmarks.",
-   "upvotes": 18,
-   "github": "https://github.com/uiuc-focal-lab/steergen",
-   "stars": 8,
-   "project": "",
-   "org": "University of Illinois at Urbana-Champaign",
-   "url": "https://arxiv.org/abs/2612.39241",
-   "pdf": "https://arxiv.org/pdf/2612.39241",
-   "hf": "https://huggingface.co/papers/2612.39241",
-   "citations": 0
-  },
-  {
    "id": "2612.37545",
    "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
    "authors": [
@@ -1568,7 +1603,7 @@
    "url": "https://arxiv.org/abs/2612.37545",
    "pdf": "https://arxiv.org/pdf/2612.37545",
    "hf": "https://huggingface.co/papers/2612.37545",
-   "citations": 1
+   "citations": 2
   },
   {
    "id": "2612.32646",
