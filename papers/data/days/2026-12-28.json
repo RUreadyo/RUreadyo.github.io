@@ -1,13 +1,13 @@
 {
  "date": "2026-12-28",
- "generated_at": "2026-12-30T20:02:02+00:00",
+ "generated_at": "2026-12-31T14:09:40+00:00",
  "ranker": "Claude",
- "overview": "An exceptionally strong day for the reader. RRTC extends real-time action chunking to relative-action policies by re-anchoring overlaps and conditioning on tracking error, and ACA adaptively sets chunk length and asynchronous inference timing for flow VLAs. On the RL side, CAPO does real-world RL on flow VLAs via adjoint gradients and TCR stabilizes diffusion policies in offline RL; for dexterity, Heft, Paidex, the joint-semantics retargeting paper and EgoTUI's human-robot tactile interface are all worth reading, alongside Mochi 2's zero-shot video world model.",
+ "overview": "A light day. The standout is the Failure-Driven Flywheel, the winning RoboSynChallenge entry, a practical catalogue of data, staged-training and chunk-smoothing fixes for sim-to-real bimanual policies. Agentic Interactive Real-to-Sim finds that frontier agents can probe scenes to recover geometry and mass but still miss friction and contact forces, and HandCrafter improves hand pose recovery from occluded HOI video.",
  "stats": {
   "papers": 228,
   "cs_ro": 82,
   "relevant": 126,
-  "rated": 26
+  "rated": 30
  },
  "top_picks": [
   {
@@ -268,6 +268,46 @@
    "citations": 0
   },
   {
+   "id": "2612.46009",
+   "title": "Failure-Driven Flywheel",
+   "authors": [
+    "Heliang Pu",
+    "Yeyi Chen",
+    "Yunpeng Xiong",
+    "Hao Yin",
+    "Dong Huang",
+    "Cheng Wang",
+    "Limeng Wang",
+    "Cheng Chi"
+   ],
+   "abstract": "A policy trained on synthetic demonstrations can fail at tasks the scripted expert completes, and one that succeeds in simulation can fail on the real robot. We trace such failures to three layers: the data the policy learns from, how it is trained, and how its actions are executed. Our entry (fmc3-no1) to RoboSynChallenge 2026 is a failure-driven flywheel: each turn evaluates the policy in the target environment, diagnoses its failures with LLM assistance, and revises the earliest layer that can remove them. In the data layer it widens scene ranges, makes experts closed-loop, adds recoveries from injected errors that are masked in training, and aligns the simulator to real robot data with GPT-6 Astra and Fable 5.2. In the representation layer training moves toward the target in three stages (ten-task pre-training on about 16,000 aligned synthetic demonstrations, co-training with real robot data, per-task fine-tuning). In the execution layer it smooths action chunks and adds observation-only rules. The same flywheel serves both rounds and two policy families: a vision-language-action model in held-out simulation and a world action model on the real robot. Across seven tasks under 1.6x wider scene ranges, the submitted policies achieve 77.1% mean success versus 46.7% for the pre-widening baselines. Our entry ranked first in both official evaluations on ten bimanual tasks: held-out simulation (score 69.3, 80.8% success) and the real-robot final (156 of 200 trials, 78.0%).",
+   "url": "https://arxiv.org/abs/2612.46009",
+   "pdf": "https://arxiv.org/pdf/2612.46009",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.LG"
+   ],
+   "published": "2026-12-28",
+   "topics": [
+    "IL",
+    "FM",
+    "Dex"
+   ],
+   "tracked_authors": [
+    "Cheng Chi"
+   ],
+   "kw_score": 28,
+   "relevance": 6,
+   "quality": 6,
+   "tldr": "Winning RoboSynChallenge 2026 entry: an LLM-assisted failure-diagnosis flywheel revising data, training stages and chunk execution for bimanual policies.",
+   "summary": "Policies trained on synthetic demos fail due to data, training or execution issues. The flywheel evaluates, diagnoses failures with LLM help, and fixes the earliest responsible layer (wider scene ranges, closed-loop experts with masked recoveries, sim-real alignment, staged pre-train/co-train/fine-tune, chunk smoothing). It lifts mean success from 46.7% to 77.1% and ranked first in sim (80.8%) and the real-robot final (78.0%, 156/200).",
+   "why": "A practical recipe of sim-to-real data and execution tricks for chunked bimanual policies, useful as a checklist for me.",
+   "venue": "NeurIPS 2026",
+   "rated_by": "claude",
+   "citations": 0
+  },
+  {
    "id": "2612.44304",
    "title": "Paidex: Dense Interaction Caption is All You Need",
    "authors": [
@@ -411,7 +451,9 @@
    "why": "Important caution before using predicted touch from human video to train dexterous policies.",
    "rated_by": "claude",
    "citations": 0
-  },
+  }
+ ],
+ "roundup": [
   {
    "id": "2612.44337",
    "title": "DM1-Flash: Towards Dexterous Intelligence",
@@ -438,9 +480,7 @@
    "why": "An open dexterity-oriented foundation model with strong zero-shot results worth trying.",
    "rated_by": "claude",
    "citations": 0
-  }
- ],
- "roundup": [
+  },
   {
    "id": "2612.44217",
    "title": "Knowing Without Expecting: V-JEPA 2 Encodes What Agents Believe but Does Not Predict With It",
@@ -638,6 +678,69 @@
    "citations": 0
   },
   {
+   "id": "2612.45443",
+   "title": "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors",
+   "authors": [
+    "Zimu Zhang",
+    "Chenghong Li",
+    "Ziming Quan",
+    "Lingwei Dang",
+    "Wei Min",
+    "Yebin Liu"
+   ],
+   "abstract": "Monocular 3D hand motion reconstruction remains challenging in hand-object interaction videos due to persistent occlusions and the resulting spatial ambiguity. We present HandCrafter, a generative multi-view framework that reconstructs 3D hand motion by synthesizing complementary viewpoints from a single monocular video. We first leverage an off-the-shelf geometry foundation model to warp the input video into novel viewpoints, producing incomplete but spatially aligned conditions that are subsequently completed by an adapted video diffusion model. Hand motion is then recovered from the resulting multi-view diffusion representations. Instead of relying on hand detection and cropping, our estimator uses sparse 2D joint anchors for spatial localization and decodes unified MANO parameters from cross-view diffusion representations, enabling crop-free 3D hand motion reconstruction. To mitigate the scarcity of multi-view HOI data, we further mix limited multi-view data with scalable monocular supervision, enabling cross-view and temporal modeling to benefit from a broader training distribution. Extensive experiments demonstrate superior performance under severe occlusions and strong generalization across diverse in-the-wild HOI scenarios.",
+   "url": "https://arxiv.org/abs/2612.45443",
+   "pdf": "https://arxiv.org/pdf/2612.45443",
+   "project": "https://handcrafter-project.github.io/",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV"
+   ],
+   "published": "2026-12-28",
+   "topics": [
+    "Dex",
+    "Video",
+    "GenModel"
+   ],
+   "kw_score": 19,
+   "relevance": 5,
+   "quality": 6,
+   "tldr": "HandCrafter reconstructs 3D hand motion from monocular HOI video by synthesizing extra viewpoints with a video diffusion model.",
+   "summary": "Occlusions make monocular hand reconstruction ambiguous. HandCrafter warps the video to novel views with a geometry model, completes them with an adapted video diffusion model, and decodes crop-free MANO parameters from cross-view diffusion features, mixing limited multi-view with monocular data. It reports superior accuracy under severe occlusion and in-the-wild generalization.",
+   "why": "Better hand pose from egocentric/HOI video could improve human-to-robot dexterous data pipelines.",
+   "rated_by": "claude"
+  },
+  {
+   "id": "2612.45572",
+   "title": "Agentic Interactive Real-to-Sim for Robotic Manipulation",
+   "authors": [
+    "Jiaxin Yang",
+    "Zofie Christian",
+    "Pranay Thangeda",
+    "Wanxin Jin",
+    "Yifan Zhu"
+   ],
+   "abstract": "Images and video alone often fail to provide enough information to be able to faithfully recover a scene in its entirety, as occlusions hide geometry, and physical parameters such as mass and friction cannot be identified without interaction. Traditional active-perception methods select informative actions by maximizing expected information gain, which is intractable for the high-dimensional parameters of a full simulation. In this work, we examine whether frontier AI agents, drawing on common-sense knowledge and 3D understanding, can instead plan and execute their own information-gathering interactions by controlling a robot manipulator and building a faithful simulated twin of the scene. We evaluate agents on both a dynamic sim-to-sim benchmark, Sim2SimBench, which generates fresh source worlds with hidden ground truth, and real-to-sim experiments on physical tabletop scenes using the same API. The scenes are created with intentional challenges to test the capabilities of frontier agents, with visual occlusions, complex textures and lighting, and diverse objects and physical parameters. Preliminary results suggest that while agents can substantially improve their estimates of geometry, mass, and appearance through interactions, they still struggle with friction, contact forces, and predicting motion under unseen actions.",
+   "url": "https://arxiv.org/abs/2612.45572",
+   "pdf": "https://arxiv.org/pdf/2612.45572",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-28",
+   "topics": [
+    "Agentic"
+   ],
+   "kw_score": 12,
+   "relevance": 5,
+   "quality": 6,
+   "tldr": "Frontier AI agents control a manipulator to gather information interactively and build a simulated twin of a scene.",
+   "summary": "Passive images miss occluded geometry and physical parameters. The paper tests whether agents can plan their own probing interactions, using Sim2SimBench with hidden ground truth and real tabletop scenes. Agents improve geometry, mass and appearance estimates but struggle with friction, contact forces and predicting motion.",
+   "why": "Agentic real-to-sim with a clear finding that contact/friction identification remains hard, relevant to sim-to-real for contact-rich tasks.",
+   "rated_by": "claude",
+   "citations": 0
+  },
+  {
    "id": "2612.45377",
    "title": "PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents",
    "authors": [
@@ -776,6 +879,54 @@
    "citations": 0
   },
   {
+   "id": "2612.45543",
+   "title": "FlashMimic: Fast and Precise General Humanoid Motion Tracking with Model-Free RL",
+   "authors": [
+    "Zhanxiang Cao",
+    "Simiao Wang",
+    "Mingrui Yu",
+    "Jiaxi Huang",
+    "Liangyu Qin",
+    "Xiaofan Li",
+    "Tianyue Zhan",
+    "Haoyang Li",
+    "Liyun Yan",
+    "Yang Zhang",
+    "Keqi Zhu",
+    "Yizhi Chen",
+    "Shengcheng Fu",
+    "Chuxuan Huang",
+    "Jiangwei Zhong",
+    "Qiao Sun",
+    "Chen Zhang",
+    "Hanqing Cui",
+    "Yufei Jia",
+    "Yue Gao"
+   ],
+   "abstract": "Generalist humanoid whole-body tracking seeks one onboard controller for hundred-thousand-clip motion libraries. Differentiable world-model reinforcement learning (MBRL) has compressed such training from week-long GPU clusters to a single GPU, but learned dynamics surrogates trade fidelity for speed: prediction errors can compound into closed-loop global drift, and discontinuous contacts, strong domain randomization, non-flat terrain, and new morphologies strain surrogate accuracy. We ask whether off-policy model-free RL (MFRL), trained directly inside rigid-body physics, can reach the same single-GPU regime. We present FlashMimic, an algorithm-system co-design that pairs a batch-independent residual policy and per-channel distributional value decomposition with single-process dual-stream CUDA graphs and host-pinned zero-copy motion storage. Trained for 1.5 h on one H200 GPU, FlashMimic completes 99.97% of a 129k-clip library fall-free with sub-centimeter local error and 58.9% lower mean root drift than the equal-budget PartyMimic world model; it generalizes to 52 held-out actors (94.13% strict), training-excluded LAFAN1 (62.45% strict), and unseen MotionDecode-228 with the lowest root drift among compared methods. World models retain higher survival on supine floor recovery, while in controlled same-engine experiments our MFRL agent tracked more accurately than our own world-model implementation on flat ground, sharp-edge terrain, multi-contact recovery, and unobservable disturbances. The same framework trains unsharded on consumer GPUs, extends to elevation-aware terrain and a second humanoid morphology, and a hardware-randomized variant runs on a physical Unitree G1 without real-world fine-tuning.",
+   "url": "https://arxiv.org/abs/2612.45543",
+   "pdf": "https://arxiv.org/pdf/2612.45543",
+   "project": "https://flashmimic.github.io",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.LG"
+   ],
+   "published": "2026-12-28",
+   "topics": [
+    "RL",
+    "WM"
+   ],
+   "kw_score": 11,
+   "relevance": 4,
+   "quality": 6,
+   "tldr": "FlashMimic trains a general humanoid motion tracker with off-policy model-free RL on one GPU in 1.5 hours.",
+   "summary": "Model-based differentiable RL made tracking cheap but surrogate errors cause drift. FlashMimic co-designs a residual policy, per-channel distributional values and CUDA-graph systems tricks, tracking 99.97% of a 129k-clip library fall-free with 58.9% lower root drift than a world-model baseline, and transfers to a Unitree G1.",
+   "why": "Shows fast off-policy model-free RL can match world-model RL efficiency; relevant to my RL fundamentals interest.",
+   "rated_by": "claude",
+   "citations": 1
+  },
+  {
    "id": "2612.44221",
    "title": "Human-Guided Local Robotic Polishing via Joint Motion-Force Representation and Force-Conditioned Imitation Learning",
    "authors": [
@@ -898,42 +1049,6 @@
    "citations": 0
   },
   {
-   "id": "2612.46009",
-   "title": "Failure-Driven Flywheel",
-   "authors": [
-    "Heliang Pu",
-    "Yeyi Chen",
-    "Yunpeng Xiong",
-    "Hao Yin",
-    "Dong Huang",
-    "Cheng Wang",
-    "Limeng Wang",
-    "Cheng Chi"
-   ],
-   "abstract": "A policy trained on synthetic demonstrations can fail at tasks the scripted expert completes, and one that succeeds in simulation can fail on the real robot. We trace such failures to three layers: the data the policy learns from, how it is trained, and how its actions are executed. Our entry (fmc3-no1) to RoboSynChallenge 2026 is a failure-driven flywheel: each turn evaluates the policy in the target environment, diagnoses its failures with LLM assistance, and revises the earliest layer that can remove them. In the data layer it widens scene ranges, makes experts closed-loop, adds recoveries from injected errors that are masked in training, and aligns the simulator to real robot data with GPT-6 Astra and Fable 5.2. In the representation layer training moves toward the target in three stages (ten-task pre-training on about 16,000 aligned synthetic demonstrations, co-training with real robot data, per-task fine-tuning). In the execution layer it smooths action chunks and adds observation-only rules. The same flywheel serves both rounds and two policy families: a vision-language-action model in held-out simulation and a world action model on the real robot. Across seven tasks under 1.6x wider scene ranges, the submitted policies achieve 77.1% mean success versus 46.7% for the pre-widening baselines. Our entry ranked first in both official evaluations on ten bimanual tasks: held-out simulation (score 69.3, 80.8% success) and the real-robot final (156 of 200 trials, 78.0%).",
-   "url": "https://arxiv.org/abs/2612.46009",
-   "pdf": "https://arxiv.org/pdf/2612.46009",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.LG"
-   ],
-   "published": "2026-12-28",
-   "topics": [
-    "FM",
-    "Dex",
-    "IL"
-   ],
-   "tracked_authors": [
-    "Cheng Chi"
-   ],
-   "kw_score": 28,
-   "tldr": "A policy trained on synthetic demonstrations can fail at tasks the scripted expert completes, and one that succeeds in simulation can fail on the real robot.",
-   "summary": "A policy trained on synthetic demonstrations can fail at tasks the scripted expert completes, and one that succeeds in simulation can fail on the real robot. Across seven tasks under 1.6x wider scene ranges, the submitted policies achieve 77.1% mean success versus 46.7% for the pre-widening baselines.",
-   "venue": "NeurIPS 2026",
-   "citations": 0
-  },
-  {
    "id": "2612.45387",
    "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
    "authors": [
@@ -965,151 +1080,6 @@
    "summary": "In this paper, we introduce a multi-robot manipulation framework built on the principle of Look Ahead Together, Act Locally. Experiments on RoboFactory and bimanual tasks in RoboTwin 2.0 demonstrate 86.8% and 73.5% average success rates, respectively, consistently outperforming decentralized and centralized baselines while preserving a modular interface that enables individual experts to be replaced without retraining the Brain or other controllers.",
    "venue": "ICLR 2027",
    "citations": 0
-  },
-  {
-   "id": "2612.45578",
-   "title": "MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps",
-   "authors": [
-    "Muxin Zhou",
-    "Lechen Zhang",
-    "Dezhen Song"
-   ],
-   "abstract": "Can a robot navigate Disneyland with only a visitor map, or locate victims after an earthquake using a map from before? Maps made for people, such as visitor maps, floor plans and hand-drawn sketches, could let a robot reach a named destination without first scanning the place. A vision-language model (VLM) that calls tools can steer such a robot, but the map is never the world: it is simplified, out of scale, or out of date. We present MapNavBench, a benchmark that makes this map-to-world gap measurable. We formalize the gap as two ladders: a Map Ladder M1-M5, from a to-scale top view down to a sketch of landmarks and their links, and a World Ladder W1-W5, in which one fixed map meets the same building at successive stages of its construction. We construct 75 ladder maps, 68 worlds and nine robot embodiments to cover diverse terrain and application tasks. We propose an agentic harness using the Model Context Protocol (MCP) to give every model the same atomic tools for looking and moving. Across 1,120 episodes, the success rate (SR) falls from 90% on M1 to 52% on M5; once told its position on the map, SR on M5 returns to 98%, indicating that frontier models lack grounding rather than navigation itself, and stale maps cause backtracking detours even when localized. Code, data and run records: https://muxin-zhou.github.io/MapNavBench",
-   "url": "https://arxiv.org/abs/2612.45578",
-   "pdf": "https://arxiv.org/pdf/2612.45578",
-   "project": "https://muxin-zhou.github.io/MapNavBench",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-28",
-   "topics": [
-    "Agentic",
-    "FM"
-   ],
-   "kw_score": 14,
-   "tldr": "We present MapNavBench, a benchmark that makes this map-to-world gap measurable.",
-   "summary": "We present MapNavBench, a benchmark that makes this map-to-world gap measurable. Across 1,120 episodes, the success rate (SR) falls from 90% on M1 to 52% on M5; once told its position on the map, SR on M5 returns to 98%, indicating that frontier models lack grounding rather than navigation itself, and stale maps cause backtracking detours even when localized.",
-   "citations": 0
-  },
-  {
-   "id": "2612.45486",
-   "title": "An Interactive Self-driving Laboratory for Robot Component Discovery: Fingertip Design as a Case Study",
-   "authors": [
-    "Johannes Ringwald",
-    "Sami Haddadin"
-   ],
-   "abstract": "Robot deployment in contact-rich real-world tasks remains constrained by a slow, error-prone, and sim-to-real gap-plagued hardware design process. To address this challenge, we introduce Cooperative Robot Discovery and Synthesis (CRDS) as an interactive expert-centered paradigm for robot and engineering embodiment discovery, combining human expertise with AI design assistance and experiment outcome-based feedback for exogenous physical evolutionary optimization. CRDS extends the self-driving laboratory paradigm from automated scientific experimentation to expert-centered engineering embodiment discovery, merging continuous human creative guidance with computational scalability, while tunneling the sim-to-real gap through task-grounded real-world synthesis and fitness feedback, leveraging the concept of Artificial Physical Evolution (APE). As an instantiation of CRDS, we introduce REACTOR, to our knowledge, the first domain-specific self-driving engineering laboratory that realizes exogenous APE as its operational principle to automate physical synthesis, testing, and evolutionary optimization of robot fingertips for deformable object manipulation, within human-guided APE cycles. Within REACTOR, exogenous APE discovers novel fingertips that enable a robot arm to accurately press unknown spring-loaded buttons with 3 mm travel depth. The resulting designs allow for firm one-arm or bimanual pulling of unknown materials, including strings with up to 50 N and six of the seven tested fabrics with up to 52 N, without observed slipping or material damage. Adopting CRDS points to a shift in how robot design and synthesis can be performed at scale. A complementary modeling analysis suggests a design and synthesis acceleration potential of approximately 150x for a CRDS system with 10 AI design assistants operating at 10x human design speed.",
-   "url": "https://arxiv.org/abs/2612.45486",
-   "pdf": "https://arxiv.org/pdf/2612.45486",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-28",
-   "topics": [
-    "Dex",
-    "Control",
-    "GenModel"
-   ],
-   "kw_score": 14,
-   "tldr": "To address this challenge, we introduce Cooperative Robot Discovery and Synthesis (CRDS) as an interactive expert-centered paradigm for robot and engineering embodiment discovery, combining human expertise with AI design assistance and experiment outcome-based feedback for…",
-   "summary": "To address this challenge, we introduce Cooperative Robot Discovery and Synthesis (CRDS) as an interactive expert-centered paradigm for robot and engineering embodiment discovery, combining human expertise with AI design assistance and experiment outcome-based feedback for exogenous physical evolutionary optimization. A complementary modeling analysis suggests a design and synthesis acceleration potential of approximately 150x for a CRDS system with 10 AI design assistants operating at 10x human design speed.",
-   "citations": 0
-  },
-  {
-   "id": "2612.45572",
-   "title": "Agentic Interactive Real-to-Sim for Robotic Manipulation",
-   "authors": [
-    "Jiaxin Yang",
-    "Zofie Christian",
-    "Pranay Thangeda",
-    "Wanxin Jin",
-    "Yifan Zhu"
-   ],
-   "abstract": "Images and video alone often fail to provide enough information to be able to faithfully recover a scene in its entirety, as occlusions hide geometry, and physical parameters such as mass and friction cannot be identified without interaction. Traditional active-perception methods select informative actions by maximizing expected information gain, which is intractable for the high-dimensional parameters of a full simulation. In this work, we examine whether frontier AI agents, drawing on common-sense knowledge and 3D understanding, can instead plan and execute their own information-gathering interactions by controlling a robot manipulator and building a faithful simulated twin of the scene. We evaluate agents on both a dynamic sim-to-sim benchmark, Sim2SimBench, which generates fresh source worlds with hidden ground truth, and real-to-sim experiments on physical tabletop scenes using the same API. The scenes are created with intentional challenges to test the capabilities of frontier agents, with visual occlusions, complex textures and lighting, and diverse objects and physical parameters. Preliminary results suggest that while agents can substantially improve their estimates of geometry, mass, and appearance through interactions, they still struggle with friction, contact forces, and predicting motion under unseen actions.",
-   "url": "https://arxiv.org/abs/2612.45572",
-   "pdf": "https://arxiv.org/pdf/2612.45572",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-28",
-   "topics": [
-    "Agentic"
-   ],
-   "kw_score": 12,
-   "tldr": "In this work, we examine whether frontier AI agents, drawing on common-sense knowledge and 3D understanding, can instead plan and execute their own information-gathering interactions by controlling a robot manipulator and building a faithful simulated twin of the scene.",
-   "summary": "In this work, we examine whether frontier AI agents, drawing on common-sense knowledge and 3D understanding, can instead plan and execute their own information-gathering interactions by controlling a robot manipulator and building a faithful simulated twin of the scene. Preliminary results suggest that while agents can substantially improve their estimates of geometry, mass, and appearance through interactions, they still struggle with friction, contact forces, and predicting motion under unseen actions.",
-   "citations": 0
-  },
-  {
-   "id": "2612.45594",
-   "title": "EmoLo: Emotion-Inspired Expressive Locomotion via Single-Policy Reinforcement Learning on Low-Cost Bipedal Robots",
-   "authors": [
-    "Masato Kobayashi"
-   ],
-   "abstract": "Legged robots in human-centered settings should combine reliable locomotion with behavior that is expressive and easy to interpret. This paper presents a style-conditioned reinforcement learning framework for Open Duck Mini V2 that generates emotion-inspired walking behavior through three discrete styles (Happy, Neutral, and Sad) using a single shared policy. The policy is trained in simulation with a two-part objective: locomotion terms are inherited from an open-source baseline, while a compact style objective modulates head-pitch posture and motion activity through bounded rewards and a command-dependent gate. Training incorporates sim-to-real considerations such as sensor noise, delay, external pushes, and motor limits, and the controller is exported to ONNX for onboard inference. We evaluate the method in simulation and on hardware under a controlled forward-walking protocol, focusing on trial completion and head-pitch trajectories. The results show successful locomotion with consistent style-dependent head behavior, demonstrating that emotion-inspired expressive modulation can be integrated into a deployable low-cost bipedal controller without multiple policies. Additional material is available at https://mertcookimg.github.io/emolo",
-   "url": "https://arxiv.org/abs/2612.45594",
-   "pdf": "https://arxiv.org/pdf/2612.45594",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO"
-   ],
-   "published": "2026-12-28",
-   "topics": [
-    "RL",
-    "Control"
-   ],
-   "kw_score": 11,
-   "tldr": "This paper presents a style-conditioned reinforcement learning framework for Open Duck Mini V2 that generates emotion-inspired walking behavior through three discrete styles (Happy, Neutral, and Sad) using a single shared policy.",
-   "summary": "This paper presents a style-conditioned reinforcement learning framework for Open Duck Mini V2 that generates emotion-inspired walking behavior through three discrete styles (Happy, Neutral, and Sad) using a single shared policy.",
-   "citations": 1,
-   "venue": "IEEE International Symposium on Robot and Human Interactive Communication 2026"
-  },
-  {
-   "id": "2612.45543",
-   "title": "FlashMimic: Fast and Precise General Humanoid Motion Tracking with Model-Free RL",
-   "authors": [
-    "Zhanxiang Cao",
-    "Simiao Wang",
-    "Mingrui Yu",
-    "Jiaxi Huang",
-    "Liangyu Qin",
-    "Xiaofan Li",
-    "Tianyue Zhan",
-    "Haoyang Li",
-    "Liyun Yan",
-    "Yang Zhang",
-    "Keqi Zhu",
-    "Yizhi Chen",
-    "Shengcheng Fu",
-    "Chuxuan Huang",
-    "Jiangwei Zhong",
-    "Qiao Sun",
-    "Chen Zhang",
-    "Hanqing Cui",
-    "Yufei Jia",
-    "Yue Gao"
-   ],
-   "abstract": "Generalist humanoid whole-body tracking seeks one onboard controller for hundred-thousand-clip motion libraries. Differentiable world-model reinforcement learning (MBRL) has compressed such training from week-long GPU clusters to a single GPU, but learned dynamics surrogates trade fidelity for speed: prediction errors can compound into closed-loop global drift, and discontinuous contacts, strong domain randomization, non-flat terrain, and new morphologies strain surrogate accuracy. We ask whether off-policy model-free RL (MFRL), trained directly inside rigid-body physics, can reach the same single-GPU regime. We present FlashMimic, an algorithm-system co-design that pairs a batch-independent residual policy and per-channel distributional value decomposition with single-process dual-stream CUDA graphs and host-pinned zero-copy motion storage. Trained for 1.5 h on one H200 GPU, FlashMimic completes 99.97% of a 129k-clip library fall-free with sub-centimeter local error and 58.9% lower mean root drift than the equal-budget PartyMimic world model; it generalizes to 52 held-out actors (94.13% strict), training-excluded LAFAN1 (62.45% strict), and unseen MotionDecode-228 with the lowest root drift among compared methods. World models retain higher survival on supine floor recovery, while in controlled same-engine experiments our MFRL agent tracked more accurately than our own world-model implementation on flat ground, sharp-edge terrain, multi-contact recovery, and unobservable disturbances. The same framework trains unsharded on consumer GPUs, extends to elevation-aware terrain and a second humanoid morphology, and a hardware-randomized variant runs on a physical Unitree G1 without real-world fine-tuning.",
-   "url": "https://arxiv.org/abs/2612.45543",
-   "pdf": "https://arxiv.org/pdf/2612.45543",
-   "project": "https://flashmimic.github.io",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.LG"
-   ],
-   "published": "2026-12-28",
-   "topics": [
-    "WM",
-    "RL"
-   ],
-   "kw_score": 11,
-   "tldr": "We present FlashMimic, an algorithm-system co-design that pairs a batch-independent residual policy and per-channel distributional value decomposition with single-process dual-stream CUDA graphs and host-pinned zero-copy motion storage.",
-   "summary": "We present FlashMimic, an algorithm-system co-design that pairs a batch-independent residual policy and per-channel distributional value decomposition with single-process dual-stream CUDA graphs and host-pinned zero-copy motion storage. Trained for 1.5 h on one H200 GPU, FlashMimic completes 99.97% of a 129k-clip library fall-free with sub-centimeter local error and 58.9% lower mean root drift than the equal-budget PartyMimic world model; it generalizes to 52 held-out actors (94.13% strict), training-excluded LAFAN1 (62.45% strict), and unseen MotionDecode-228 with the lowest root drift among compared methods.",
-   "citations": 1
   },
   {
    "id": "2612.45434",
@@ -1161,8 +1131,8 @@
    "kw_score": 8,
    "tldr": "In this work we address robustness to these conditions through a novel co-regulated control strategy that varies the periodicity of control inputs and communication with other agents.",
    "summary": "In this work we address robustness to these conditions through a novel co-regulated control strategy that varies the periodicity of control inputs and communication with other agents. Our results show the impact of rethinking swarming algorithms with computation and communication resource limitations in mind and indicate we can provide exceptional swarm control utilizing fewer resources while also improving the quality of service for an onboard, anytime collision avoidance algorithm.",
-   "citations": 0,
-   "venue": "International Conference on Unmanned Aircraft Systems 2025"
+   "venue": "International Conference on Unmanned Aircraft Systems 2025",
+   "citations": 0
   },
   {
    "id": "2612.45470",
@@ -1368,6 +1338,88 @@
    "tldr": "We present ORA, an open and modular robot-use harness, and study what the harness should provide and at what level of abstraction the model should act.",
    "summary": "We present ORA, an open and modular robot-use harness, and study what the harness should provide and at what level of abstraction the model should act. With ORA, an open-weight model solves 40% of the cases on RoboDojo within its decision budget, 80% on RoboTwin 2.0, and 88% on LIBERO-Pro, and uses substantially fewer tokens than with an existing harness.",
    "citations": 0
+  },
+  {
+   "id": "2612.44968",
+   "title": "VLMotion: Geometry-Grounded Foundation-Model Planning for Training-Free Robotic Manipulation",
+   "authors": [
+    "Yichen Liu",
+    "Guoqing Ma",
+    "Yuming Dai",
+    "Canyang Zhao",
+    "Ziheng Li",
+    "Pengcheng Pan",
+    "Shan Yu"
+   ],
+   "abstract": "Pretrained vision-language models (VLMs) are increasingly used as training-free, closed-loop agents for language-conditioned robotic manipulation, yet acting reactively step by step from global 2D views leaves them with weak 3D spatial grounding, limited detail near contact regions, and repeated trial-and-error retries. We present VLMotion, a training-free, plug-and-play framework that shifts frozen closed-loop VLM agents from reactive control to plan-guided closed-loop refinement without robot demonstrations, policy training, or parameter updates. First, a single VLM call conditioned on embodiment rules, zero-shot task memory, and calibrated RGB-D scene grounding produces a verified initial 3D trajectory plan that guides execution as an editable geometric reference rather than an open-loop commitment. Second, to refine actions near contact regions, Active Visual Focus turns focus intent emitted alongside each action into a visibility-scored local crop via calibrated 3D-to-2D projection with zero extra VLM calls, supported by cold-start fallback and lightweight grasp-triggered keypoint updates. Evaluated across 142 tasks on three benchmarks, VLMotion consistently improves success over native closed-loop VLM agents on fixed-base bimanual manipulation in RoboTwin 2.0 (+5.2 percentage points) and RoboDojo (+2.4 percentage points), and achieves 97.2% overall success and 97.5% success on unseen tasks in RoboCasa365, alongside real-robot trials. Ablations show that language-steered active focusing outperforms passive plan-only cropping with fewer turns and tokens, while closed-loop visual feedback enables recovery from imperfect initial plans.",
+   "url": "https://arxiv.org/abs/2612.44968",
+   "pdf": "https://arxiv.org/pdf/2612.44968",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-28",
+   "topics": [
+    "Dex",
+    "IL"
+   ],
+   "kw_score": 7,
+   "tldr": "We present VLMotion, a training-free, plug-and-play framework that shifts frozen closed-loop VLM agents from reactive control to plan-guided closed-loop refinement without robot demonstrations, policy training, or parameter updates.",
+   "summary": "We present VLMotion, a training-free, plug-and-play framework that shifts frozen closed-loop VLM agents from reactive control to plan-guided closed-loop refinement without robot demonstrations, policy training, or parameter updates. Evaluated across 142 tasks on three benchmarks, VLMotion consistently improves success over native closed-loop VLM agents on fixed-base bimanual manipulation in RoboTwin 2.0 (+5.2 percentage points) and RoboDojo (+2.4 percentage points), and achieves 97.2% overall success and 97.5% success on unseen tasks in RoboCasa365, alongside real-robot trials."
+  },
+  {
+   "id": "2612.44705",
+   "title": "RoboFlywheel: Towards a Data-Centric Foundation for Embodied AI",
+   "authors": [
+    "Bo Zhao",
+    "Chaojian Li",
+    "Cong Yan",
+    "Ding Pan",
+    "Feiran Wu",
+    "Gen Li",
+    "Hao Zhao",
+    "Haoxiao Wang",
+    "Hu Wei",
+    "Jiancheng Zhu",
+    "Jiarui Guo",
+    "Jiawei Weng",
+    "Jingrun Du",
+    "Junhao Chen",
+    "Lan Yang",
+    "Minghu Wu",
+    "Qianhang Luo",
+    "Qianli Zhang",
+    "Saining Zhang",
+    "Tao Lin",
+    "Tong Zhu",
+    "Weiyi Lin",
+    "Wentao Lu",
+    "Wentian Shen",
+    "Yanpeng Liu",
+    "Yifan Jin",
+    "Yuanbo Lyu",
+    "Yuqian Fu",
+    "Yuxin Du",
+    "Zenan Meng",
+    "Zewei Ye",
+    "Zihao Nan",
+    "Zile Zhong",
+    "Zimeng Zeng"
+   ],
+   "abstract": "As embodied intelligence cycles through new model architectures and training paradigms, one question remains fundamental: what makes embodied data effective? We present RoboFlywheel, an open, reproducible, and continuously evolving data-centric foundation for embodied AI research. It aggregates over 156,500 hours of multi-source embodied data, including 11,179.94 hours of exclusive data contributed by eight leading industry partners, and characterizes its diversity across embodiments, tasks, scenes, skills, and collection modalities. A modular processing framework standardizes action representations, cleans trajectories, attaches semantic annotations, scores quality, and composes filtering and mixing policies under a \"govern once, mix many\" principle, complemented by large-scale simulation assets and cross-engine infrastructure for controllable data generation. To turn data decisions into measurable outcomes, we pair this corpus with a proxy-model evaluation pipeline built on a 4B vision-language-action policy, trained under a unified protocol and evaluated on simulation benchmarks. Systematic ablations across scale, quality, diversity, processing, and mixing show complementary gains, and the end-to-end pipeline composes these data choices into a competitive proxy policy. By releasing the data, tooling, experiments, and findings, RoboFlywheel shifts embodied data work from ad-hoc craft toward cumulative empirical science.",
+   "url": "https://arxiv.org/abs/2612.44705",
+   "pdf": "https://arxiv.org/pdf/2612.44705",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO"
+   ],
+   "published": "2026-12-28",
+   "topics": [
+    "FM"
+   ],
+   "kw_score": 7,
+   "tldr": "We present RoboFlywheel, an open, reproducible, and continuously evolving data-centric foundation for embodied AI research.",
+   "summary": "We present RoboFlywheel, an open, reproducible, and continuously evolving data-centric foundation for embodied AI research."
   }
  ],
  "trending_ml": [
