@@ -1,13 +1,13 @@
 {
  "date": "2026-12-29",
- "generated_at": "2026-12-31T20:24:14+00:00",
+ "generated_at": "2027-01-01T14:09:30+00:00",
  "ranker": "Claude",
- "overview": "A strong day for the reader. ChunkResume identifies 'progress regression' at action-chunk switches and fixes it training-free, a direct complement to real-time chunking. On dexterity, RS2R co-evolves a simulator and residual RL policy until a two-hand robot plays piano error-free, and SoftSkill combines a soft hand with BC plus real-world RL for 100% grasping. Also worth a look: TCR-ARM on how touch should enter a VLA, the exact-flow-matching theory of guidance and memorization, and the idle-frame gripper-event pitfall for VLA fine-tuning.",
+ "overview": "A small day dominated by world-model skepticism. The paired action-replay study finds 27% of world-model 'successes' fail when replayed in LIBERO, and the hazard-twins paper shows video world models ignore the causes of drops and slips. Together they argue for caution before using video models to evaluate or train VLAs.",
  "stats": {
   "papers": 216,
   "cs_ro": 76,
   "relevant": 124,
-  "rated": 25
+  "rated": 28
  },
  "top_picks": [
   {
@@ -288,6 +288,43 @@
  ],
  "roundup": [
   {
+   "id": "2612.47436",
+   "title": "Do Successful World Model Rollouts Survive Action Replay? A Paired Analysis of Vision-Language-Action Policies in LIBERO",
+   "authors": [
+    "Bojun Long",
+    "Zonghao Yan",
+    "Xuanlu Zhao",
+    "Zhonghao Sun",
+    "Hanbo Ma",
+    "Liuhaichen Yang",
+    "Ningwei Bai",
+    "Zezhi Tang"
+   ],
+   "abstract": "When a world model depicts successful task completion, will the recorded actions succeed if replayed from the same initial state? We evaluate 4,500 action sequences selected by a vision-language-action policy under visual feedback from WoVR. We replay each sequence in LIBERO and independently evaluate the same policy with simulator feedback. Among sequences classified as successful by a visual reward model, 27.0% failed on replay (95% scene bootstrap CI, 25.2%-28.8%). From the starting states of these failed replays, the policy succeeded in 71.3% of trials when allowed to respond to simulator observations. We also observed replay failures among visually accepted OpenSora rollouts. Human observers often predicted success for sequences that failed, even when they could subsequently identify discrepancies in paired videos. We therefore tested whether prior executions of the same task provide additional evidence before replay. On LIBERO-Goal, task-specific logistic regression and nearest-neighbor voting with 60 historical trials per task detected more failures at held-out initial states, at the cost of rejecting some successful sequences. Evidence of improvement was weaker on LIBERO-Spatial. These findings distinguish the reliability of a recorded action sequence from the ability of a policy to complete a task under feedback.",
+   "url": "https://arxiv.org/abs/2612.47436",
+   "pdf": "https://arxiv.org/pdf/2612.47436",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.AI",
+    "cs.LG"
+   ],
+   "published": "2026-12-29",
+   "topics": [
+    "WM",
+    "FM",
+    "RL"
+   ],
+   "kw_score": 25,
+   "relevance": 6,
+   "quality": 6,
+   "tldr": "Replays 4,500 VLA action sequences judged successful in a world model and finds 27% fail in the real LIBERO simulator.",
+   "summary": "Asks whether world-model rollouts that look successful transfer when their actions are replayed open-loop. Among WoVR rollouts accepted by a visual reward model, 27.0% fail on replay, though the closed-loop policy succeeds from those states 71.3% of the time; humans also misjudge such videos. Task-specific history (60 prior trials) helps flag failures before replay.",
+   "why": "A sober check on using video world models for VLA policy evaluation and RL, which me follows.",
+   "rated_by": "claude",
+   "citations": 0
+  },
+  {
    "id": "2612.45862",
    "title": "Where and When to Steer: Training-Free Dual-Space Guidance for Vision-Language-Action Policies",
    "authors": [
@@ -314,6 +351,38 @@
    "tldr": "A training-free router decides where (visual vs velocity space) and when to apply counterfactual guidance to flow-based VLAs.",
    "summary": "VLAs reach for familiar objects regardless of instructions; full-horizon counterfactual guidance is costly and disrupts grasping. The router estimates language sensitivity from initial denoising velocities, applies brief visual+velocity guidance or velocity guidance until a lift is detected, then hands back to the native policy. On LIBERO-CF it improves faithful success by 11.6/10.0 points with ~25% fewer VLM calls.",
    "why": "CFG-style guidance for flow policies with an adaptive schedule, connecting to my guidance interests.",
+   "rated_by": "claude",
+   "citations": 0
+  },
+  {
+   "id": "2612.47408",
+   "title": "Outcome Testing and Grounding for Action-Conditioned Video World Models",
+   "authors": [
+    "Sajib Acharjee Dip",
+    "Rakibul Hasan Rafi",
+    "Adrika Zafor",
+    "Xuan Wang",
+    "Liqing Zhang"
+   ],
+   "abstract": "A robot can check an action by watching the future that a video world model imagines. This works only if the outcome, such as a dropped object, shows in the video. Current tests score how frames look or compare loosely matched cases. However, no test checks whether an imagined video shows the outcome of one specific cause. We introduce hazard twins. Each twin is two simulated clips from one saved state that differ only in the action dimensions causing a drop, slip or push. A model that ignores the cause cannot score above the random level. Four video world models, three fine-tuned by us with LoRA and one run zero-shot, place the object no better than random. Eight times more training of one model gives no clear gain, and FVD barely changes when the outcome is reversed. As a probe, outcome grounding feeds the video model an object path predicted by a contact model. A track-based critic then reads the outcome at AUROC up to 0.81, against 0.87 on real clips. Giving each clip its twin's path reverses the outcome. For drops the gain holds on unseen tasks. It does not hold for slips. The predicted path alone also reads better than the video.",
+   "url": "https://arxiv.org/abs/2612.47408",
+   "pdf": "https://arxiv.org/pdf/2612.47408",
+   "primary": "cs.CV",
+   "categories": [
+    "cs.CV",
+    "cs.LG",
+    "cs.RO"
+   ],
+   "published": "2026-12-29",
+   "topics": [
+    "WM"
+   ],
+   "kw_score": 18,
+   "relevance": 6,
+   "quality": 6,
+   "tldr": "Hazard twins test whether action-conditioned video world models depict the outcome of a specific cause; four models score at chance.",
+   "summary": "Builds paired simulated clips that differ only in the action dimensions causing a drop, slip or push. Four video world models place the object no better than random, more training does not help, and FVD is insensitive to reversed outcomes. Feeding a contact-model object path (outcome grounding) lets a critic reach AUROC 0.81 vs 0.87 on real clips, generalizing for drops but not slips.",
+   "why": "A useful diagnostic for anyone relying on video world models for contact-rich manipulation planning or evaluation.",
    "rated_by": "claude",
    "citations": 0
   },
@@ -692,6 +761,42 @@
    "citations": 0
   },
   {
+   "id": "2612.47340",
+   "title": "What Clean Demonstrations Cannot Teach: Identifiability, Variance, and Contact Stability in Source-Only Bimanual Manipulation",
+   "authors": [
+    "Shaokai Wu",
+    "Yong Deng",
+    "Zeyu Huang",
+    "Yubo Dong",
+    "Yue Ding",
+    "He Zhang",
+    "Hongtao Lu"
+   ],
+   "abstract": "Vision-language-action (VLA) flow policies trained solely on clean white-table demonstrations degrade sharply under unseen textures, coupled lighting, 3D clutter, and shifted support heights. Adapting a chunked flow policy from clean data alone leaves four failure modes unresolved: constant source height and white tabletops yield zero height-sensitivity gradient or local stereo disparity information; regressing altered views onto uncoupled action targets collapses conditional action variance; independent Gaussian draws across overlapping chunks create seam discrepancies while standardized 6D rotation coordinates penalize redundant Gram-Schmidt directions; and persistent tracking bias contributes quadratically to pre-contact error covariance. We present HY-VLA-Geo, a source-only bimanual flow and control framework that keeps the VLM architecture unchanged. HY-VLA-Geo combines training-only metric 3D losses with minimum-perturbation stereo support-height transport, 10-step Euler trajectory distillation across tabletop appearance and verified 3D clutter, shared-noise cross-chunk alignment, and event-triggered pre-contact horizon switching. On the 50-task RoboTwin 2.0 Clean2Random benchmark (2,500 shared target states, no target-domain demonstrations), HY-VLA-Geo raises success from 66.40% for our aligned baseline (60.40% unaligned) to 79.08% (+12.68 pp, cluster 95% CI [+9.44, +16.24] pp, improving 42/50 tasks). Evaluated with a physical $\\mathrm{SE}(3)$ tool-sphere pose metric and shared-state pre-contact replays, the sampled trajectory draw accounts for 43.1% of outcome variance across all 300 states and 73.6% on history-matched forks.",
+   "url": "https://arxiv.org/abs/2612.47340",
+   "pdf": "https://arxiv.org/pdf/2612.47340",
+   "primary": "cs.RO",
+   "categories": [
+    "cs.RO",
+    "cs.CV",
+    "cs.LG"
+   ],
+   "published": "2026-12-29",
+   "topics": [
+    "FM",
+    "Dex",
+    "IL"
+   ],
+   "kw_score": 24,
+   "relevance": 5,
+   "quality": 4,
+   "tldr": "HY-VLA-Geo adds 3D losses, trajectory distillation and shared-noise chunk alignment to a bimanual flow VLA trained only on clean demos.",
+   "summary": "Chunked flow VLAs trained on clean white-table demos fail under texture, lighting, clutter and height shifts. HY-VLA-Geo keeps the VLM unchanged and adds training-only metric 3D losses, stereo height transport, 10-step Euler distillation, and shared-noise cross-chunk alignment. The abstract frames four failure modes analytically but reads as a heavily engineered system.",
+   "why": "The shared-noise cross-chunk seam fix touches action chunking, but the paper is mostly a dense robustness recipe.",
+   "rated_by": "claude",
+   "citations": 0
+  },
+  {
    "id": "2612.46189",
    "title": "Classifying Heads by Stability over Long Rollouts: Training-Free Sparse Attention for Autoregressive Video Diffusion",
    "authors": [
@@ -928,128 +1033,6 @@
    "summary": "Penalizing interaction-edge errors over overlapping horizons cuts interaction-mesh loss by 32.4% on LaFAN1 versus OmniRetarget, with G1 demos.",
    "why": "Retargeting methodology could transfer to hand retargeting; modest relevance.",
    "rated_by": "claude",
-   "citations": 0
-  },
-  {
-   "id": "2612.47436",
-   "title": "Do Successful World Model Rollouts Survive Action Replay? A Paired Analysis of Vision-Language-Action Policies in LIBERO",
-   "authors": [
-    "Bojun Long",
-    "Zonghao Yan",
-    "Xuanlu Zhao",
-    "Zhonghao Sun",
-    "Hanbo Ma",
-    "Liuhaichen Yang",
-    "Ningwei Bai",
-    "Zezhi Tang"
-   ],
-   "abstract": "When a world model depicts successful task completion, will the recorded actions succeed if replayed from the same initial state? We evaluate 4,500 action sequences selected by a vision-language-action policy under visual feedback from WoVR. We replay each sequence in LIBERO and independently evaluate the same policy with simulator feedback. Among sequences classified as successful by a visual reward model, 27.0% failed on replay (95% scene bootstrap CI, 25.2%-28.8%). From the starting states of these failed replays, the policy succeeded in 71.3% of trials when allowed to respond to simulator observations. We also observed replay failures among visually accepted OpenSora rollouts. Human observers often predicted success for sequences that failed, even when they could subsequently identify discrepancies in paired videos. We therefore tested whether prior executions of the same task provide additional evidence before replay. On LIBERO-Goal, task-specific logistic regression and nearest-neighbor voting with 60 historical trials per task detected more failures at held-out initial states, at the cost of rejecting some successful sequences. Evidence of improvement was weaker on LIBERO-Spatial. These findings distinguish the reliability of a recorded action sequence from the ability of a policy to complete a task under feedback.",
-   "url": "https://arxiv.org/abs/2612.47436",
-   "pdf": "https://arxiv.org/pdf/2612.47436",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.AI",
-    "cs.LG"
-   ],
-   "published": "2026-12-29",
-   "topics": [
-    "WM",
-    "FM",
-    "RL"
-   ],
-   "kw_score": 25,
-   "tldr": "When a world model depicts successful task completion, will the recorded actions succeed if replayed from the same initial state?",
-   "summary": "When a world model depicts successful task completion, will the recorded actions succeed if replayed from the same initial state? Among sequences classified as successful by a visual reward model, 27.0% failed on replay (95% scene bootstrap CI, 25.2%-28.8%).",
-   "citations": 0
-  },
-  {
-   "id": "2612.47340",
-   "title": "What Clean Demonstrations Cannot Teach: Identifiability, Variance, and Contact Stability in Source-Only Bimanual Manipulation",
-   "authors": [
-    "Shaokai Wu",
-    "Yong Deng",
-    "Zeyu Huang",
-    "Yubo Dong",
-    "Yue Ding",
-    "He Zhang",
-    "Hongtao Lu"
-   ],
-   "abstract": "Vision-language-action (VLA) flow policies trained solely on clean white-table demonstrations degrade sharply under unseen textures, coupled lighting, 3D clutter, and shifted support heights. Adapting a chunked flow policy from clean data alone leaves four failure modes unresolved: constant source height and white tabletops yield zero height-sensitivity gradient or local stereo disparity information; regressing altered views onto uncoupled action targets collapses conditional action variance; independent Gaussian draws across overlapping chunks create seam discrepancies while standardized 6D rotation coordinates penalize redundant Gram-Schmidt directions; and persistent tracking bias contributes quadratically to pre-contact error covariance. We present HY-VLA-Geo, a source-only bimanual flow and control framework that keeps the VLM architecture unchanged. HY-VLA-Geo combines training-only metric 3D losses with minimum-perturbation stereo support-height transport, 10-step Euler trajectory distillation across tabletop appearance and verified 3D clutter, shared-noise cross-chunk alignment, and event-triggered pre-contact horizon switching. On the 50-task RoboTwin 2.0 Clean2Random benchmark (2,500 shared target states, no target-domain demonstrations), HY-VLA-Geo raises success from 66.40% for our aligned baseline (60.40% unaligned) to 79.08% (+12.68 pp, cluster 95% CI [+9.44, +16.24] pp, improving 42/50 tasks). Evaluated with a physical $\\mathrm{SE}(3)$ tool-sphere pose metric and shared-state pre-contact replays, the sampled trajectory draw accounts for 43.1% of outcome variance across all 300 states and 73.6% on history-matched forks.",
-   "url": "https://arxiv.org/abs/2612.47340",
-   "pdf": "https://arxiv.org/pdf/2612.47340",
-   "primary": "cs.RO",
-   "categories": [
-    "cs.RO",
-    "cs.CV",
-    "cs.LG"
-   ],
-   "published": "2026-12-29",
-   "topics": [
-    "FM",
-    "Dex",
-    "IL"
-   ],
-   "kw_score": 24,
-   "tldr": "We present HY-VLA-Geo, a source-only bimanual flow and control framework that keeps the VLM architecture unchanged.",
-   "summary": "We present HY-VLA-Geo, a source-only bimanual flow and control framework that keeps the VLM architecture unchanged. On the 50-task RoboTwin 2.0 Clean2Random benchmark (2,500 shared target states, no target-domain demonstrations), HY-VLA-Geo raises success from 66.40% for our aligned baseline (60.40% unaligned) to 79.08% (+12.68 pp, cluster 95% CI [+9.44, +16.24] pp, improving 42/50 tasks).",
-   "citations": 0
-  },
-  {
-   "id": "2612.47408",
-   "title": "Outcome Testing and Grounding for Action-Conditioned Video World Models",
-   "authors": [
-    "Sajib Acharjee Dip",
-    "Rakibul Hasan Rafi",
-    "Adrika Zafor",
-    "Xuan Wang",
-    "Liqing Zhang"
-   ],
-   "abstract": "A robot can check an action by watching the future that a video world model imagines. This works only if the outcome, such as a dropped object, shows in the video. Current tests score how frames look or compare loosely matched cases. However, no test checks whether an imagined video shows the outcome of one specific cause. We introduce hazard twins. Each twin is two simulated clips from one saved state that differ only in the action dimensions causing a drop, slip or push. A model that ignores the cause cannot score above the random level. Four video world models, three fine-tuned by us with LoRA and one run zero-shot, place the object no better than random. Eight times more training of one model gives no clear gain, and FVD barely changes when the outcome is reversed. As a probe, outcome grounding feeds the video model an object path predicted by a contact model. A track-based critic then reads the outcome at AUROC up to 0.81, against 0.87 on real clips. Giving each clip its twin's path reverses the outcome. For drops the gain holds on unseen tasks. It does not hold for slips. The predicted path alone also reads better than the video.",
-   "url": "https://arxiv.org/abs/2612.47408",
-   "pdf": "https://arxiv.org/pdf/2612.47408",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.LG",
-    "cs.RO"
-   ],
-   "published": "2026-12-29",
-   "topics": [
-    "WM"
-   ],
-   "kw_score": 18,
-   "tldr": "We introduce hazard twins.",
-   "summary": "We introduce hazard twins.",
-   "citations": 0
-  },
-  {
-   "id": "2612.47401",
-   "title": "A Systematic Study of Long-Context Streaming Audiovisual Memory Representations for Embodied Agents",
-   "authors": [
-    "Haochen Zhang",
-    "Sachit Mahajan",
-    "Omid Alizadeh",
-    "Richard Kim",
-    "Yonatan Bisk",
-    "Luca Carlone"
-   ],
-   "abstract": "Long-term embodied agents operation requires a persistent memory they can update in real time and query for reasoning. Scaling this memory to a deployed system however, remains challenging due to finite storage, increasing multimodal context, and latency constraints. Thus we ask, what makes a useful memory representation for embodied agents? Recent work has proposed many ways to represent memory, yet their evaluations are primarily focused on one or two metrics, and often in a full-context non-streaming manner, making it difficult to compare. Instead, we implement a systematic evaluation protocol across existing representation paradigms by defining a set of necessary key performance indicators and corresponding probes. We organize existing streaming audiovisual memory methods into a taxonomy of implicit, raw, structured, and hybrid paradigms, and select representative state-of-the-art methods per category. Then, we measure memory fidelity in terms of accuracy, retention, reinforcement, and plasticity, as well as efficiency-related indicators such as storage, read and write latency. Applying this evaluation protocol, we find clear tradeoffs between fidelity and efficiency across different representations and identify gaps in the state of the art. Finally, we target the best holistic method to identify its memory retention bottlenecks and design an extension which improves retention while maintaining efficient operation.",
-   "url": "https://arxiv.org/abs/2612.47401",
-   "pdf": "https://arxiv.org/pdf/2612.47401",
-   "primary": "cs.CV",
-   "categories": [
-    "cs.CV",
-    "cs.RO"
-   ],
-   "published": "2026-12-29",
-   "topics": [
-    "Agentic",
-    "FM"
-   ],
-   "kw_score": 13,
-   "tldr": "Long-term embodied agents operation requires a persistent memory they can update in real time and query for reasoning.",
-   "summary": "Long-term embodied agents operation requires a persistent memory they can update in real time and query for reasoning. We organize existing streaming audiovisual memory methods into a taxonomy of implicit, raw, structured, and hybrid paradigms, and select representative state-of-the-art methods per category.",
    "citations": 0
   },
   {
@@ -1298,6 +1281,30 @@
    "tldr": "Inspired by cognitive schemas, we introduce SchemaRUA, a two-timescale RUA framework that builds a library of local joint-control programs with a frozen foundation model and no between-stage resets.",
    "summary": "Inspired by cognitive schemas, we introduce SchemaRUA, a two-timescale RUA framework that builds a library of local joint-control programs with a frozen foundation model and no between-stage resets. Under a 10 ms delayed unpowered leg, rewriting outperforms fixed-template tuning (93.0% vs. 23.4%, exact pose), and iterative feedback reaches 92.2% with estimated pose and external scoring (+28.1 pp over independent drafts).",
    "citations": 0
+  },
+  {
+   "id": "2612.46933",
+   "title": "Neural Network Programming Across Architectures and Modalities",
+   "authors": [
+    "Mohan Liu"
+   ],
+   "abstract": "A trained neural network contains many high-level functions that are difficult for humans to implement through conventional programming. A general mechanism for people to understand, extract, and invoke these functions directly has long been lacking. We propose a method for programming neural networks that uses techniques including unsupervised concept discovery and unpaired semantic alignment to help people understand a network's internal computations, construct new programs, and extend what the network can do. In robotics, a model trained only on individual skills used this method to perform two composite tasks unseen during training with a 94% success rate and no parameter updates. We discovered and invoked high-level functions within a world model, including one that determines whether a gripper is holding an object. When scenes changed, we used auxiliary visual observations to modify internal propositions, raising task success on LIBERO-Plus from 45.69% to 77.32%. In physical dynamics, simply combining a high-level function with binary search gave the model a new ability to compute the minimum force required to tip an object over. We also obtained promising results in audio, financial time series, and other domains. Building on these findings, we implemented NFunc, a neural network programming system that provides a common programming interface and runtime for describing, encapsulating, invoking, and composing neural functions. People can independently extract, invoke, and combine high-level functions within neural networks to give them capabilities beyond their training objectives. This opens a line of research into how AI capabilities can grow beyond increases in model scale.",
+   "url": "https://arxiv.org/abs/2612.46933",
+   "pdf": "https://arxiv.org/pdf/2612.46933",
+   "code": "https://github.com/3800656636/neural-network-programming",
+   "primary": "cs.LG",
+   "categories": [
+    "cs.LG",
+    "cs.AI",
+    "cs.RO"
+   ],
+   "published": "2026-12-29",
+   "topics": [
+    "WM"
+   ],
+   "kw_score": 8,
+   "tldr": "We propose a method for programming neural networks that uses techniques including unsupervised concept discovery and unpaired semantic alignment to help people understand a network's internal computations, construct new programs, and extend what the network can do.",
+   "summary": "We propose a method for programming neural networks that uses techniques including unsupervised concept discovery and unpaired semantic alignment to help people understand a network's internal computations, construct new programs, and extend what the network can do. In robotics, a model trained only on individual skills used this method to perform two composite tasks unseen during training with a 94% success rate and no parameter updates."
   }
  ],
  "trending_ml": [
